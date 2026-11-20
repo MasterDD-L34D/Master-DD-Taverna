@@ -10,3 +10,6 @@ __pycache__/
 .idea/
 .vscode/
 data/audit/build_events.jsonl
+
+# Segreti locali: mai tracciare (chiave ruotata il 20/11/2026)
+.env
