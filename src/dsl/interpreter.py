@@ -183,6 +183,17 @@ class DslAbort(Exception):
     """abort/error dichiarati nel DSL."""
 
 
+class _ScritturaFallita(Exception):
+    """Fail-stop (contratto esito save, regole 6-7): un verbo che scrive su
+    porta e fallisce ferma il comando. Privata: non e' DslAbort (difetto del
+    modulo) e non arriva all'host; la cattura il run_command piu' esterno."""
+
+    def __init__(self, verbo: str, motivo: str):
+        super().__init__(f"{verbo}: {motivo}")
+        self.verbo = verbo
+        self.motivo = motivo
+
+
 class LenientUndefined(jinja2.ChainableUndefined):
     """Rende i template degli output tolleranti a chiavi mancanti
     (iterazione vuota, catene e subscript su Undefined) — come il rendering
@@ -413,6 +424,7 @@ class Interpreter:
             self.state["game_mode"] = {"shared": _copy.deepcopy(_gm_shared)}
         self.scratch: dict[str, Any] = {}
         self.output_log: list[str] = []
+        self._nest = 0  # annidamento run_command (regola 6: non e' _depth)
         self.noop_log: list[dict[str, str]] = []
         self.events: list[dict[str, Any]] = []
         # ADR 008: nomi gia' risolvibili senza i params (stato, dati modulo,
@@ -789,10 +801,17 @@ class Interpreter:
         self._guards = {p: None for p in unbound}
         snap = dict(self.scratch)
         saltati: list[str] = []
+        fermo: _ScritturaFallita | None = None
+        outermost = self._nest == 0
+        self._nest += 1
         try:
-            self._run_actions(cmd.get("action") or [], bound, _depth)
+            try:
+                self._run_actions(cmd.get("action") or [], bound, _depth)
+            except _ScritturaFallita as exc:
+                fermo = exc  # regola 7: update_parziale parte comunque
             saltati = self._saltati
         finally:  # MEDIA-8: lo scratch di un comando non tracima al chiamante
+            self._nest -= 1  # regola 6: azzerato anche su DslAbort
             self.scratch.clear()
             self.scratch.update(snap)
             self._saltati, self._unbound, self._guards = (
@@ -811,6 +830,19 @@ class Interpreter:
                     }
                 }
             )
+        if fermo is not None:
+            if not outermost:
+                raise fermo  # risale al punto d'ingresso
+            self.events.append(
+                {
+                    "scrittura_fallita": {
+                        "verbo": fermo.verbo,
+                        "motivo": fermo.motivo,
+                        "comando": name,
+                    }
+                }
+            )
+            self.output_log.append(f"Salvataggio non riuscito ({fermo.motivo}).")
 
     def _run_actions(self, actions: list, params: dict, depth: int) -> None:
         for action in _as_list(actions):
@@ -1324,10 +1356,20 @@ class Interpreter:
 
     def _v_save_session(self, a, params, depth):
         s = a["save_session"]
+        n_saltati = len(self._saltati)
         key = self._session_key(s, params, "save_session")
         if key is None:
+            # chiave saltata da ADR 008 (param non legato) o rifiutata
+            # dalla whitelist: lo distingue la crescita di _saltati
+            motivo = (
+                "parametro_non_legato"
+                if len(self._saltati) > n_saltati
+                else "chiave_non_valida"
+            )
+            self._fermo("save_session", motivo)
             return
         if self._skip_node(s.get("value"), f"save_session:{key}", params):
+            self._fermo("save_session", "parametro_non_legato")
             return
         value = self._rn(s.get("value"), params)
         try:
@@ -1341,6 +1383,14 @@ class Interpreter:
             self.events.append(
                 {"valore_non_serializzabile": key, "dettaglio": str(exc)[:120]}
             )
+            self._fermo("save_session", "valore_non_serializzabile")
+
+    def _fermo(self, verbo: str, motivo: str) -> None:
+        """Ferma il comando in corso. Fuori da run_command (action di nodo
+        wizard in run_input: fetta 3) non c'e' chi cattura: comportamento
+        invariato, nessuna eccezione verso l'host."""
+        if self._nest > 0:
+            raise _ScritturaFallita(verbo, motivo)
 
     def _v_load_session(self, a, params, depth):
         s = a["load_session"]
