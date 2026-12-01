@@ -1,13 +1,13 @@
 # Proposta -- Contratto unico sull'esito dei verbi che scrivono (save/export)
 
-Proposta, in attesa di ratifica dell'owner; contratto unico deciso il 01/12/2026.
+Variante C ratificata dall'owner il 01/12/2026; contratto unico deciso lo stesso giorno.
 
 - **Data**: 2026-12-01
 - **Revisione**: v2, rilievi di una review indipendente recepiti (wizard e
   stato corrente, contatore di annidamento, `update_parziale` sul ramo
   d'eccezione, `OSError` come cambio di contratto, gate statico).
-- **Stato**: PROPOSTA (da ratificare owner). Nessuna modifica al codice in
-  questo documento.
+- **Stato**: RATIFICATA (variante C, owner, 01/12/2026). Nessuna modifica al
+  codice in questo documento: il codice arriva a fette, una PR per fetta.
 - **Origine**: coda lavori, review Codex della PR #554 (giro 5): "il verbo e'
   onesto, il modulo mente".
 - **Decisione owner gia' presa (2026-12-01)**: contratto UNICO nel DSL, non
