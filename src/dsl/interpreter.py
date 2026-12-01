@@ -1356,15 +1356,17 @@ class Interpreter:
 
     def _v_save_session(self, a, params, depth):
         s = a["save_session"]
-        n_eventi = len(self.events)
+        n_saltati = len(self._saltati)
         key = self._session_key(s, params, "save_session")
         if key is None:
-            self._fermo(
-                "save_session",
-                "chiave_non_valida"
-                if len(self.events) > n_eventi
-                else "parametro_non_legato",
+            # chiave saltata da ADR 008 (param non legato) o rifiutata
+            # dalla whitelist: lo distingue la crescita di _saltati
+            motivo = (
+                "parametro_non_legato"
+                if len(self._saltati) > n_saltati
+                else "chiave_non_valida"
             )
+            self._fermo("save_session", motivo)
             return
         if self._skip_node(s.get("value"), f"save_session:{key}", params):
             self._fermo("save_session", "parametro_non_legato")

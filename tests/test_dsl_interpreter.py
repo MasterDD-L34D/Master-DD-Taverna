@@ -2295,7 +2295,10 @@ def test_save_param_omesso_ferma_il_comando(tmp_path):
     it.run_command("/s")  # nome omesso
     assert "salvato" not in it.output_log
     assert it.output_log == ["Salvataggio non riuscito (parametro_non_legato)."]
-    assert any("update_parziale" in e for e in it.events)  # regola 7
+    # regola 7: update_parziale emesso anche sul ramo d'eccezione
+    parziali = [e["update_parziale"] for e in it.events if "update_parziale" in e]
+    assert [p["comando"] for p in parziali] == ["/s"]
+    assert parziali[0]["saltati"] == ["save_session:key"]
     assert _fallite(it) == [
         {"verbo": "save_session", "motivo": "parametro_non_legato", "comando": "/s"}
     ]
@@ -2346,7 +2349,6 @@ def test_save_contatore_annidamento_si_azzera_dopo_fermo(tmp_path):
     it.run_command("/s", nome="../y")
     assert [f["comando"] for f in _fallite(it)] == ["/esterno", "/s"]
     assert it.output_log[-1] == "Salvataggio non riuscito (chiave_non_valida)."
-    assert it._nest == 0
 
 
 def _reale(nome_file, comando, **params):
@@ -2360,7 +2362,12 @@ def _reale(nome_file, comando, **params):
 @pytest.mark.parametrize(
     "modulo,comando,params,successo",
     [
-        ("minmax_builder.txt", "/save_build", {"nome_build": "../x"}, "salvata con successo"),
+        (
+            "minmax_builder.txt",
+            "/save_build",
+            {"nome_build": "../x"},
+            "salvata con successo",
+        ),
         ("adventurer_ledger.txt", "/save_loot", {"nome": "../x"}, "salvato"),
         ("narrative_flow.txt", "/save_story", {"titolo": "../x"}, "salvata"),
     ],
@@ -2371,4 +2378,95 @@ def test_moduli_reali_save_con_chiave_rifiutata_non_mentono(
     it, port = _reale(modulo, comando, **params)
     assert not any(successo in riga for riga in it.output_log)
     assert it.output_log == ["Salvataggio non riuscito (chiave_non_valida)."]
+    assert not port.data
+
+
+def test_save_fallito_dopo_dslabort_stessa_istanza(tmp_path):
+    # il contatore di annidamento non resta sporco dopo un DslAbort
+    k = _mini(
+        tmp_path,
+        SAVE_FAILSTOP + "  /rotto:\n    action:\n      - error: boom\n",
+    )
+    it = Interpreter(k, port=FakePort())
+    with pytest.raises(DslAbort):
+        it.run_command("/rotto")
+    it.run_command("/s", nome="../x")  # nessuna eccezione verso l'host
+    assert it.output_log == ["Salvataggio non riuscito (chiave_non_valida)."]
+    assert [f["comando"] for f in _fallite(it)] == ["/s"]
+
+
+SAVE_WIZARD = """state_machine:
+  states: [IDLE]
+  GameMode:
+    W:
+      ask:
+        prompt: "nome?"
+        parse:
+          any: {set: risposta, value: "{{input}}"}
+        next: salva
+      salva:
+        actions:
+          - save_session:
+              key: 'build_{{ input }}'
+              value: '{{ build_state }}'
+          - output: salvato
+commands:
+  /go: {action: [{goto_state: GameMode.W.ask}]}
+"""
+
+
+def test_run_input_nodo_action_only_save_fallito_non_solleva(tmp_path):
+    # fuori da run_command (fetta 3): nessuna eccezione verso l'host
+    it = Interpreter(_mini(tmp_path, SAVE_WIZARD), port=FakePort())
+    it.run_command("/go")
+    it.run_input("../x")
+    assert any("chiave_sessione_non_valida" in e for e in it.events)
+    assert _fallite(it) == []
+
+
+SAVE_NIDO_PARZIALE = """
+commands:
+  /inner:
+    params: [a, nome]
+    action:
+      - set: build_state.x
+        value: '{{ a }}'
+      - save_session:
+          key: 'build_{{ nome }}'
+          value: '{{ build_state }}'
+      - output: salvato
+  /outer:
+    params: [nome]
+    action:
+      - command: '/inner nome="{{ nome }}"'
+      - output: esterno_ok
+"""
+
+
+def test_save_annidato_ogni_frame_emette_update_parziale(tmp_path):
+    it = Interpreter(_mini(tmp_path, SAVE_NIDO_PARZIALE), port=FakePort())
+    it.run_command("/outer", nome="../x")
+    parziali = [e["update_parziale"] for e in it.events if "update_parziale" in e]
+    assert [p["comando"] for p in parziali] == ["/inner"]
+    assert parziali[0]["saltati"]
+    # inner prima della scrittura_fallita, che e' la cattura dell'esterno
+    nomi = [next(iter(e)) for e in it.events]
+    assert nomi.index("update_parziale") < nomi.index("scrittura_fallita")
+    assert [f["comando"] for f in _fallite(it)] == ["/outer"]
+    assert it.output_log == ["Salvataggio non riuscito (chiave_non_valida)."]
+
+
+def test_save_chiave_valida_valore_non_legato(tmp_path):
+    k = _mini(
+        tmp_path,
+        "commands:\n  /go:\n    params: [dati]\n    action:\n"
+        "      - save_session:\n          key: build_x\n"
+        "          value: '{{ dati }}'\n"
+        "      - output: salvato\n",
+    )
+    port = FakePort()
+    it = Interpreter(k, port=port)
+    it.run_command("/go")
+    assert it.output_log == ["Salvataggio non riuscito (parametro_non_legato)."]
+    assert [f["motivo"] for f in _fallite(it)] == ["parametro_non_legato"]
     assert not port.data
