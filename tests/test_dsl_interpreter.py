@@ -2251,3 +2251,124 @@ def test_route_input_disambiguazione_dopo_tutti_i_segmenti(tmp_path):
         "Quale modulo?"
     ) == 1
     assert len(get_path(it.state, "runtime.intent_candidates")) == 3
+
+
+# ---- Contratto esito save, fetta 1: fail-stop su save_session ----
+
+SAVE_FAILSTOP = """
+commands:
+  /s:
+    params: [nome]
+    action:
+      - save_session:
+          key: 'build_{{ nome }}'
+          value: '{{ build_state }}'
+      - output: salvato
+  /esterno:
+    params: [nome]
+    action:
+      - command: '/s nome="{{ nome }}"'
+      - output: esterno_ok
+"""
+
+
+def _fallite(it):
+    return [e["scrittura_fallita"] for e in it.events if "scrittura_fallita" in e]
+
+
+def test_save_chiave_rifiutata_ferma_il_comando(tmp_path):
+    port = FakePort()
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=port)
+    it.run_command("/s", nome="../x")
+    assert "salvato" not in it.output_log
+    assert it.output_log == ["Salvataggio non riuscito (chiave_non_valida)."]
+    assert any("chiave_sessione_non_valida" in e for e in it.events)
+    assert _fallite(it) == [
+        {"verbo": "save_session", "motivo": "chiave_non_valida", "comando": "/s"}
+    ]
+    assert not port.data
+
+
+def test_save_param_omesso_ferma_il_comando(tmp_path):
+    port = FakePort()
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=port)
+    it.run_command("/s")  # nome omesso
+    assert "salvato" not in it.output_log
+    assert it.output_log == ["Salvataggio non riuscito (parametro_non_legato)."]
+    assert any("update_parziale" in e for e in it.events)  # regola 7
+    assert _fallite(it) == [
+        {"verbo": "save_session", "motivo": "parametro_non_legato", "comando": "/s"}
+    ]
+    assert not port.data
+
+
+def test_save_valore_non_serializzabile_ferma_il_comando(tmp_path):
+    from src.dsl.store import JsonFilePort
+
+    k = _mini(
+        tmp_path,
+        "commands:\n  /go:\n    action:\n"
+        "      - call: bad\n        return_as: raw\n"
+        "      - save_session:\n          key: build_x\n"
+        "          value: '{{ raw }}'\n"
+        "      - output: salvato\n",
+    )
+    k.helpers["bad"] = {"params": [], "logic": "return object()", "origin": "t"}
+    it = Interpreter(k, port=JsonFilePort(tmp_path / "store.json"))
+    it.run_command("/go")
+    assert "salvato" not in it.output_log
+    assert any("valore_non_serializzabile" in e for e in it.events)
+    assert [f["motivo"] for f in _fallite(it)] == ["valore_non_serializzabile"]
+
+
+def test_save_ok_stampa_successo_senza_scrittura_fallita(tmp_path):
+    port = FakePort()
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=port)
+    it.run_command("/s", nome="Grog")
+    assert it.output_log == ["salvato"]
+    assert _fallite(it) == []
+    assert "build_Grog" in port.data
+
+
+def test_save_fallito_annidato_ferma_anche_il_chiamante(tmp_path):
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=FakePort())
+    it.run_command("/esterno", nome="../x")
+    assert "salvato" not in it.output_log
+    assert "esterno_ok" not in it.output_log
+    assert it.output_log == ["Salvataggio non riuscito (chiave_non_valida)."]
+    assert [f["comando"] for f in _fallite(it)] == ["/esterno"]  # una sola cattura
+
+
+def test_save_contatore_annidamento_si_azzera_dopo_fermo(tmp_path):
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=FakePort())
+    it.run_command("/esterno", nome="../x")
+    it.run_command("/s", nome="Grog")  # nuovo comando = di nuovo il piu' esterno
+    it.run_command("/s", nome="../y")
+    assert [f["comando"] for f in _fallite(it)] == ["/esterno", "/s"]
+    assert it.output_log[-1] == "Salvataggio non riuscito (chiave_non_valida)."
+    assert it._nest == 0
+
+
+def _reale(nome_file, comando, **params):
+    k = load_kernel(MODULES, only=(nome_file,))
+    port = FakePort()
+    it = Interpreter(k, port=port)
+    it.run_command(comando, **params)
+    return it, port
+
+
+@pytest.mark.parametrize(
+    "modulo,comando,params,successo",
+    [
+        ("minmax_builder.txt", "/save_build", {"nome_build": "../x"}, "salvata con successo"),
+        ("adventurer_ledger.txt", "/save_loot", {"nome": "../x"}, "salvato"),
+        ("narrative_flow.txt", "/save_story", {"titolo": "../x"}, "salvata"),
+    ],
+)
+def test_moduli_reali_save_con_chiave_rifiutata_non_mentono(
+    modulo, comando, params, successo
+):
+    it, port = _reale(modulo, comando, **params)
+    assert not any(successo in riga for riga in it.output_log)
+    assert it.output_log == ["Salvataggio non riuscito (chiave_non_valida)."]
+    assert not port.data
