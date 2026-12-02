@@ -2822,3 +2822,13 @@ def test_export_porta_reale_su_path_file_e_errore_io(tmp_path):
     it.run_command("/e", format="json")
     assert [f["motivo"] for f in _fallite(it)] == ["errore_io"]
     assert "completato" not in it.output_log
+
+
+def test_export_oserror_fuori_da_un_comando_non_scrive_exported_path(tmp_path):
+    # fuori da run_command/run_input _fermo non solleva: il ramo deve
+    # comunque uscire senza fabbricare exported_path
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=_ExportRotto())
+    it.output_log.append("doc")
+    it._v_export({"export": "json"}, {}, 0)
+    assert "exported_path" not in it.scratch
+    assert any(e.get("errore_io") == "json" for e in it.events)
