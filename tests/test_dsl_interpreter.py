@@ -2832,3 +2832,42 @@ def test_export_oserror_fuori_da_un_comando_non_scrive_exported_path(tmp_path):
     it._v_export({"export": "json"}, {}, 0)
     assert "exported_path" not in it.scratch
     assert any(e.get("errore_io") == "json" for e in it.events)
+
+
+def test_export_output_non_codificabile_e_errore_io(tmp_path):
+    # review #582 P2: un surrogato isolato nell'output fa fallire la codifica
+    # UTF-8 nella porta vera (UnicodeEncodeError, sottoclasse di ValueError):
+    # non deve uscire grezzo verso l'host ne' lasciare file .tmp
+    from src.dsl.store import ExportDirPort
+
+    d = tmp_path / "exports"
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=ExportDirPort(d))
+    it.output_log.append("x\udcff")
+    it._nest = 1  # dentro un comando: il fermo solleva
+    from src.dsl.interpreter import _ScritturaFallita
+
+    with pytest.raises(_ScritturaFallita) as exc:
+        it._v_export({"export": "json"}, {}, 0)
+    assert exc.value.motivo == "errore_io"
+    assert list(d.glob("*")) == []
+
+
+def test_save_valore_non_codificabile_non_lascia_tmp(tmp_path):
+    # review #582 P2: la codifica fallisce dopo l'apertura del .tmp
+    from src.dsl.store import JsonFilePort
+
+    path = tmp_path / "store.json"
+    with pytest.raises(UnicodeEncodeError):
+        JsonFilePort(path).save("k", "x\udcff")
+    assert list(tmp_path.glob("*")) == []
+
+
+def test_save_errore_non_io_della_porta_non_viene_inghiottito(tmp_path):
+    # il ramo errore_io non deve mascherare bug di programmazione
+    class _PortaBuggata(FakePort):
+        def save(self, key, value):
+            raise AttributeError("bug")
+
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=_PortaBuggata())
+    with pytest.raises(AttributeError):
+        it.run_command("/s", nome="Grog")

@@ -1499,7 +1499,9 @@ class Interpreter:
             return
         try:
             name = self.export_port.write(ext, self.output_log[-1])
-        except OSError as exc:
+        except (OSError, UnicodeEncodeError) as exc:
+            # UnicodeEncodeError: output con surrogato isolato, la porta non
+            # riesce a scriverlo in UTF-8 (review #582 P2)
             self._errore_io("export", ext, exc)
             return
         self.scratch["exported_path"] = name
