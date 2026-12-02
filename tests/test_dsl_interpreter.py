@@ -2522,6 +2522,7 @@ def test_export_formato_non_legato_ferma_il_comando(tmp_path):
     it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=port)
     it.run_command("/e")  # format omesso
     assert it.output_log == ["doc", "Export non riuscito (parametro_non_legato)."]
+    assert any("update_parziale" in e for e in it.events)  # regola 4
     assert [f["motivo"] for f in _fallite(it)] == ["parametro_non_legato"]
     assert not port.files
 
@@ -2539,7 +2540,7 @@ def test_export_fallito_annidato_ferma_anche_il_chiamante(tmp_path):
     it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=FakeExportPort())
     it.run_command("/esterno", format="exe")
     assert "esterno_ok" not in it.output_log
-    assert it.output_log[-1] == "Export non riuscito (formato_non_valido)."
+    assert it.output_log == ["doc", "Export non riuscito (formato_non_valido)."]
     assert [f["comando"] for f in _fallite(it)] == ["/esterno"]
 
 
@@ -2555,3 +2556,26 @@ def test_modulo_reale_export_build_formato_non_valido_non_mente(kernel: Kernel):
     assert [f["motivo"] for f in _fallite(it)] == ["formato_non_valido"]
     assert not port.files
     assert (Interpreter(kernel).coverage_report(), kernel.static_check()) == prima
+
+
+EXPORT_WIZARD = SAVE_WIZARD.replace(
+    """          - save_session:
+              key: 'build_{{ input }}'
+              value: '{{ build_state }}'
+          - output: salvato
+""",
+    """          - output: doc
+          - export: '{{ input }}'
+""",
+)
+
+
+def test_run_input_nodo_action_only_export_fallito_non_solleva(tmp_path):
+    # fuori da run_command (fetta 3): nessuna eccezione verso l'host
+    port = FakeExportPort()
+    it = Interpreter(_mini(tmp_path, EXPORT_WIZARD), export_port=port)
+    it.run_command("/go")
+    it.run_input("exe")
+    assert any("formato_export_non_valido" in e for e in it.events)
+    assert _fallite(it) == []
+    assert not port.files
