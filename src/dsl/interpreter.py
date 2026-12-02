@@ -617,7 +617,46 @@ class Interpreter:
         """Input libero utente: se runtime.current_state punta a un nodo
         wizard, match parse -> entry action -> guards -> node actions ->
         next/end -> prompt. Il DSL resta sincrono: il game loop e'
-        dell'host (chi chiama run_input). Mai silenzioso."""
+        dell'host (chi chiama run_input). Mai silenzioso.
+        Punto d'ingresso del contratto esito (regole 6 e 8): una scrittura
+        fallita lascia il wizard sul nodo di partenza."""
+        outermost = self._nest == 0
+        foto = self._foto_stato()
+        self._nest += 1
+        try:
+            self._run_input(text, _depth)
+        except _ScritturaFallita as fermo:
+            if not outermost:
+                raise
+            self._chiudi_fermo(fermo, str(foto[1]), foto)
+        finally:
+            self._nest -= 1
+
+    def _foto_stato(self) -> tuple[bool, Any]:
+        rt = self.state.get("runtime")
+        presente = isinstance(rt, dict) and "current_state" in rt
+        return presente, rt.get("current_state") if presente else None
+
+    def _chiudi_fermo(self, fermo: _ScritturaFallita, comando: str, foto) -> None:
+        """Regola 8: ripristina SOLO runtime.current_state, poi evento e riga."""
+        presente, valore = foto
+        if presente:
+            set_path(self.state, "runtime.current_state", valore)
+        elif isinstance(self.state.get("runtime"), dict):
+            self.state["runtime"].pop("current_state", None)
+        self.events.append(
+            {
+                "scrittura_fallita": {
+                    "verbo": fermo.verbo,
+                    "motivo": fermo.motivo,
+                    "comando": comando,
+                }
+            }
+        )
+        riga = "Export" if fermo.verbo == "export" else "Salvataggio"
+        self.output_log.append(f"{riga} non riuscito ({fermo.motivo}).")
+
+    def _run_input(self, text: str, _depth: int) -> None:
         cur = get_path(self.state, "runtime.current_state")
         if not isinstance(cur, str) or not cur or "." not in cur:
             self.events.append({"input_fuori_wizard": str(text)[:80]})
@@ -803,6 +842,7 @@ class Interpreter:
         saltati: list[str] = []
         fermo: _ScritturaFallita | None = None
         outermost = self._nest == 0
+        foto = self._foto_stato()
         self._nest += 1
         try:
             try:
@@ -833,17 +873,7 @@ class Interpreter:
         if fermo is not None:
             if not outermost:
                 raise fermo  # risale al punto d'ingresso
-            self.events.append(
-                {
-                    "scrittura_fallita": {
-                        "verbo": fermo.verbo,
-                        "motivo": fermo.motivo,
-                        "comando": name,
-                    }
-                }
-            )
-            riga = "Export" if fermo.verbo == "export" else "Salvataggio"
-            self.output_log.append(f"{riga} non riuscito ({fermo.motivo}).")
+            self._chiudi_fermo(fermo, name, foto)
 
     def _run_actions(self, actions: list, params: dict, depth: int) -> None:
         for action in _as_list(actions):
@@ -1387,9 +1417,9 @@ class Interpreter:
             self._fermo("save_session", "valore_non_serializzabile")
 
     def _fermo(self, verbo: str, motivo: str) -> None:
-        """Ferma il comando in corso. Fuori da run_command (action di nodo
-        wizard in run_input: fetta 3) non c'e' chi cattura: comportamento
-        invariato, nessuna eccezione verso l'host."""
+        """Ferma il comando in corso. Catturano run_command e run_input
+        (punti d'ingresso); fuori da entrambi non c'e' chi cattura: nessuna
+        eccezione verso l'host."""
         if self._nest > 0:
             raise _ScritturaFallita(verbo, motivo)
 
