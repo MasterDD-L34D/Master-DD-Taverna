@@ -183,6 +183,11 @@ class DslAbort(Exception):
     """abort/error dichiarati nel DSL."""
 
 
+# errori della porta di scrittura (disco, permessi, file store illeggibile):
+# motivo errore_io, mai valore_non_serializzabile
+_ERRORI_IO = (OSError, json.JSONDecodeError, UnicodeDecodeError)
+
+
 class _ScritturaFallita(Exception):
     """Fail-stop (contratto esito save, regole 6-7): un verbo che scrive su
     porta e fallisce ferma il comando. Privata: non e' DslAbort (difetto del
@@ -1412,6 +1417,10 @@ class Interpreter:
             # la porta trattiene il dict vivo dello stato e le modifiche
             # successive al build mutano l'entry gia' salvata
             self.port.save(key, _copy.deepcopy(value))
+        except _ERRORI_IO as exc:
+            # prima di ValueError: JSONDecodeError e UnicodeDecodeError ne
+            # sono sottoclassi, ma accusano il file store, non il valore
+            self._errore_io("save_session", key, exc)
         except (TypeError, ValueError) as exc:
             # mai str() silenzioso: un valore non serializzabile e' un
             # evento e nessuna scrittura
@@ -1419,6 +1428,12 @@ class Interpreter:
                 {"valore_non_serializzabile": key, "dettaglio": str(exc)[:120]}
             )
             self._fermo("save_session", "valore_non_serializzabile")
+
+    def _errore_io(self, verbo: str, bersaglio: str, exc: Exception) -> None:
+        # contratto fetta 4: l'errore della porta non esce piu' grezzo verso
+        # l'host; diventa evento + fermo con motivo errore_io
+        self.events.append({"errore_io": bersaglio, "dettaglio": str(exc)[:120]})
+        self._fermo(verbo, "errore_io")
 
     def _fermo(self, verbo: str, motivo: str) -> None:
         """Ferma il comando in corso. Catturano run_command e run_input
@@ -1482,7 +1497,11 @@ class Interpreter:
             self.events.append({"export_senza_output": ext})
             self._fermo("export", "nessun_output")
             return
-        name = self.export_port.write(ext, self.output_log[-1])
+        try:
+            name = self.export_port.write(ext, self.output_log[-1])
+        except OSError as exc:
+            self._errore_io("export", ext, exc)
+            return
         self.scratch["exported_path"] = name
 
     # -- report di copertura (G2) ----------------------------------------
