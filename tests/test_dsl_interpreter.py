@@ -2416,12 +2416,14 @@ commands:
 
 
 def test_run_input_nodo_action_only_save_fallito_non_solleva(tmp_path):
-    # fuori da run_command (fetta 3): nessuna eccezione verso l'host
+    # fetta 3: run_input e' punto d'ingresso, nessuna eccezione verso l'host
     it = Interpreter(_mini(tmp_path, SAVE_WIZARD), port=FakePort())
     it.run_command("/go")
     it.run_input("../x")
     assert any("chiave_sessione_non_valida" in e for e in it.events)
-    assert _fallite(it) == []
+    assert [f["comando"] for f in _fallite(it)] == ["GameMode.W.ask"]
+    assert "salvato" not in it.output_log
+    assert get_path(it.state, "runtime.current_state") == "GameMode.W.ask"
 
 
 SAVE_NIDO_PARZIALE = """
@@ -2571,11 +2573,169 @@ EXPORT_WIZARD = SAVE_WIZARD.replace(
 
 
 def test_run_input_nodo_action_only_export_fallito_non_solleva(tmp_path):
-    # fuori da run_command (fetta 3): nessuna eccezione verso l'host
+    # fetta 3: run_input e' punto d'ingresso, nessuna eccezione verso l'host
     port = FakeExportPort()
     it = Interpreter(_mini(tmp_path, EXPORT_WIZARD), export_port=port)
     it.run_command("/go")
     it.run_input("exe")
     assert any("formato_export_non_valido" in e for e in it.events)
-    assert _fallite(it) == []
+    assert [f["motivo"] for f in _fallite(it)] == ["formato_non_valido"]
+    assert it.output_log[-1] == "Export non riuscito (formato_non_valido)."
     assert not port.files
+
+
+# ---- Contratto esito save, fetta 3: wizard e annidamento ----
+
+WIZ_FAILSTOP = """state_machine:
+  states: [IDLE]
+  GameMode:
+    T:
+      a:
+        prompt: "prompt_a"
+        parse:
+          any: {set: risposta, value: "{{input}}"}
+        next: b
+      b:
+        actions:
+          - save_session:
+              key: 'build_../x'
+              value: '{{ build_state }}'
+        next: c
+      c:
+        prompt: "prompt_c"
+      a2:
+        prompt: "prompt_a2"
+        parse:
+          any: {set: risposta, value: "{{input}}"}
+        next: fine
+      fine:
+        end: true
+        actions:
+          - save_session:
+              key: 'build_../x'
+              value: '{{ build_state }}'
+      a3:
+        prompt: "prompt_a3"
+        parse:
+          any: {set: risposta, value: "{{input}}"}
+        next: chiama
+      chiama:
+        actions:
+          - command: '/interno'
+          - output: dopo
+        next: c
+commands:
+  /interno:
+    action:
+      - save_session:
+          key: 'build_../x'
+          value: '{{ build_state }}'
+      - output: interno_ok
+  /vai:
+    action:
+      - goto_state: GameMode.T.b
+      - output: vai_ok
+"""
+
+RIGA_SAVE_KO = "Salvataggio non riuscito (chiave_non_valida)."
+
+
+def _wiz_ko(tmp_path, stato):
+    it = Interpreter(_mini(tmp_path, WIZ_FAILSTOP), port=FakePort())
+    set_path(it.state, "runtime.current_state", stato)
+    return it
+
+
+def test_wizard_nodo_action_only_save_fallito_resta_sul_nodo(tmp_path):
+    # b1: il wizard resta dove l'utente lo aveva trovato
+    it = _wiz_ko(tmp_path, "GameMode.T.a")
+    it.run_input("x")
+    assert get_path(it.state, "runtime.current_state") == "GameMode.T.a"
+    assert "prompt_c" not in it.output_log
+    assert it.output_log == [RIGA_SAVE_KO]
+    assert _fallite(it) == [
+        {
+            "verbo": "save_session",
+            "motivo": "chiave_non_valida",
+            "comando": "GameMode.T.a",
+        }
+    ]
+
+
+def test_wizard_nodo_end_save_fallito_non_chiude(tmp_path):
+    # b2: niente ritorno a IDLE su un salvataggio finale fallito
+    it = _wiz_ko(tmp_path, "GameMode.T.a2")
+    it.run_input("x")
+    assert get_path(it.state, "runtime.current_state") == "GameMode.T.a2"
+    assert it.output_log == [RIGA_SAVE_KO]
+
+
+def test_goto_state_da_comando_save_fallito_ripristina_stato(tmp_path):
+    # b3: stato iniziale IDLE -> torna IDLE
+    it = _wiz_ko(tmp_path, "IDLE")
+    it.run_command("/vai")
+    assert get_path(it.state, "runtime.current_state") == "IDLE"
+    assert "vai_ok" not in it.output_log
+    assert it.output_log == [RIGA_SAVE_KO]
+
+
+def test_goto_state_da_comando_save_fallito_stato_assente_resta_assente(tmp_path):
+    # b3: stato iniziale assente -> la chiave resta assente (non None)
+    it = Interpreter(_mini(tmp_path, WIZ_FAILSTOP), port=FakePort())
+    (it.state.get("runtime") or {}).pop("current_state", None)
+    it.run_command("/vai")
+    assert "current_state" not in (it.state.get("runtime") or {})
+    assert it.output_log == [RIGA_SAVE_KO]
+
+
+def test_wizard_command_annidato_fallito_ferma_il_nodo(tmp_path):
+    # b4: run_input conta nel contatore, il comando annidato non e' il piu' esterno
+    it = _wiz_ko(tmp_path, "GameMode.T.a3")
+    it.run_input("x")
+    assert "dopo" not in it.output_log
+    assert "interno_ok" not in it.output_log
+    assert it.output_log == [RIGA_SAVE_KO]
+    assert get_path(it.state, "runtime.current_state") == "GameMode.T.a3"
+    assert len(_fallite(it)) == 1
+
+
+def test_run_input_comando_fallito_riga_senza_eccezione(tmp_path):
+    # c: /comando digitato dentro il wizard
+    it = _wiz_ko(tmp_path, "GameMode.T.a")
+    it.run_input("/interno")
+    assert it.output_log == [RIGA_SAVE_KO]
+    # il comando digitato, non il nodo (review #581 P2)
+    assert [(f["verbo"], f["comando"]) for f in _fallite(it)] == [
+        ("save_session", "/interno")
+    ]
+    assert get_path(it.state, "runtime.current_state") == "GameMode.T.a"
+
+
+def test_run_input_contatore_pulito_dopo_fermo(tmp_path):
+    # dopo un fermo in run_input, un comando sulla stessa istanza e' di nuovo
+    # il piu' esterno
+    it = _wiz_ko(tmp_path, "GameMode.T.a")
+    it.run_input("x")
+    it.run_command("/interno")
+    assert len(_fallite(it)) == 2
+    assert it.output_log == [RIGA_SAVE_KO, RIGA_SAVE_KO]
+
+
+def test_run_input_dslabort_azzera_contatore(tmp_path):
+    # regola 6: un DslAbort dentro run_input non lascia sporco il contatore
+    k = _mini(
+        tmp_path,
+        WIZ_FAILSTOP.replace(
+            "commands:\n",
+            "      rotto:\n        prompt: p\n        parse:\n"
+            "          any: {error: boom}\n"
+            "commands:\n",
+        ),
+    )
+    it = Interpreter(k, port=FakePort())
+    set_path(it.state, "runtime.current_state", "GameMode.T.rotto")
+    with pytest.raises(DslAbort):
+        it.run_input("x")
+    it.run_command("/interno")
+    assert it.output_log == [RIGA_SAVE_KO]
+    assert [f["comando"] for f in _fallite(it)] == ["/interno"]
