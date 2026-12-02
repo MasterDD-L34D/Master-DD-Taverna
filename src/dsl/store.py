@@ -59,8 +59,12 @@ class JsonFilePort:
         payload = json.dumps(fresh, ensure_ascii=False, indent=1)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(self.path.suffix + ".tmp")
-        tmp.write_text(payload, encoding="utf-8")
-        os.replace(tmp, self.path)
+        try:
+            tmp.write_text(payload, encoding="utf-8")
+            os.replace(tmp, self.path)
+        finally:
+            # mai un .tmp orfano se codifica o replace falliscono (#582)
+            tmp.unlink(missing_ok=True)
         self._data = fresh
 
     def _refresh(self) -> None:
@@ -123,6 +127,9 @@ class ExportDirPort:
         name = f"export_{n}.{ext}"
         self.path.mkdir(parents=True, exist_ok=True)
         tmp = self.path / (name + ".tmp")
-        tmp.write_text(content, encoding="utf-8")
-        os.replace(tmp, self.path / name)
+        try:
+            tmp.write_text(content, encoding="utf-8")
+            os.replace(tmp, self.path / name)
+        finally:
+            tmp.unlink(missing_ok=True)  # come JsonFilePort.save (#582)
         return name

@@ -2739,3 +2739,135 @@ def test_run_input_dslabort_azzera_contatore(tmp_path):
     it.run_command("/interno")
     assert it.output_log == [RIGA_SAVE_KO]
     assert [f["comando"] for f in _fallite(it)] == ["/interno"]
+
+
+# ---- Contratto esito save, fetta 4: errori di I/O della porta ----
+
+
+class _PortaRotta(FakePort):
+    def save(self, key, value):
+        raise PermissionError("disco in sola lettura")
+
+
+class _ExportRotto(FakeExportPort):
+    def write(self, ext, content):
+        raise OSError("disco pieno")
+
+
+def test_save_oserror_della_porta_diventa_errore_io(tmp_path):
+    # comportamento RIMOSSO verso l'host: prima l'OSError usciva grezzo da
+    # run_command anche per un comando non annidato
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=_PortaRotta())
+    it.run_command("/s", nome="Grog")  # non solleva
+    assert it.output_log == ["Salvataggio non riuscito (errore_io)."]
+    assert any(e.get("errore_io") == "build_Grog" for e in it.events)
+    assert _fallite(it) == [
+        {"verbo": "save_session", "motivo": "errore_io", "comando": "/s"}
+    ]
+
+
+def test_save_store_corrotto_e_errore_io_non_valore(tmp_path):
+    # JSONDecodeError e' sottoclasse di ValueError: senza ramo dedicato
+    # finiva in valore_non_serializzabile, che accusa il valore e non il file
+    from src.dsl.store import JsonFilePort
+
+    path = tmp_path / "store.json"
+    port = JsonFilePort(path)
+    path.write_text("{non json", encoding="utf-8")
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=port)
+    it.run_command("/s", nome="Grog")
+    assert [f["motivo"] for f in _fallite(it)] == ["errore_io"]
+    assert not any("valore_non_serializzabile" in e for e in it.events)
+    assert path.read_text(encoding="utf-8") == "{non json"  # nessuna scrittura
+
+
+def test_save_store_non_utf8_e_errore_io(tmp_path):
+    from src.dsl.store import JsonFilePort
+
+    path = tmp_path / "store.json"
+    port = JsonFilePort(path)
+    path.write_bytes(b"\xff\xfe{}")
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=port)
+    it.run_command("/s", nome="Grog")
+    assert [f["motivo"] for f in _fallite(it)] == ["errore_io"]
+
+
+def test_save_oserror_annidato_ferma_anche_il_chiamante(tmp_path):
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=_PortaRotta())
+    it.run_command("/esterno", nome="Grog")
+    assert it.output_log == ["Salvataggio non riuscito (errore_io)."]
+    assert _fallite(it) == [
+        {"verbo": "save_session", "motivo": "errore_io", "comando": "/esterno"}
+    ]
+
+
+def test_export_oserror_della_porta_diventa_errore_io(tmp_path):
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=_ExportRotto())
+    it.run_command("/e", format="json")  # non solleva
+    assert it.output_log == ["doc", "Export non riuscito (errore_io)."]
+    assert any(e.get("errore_io") == "json" for e in it.events)
+    assert _fallite(it) == [{"verbo": "export", "motivo": "errore_io", "comando": "/e"}]
+    assert "exported_path" not in it.scratch
+
+
+def test_export_porta_reale_su_path_file_e_errore_io(tmp_path):
+    # porta vera: la directory export e' un file -> mkdir solleva OSError
+    from src.dsl.store import ExportDirPort
+
+    bloccata = tmp_path / "exports"
+    bloccata.write_text("non una directory", encoding="utf-8")
+    it = Interpreter(
+        _mini(tmp_path, EXPORT_FAILSTOP), export_port=ExportDirPort(bloccata)
+    )
+    it.run_command("/e", format="json")
+    assert [f["motivo"] for f in _fallite(it)] == ["errore_io"]
+    assert "completato" not in it.output_log
+
+
+def test_export_oserror_fuori_da_un_comando_non_scrive_exported_path(tmp_path):
+    # fuori da run_command/run_input _fermo non solleva: il ramo deve
+    # comunque uscire senza fabbricare exported_path
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=_ExportRotto())
+    it.output_log.append("doc")
+    it._v_export({"export": "json"}, {}, 0)
+    assert "exported_path" not in it.scratch
+    assert any(e.get("errore_io") == "json" for e in it.events)
+
+
+def test_export_output_non_codificabile_e_errore_io(tmp_path):
+    # review #582 P2: un surrogato isolato nell'output fa fallire la codifica
+    # UTF-8 nella porta vera (UnicodeEncodeError, sottoclasse di ValueError):
+    # non deve uscire grezzo verso l'host ne' lasciare file .tmp
+    from src.dsl.store import ExportDirPort
+
+    d = tmp_path / "exports"
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=ExportDirPort(d))
+    it.output_log.append("x\udcff")
+    it._nest = 1  # dentro un comando: il fermo solleva
+    from src.dsl.interpreter import _ScritturaFallita
+
+    with pytest.raises(_ScritturaFallita) as exc:
+        it._v_export({"export": "json"}, {}, 0)
+    assert exc.value.motivo == "errore_io"
+    assert list(d.glob("*")) == []
+
+
+def test_save_valore_non_codificabile_non_lascia_tmp(tmp_path):
+    # review #582 P2: la codifica fallisce dopo l'apertura del .tmp
+    from src.dsl.store import JsonFilePort
+
+    path = tmp_path / "store.json"
+    with pytest.raises(UnicodeEncodeError):
+        JsonFilePort(path).save("k", "x\udcff")
+    assert list(tmp_path.glob("*")) == []
+
+
+def test_save_errore_non_io_della_porta_non_viene_inghiottito(tmp_path):
+    # il ramo errore_io non deve mascherare bug di programmazione
+    class _PortaBuggata(FakePort):
+        def save(self, key, value):
+            raise AttributeError("bug")
+
+    it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=_PortaBuggata())
+    with pytest.raises(AttributeError):
+        it.run_command("/s", nome="Grog")
