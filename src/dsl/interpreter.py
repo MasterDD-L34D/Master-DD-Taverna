@@ -186,11 +186,13 @@ class DslAbort(Exception):
 class _ScritturaFallita(Exception):
     """Fail-stop (contratto esito save, regole 6-7): un verbo che scrive su
     porta e fallisce ferma il comando. Privata: non e' DslAbort (difetto del
-    modulo) e non arriva all'host; la cattura il run_command piu' esterno."""
+    modulo) e non arriva all'host; la cattura il punto d'ingresso
+    (run_command piu' esterno o run_input)."""
 
     def __init__(self, verbo: str, motivo: str):
         super().__init__(f"{verbo}: {motivo}")
         self.verbo = verbo
+        self.comando: str | None = None  # ultimo comando attraversato
         self.motivo = motivo
 
 
@@ -424,7 +426,7 @@ class Interpreter:
             self.state["game_mode"] = {"shared": _copy.deepcopy(_gm_shared)}
         self.scratch: dict[str, Any] = {}
         self.output_log: list[str] = []
-        self._nest = 0  # annidamento run_command (regola 6: non e' _depth)
+        self._nest = 0  # annidamento run_command/run_input (regola 6: non e' _depth)
         self.noop_log: list[dict[str, str]] = []
         self.events: list[dict[str, Any]] = []
         # ADR 008: nomi gia' risolvibili senza i params (stato, dati modulo,
@@ -628,7 +630,8 @@ class Interpreter:
         except _ScritturaFallita as fermo:
             if not outermost:
                 raise
-            self._chiudi_fermo(fermo, str(foto[1]), foto)
+            # comando digitato o chiamato dal nodo; altrimenti il nodo di partenza
+            self._chiudi_fermo(fermo, fermo.comando or str(foto[1]), foto)
         finally:
             self._nest -= 1
 
@@ -872,6 +875,7 @@ class Interpreter:
             )
         if fermo is not None:
             if not outermost:
+                fermo.comando = name
                 raise fermo  # risale al punto d'ingresso
             self._chiudi_fermo(fermo, name, foto)
 

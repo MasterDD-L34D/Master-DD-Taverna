@@ -2704,7 +2704,10 @@ def test_run_input_comando_fallito_riga_senza_eccezione(tmp_path):
     it = _wiz_ko(tmp_path, "GameMode.T.a")
     it.run_input("/interno")
     assert it.output_log == [RIGA_SAVE_KO]
-    assert [f["verbo"] for f in _fallite(it)] == ["save_session"]
+    # il comando digitato, non il nodo (review #581 P2)
+    assert [(f["verbo"], f["comando"]) for f in _fallite(it)] == [
+        ("save_session", "/interno")
+    ]
     assert get_path(it.state, "runtime.current_state") == "GameMode.T.a"
 
 
@@ -2716,3 +2719,23 @@ def test_run_input_contatore_pulito_dopo_fermo(tmp_path):
     it.run_command("/interno")
     assert len(_fallite(it)) == 2
     assert it.output_log == [RIGA_SAVE_KO, RIGA_SAVE_KO]
+
+
+def test_run_input_dslabort_azzera_contatore(tmp_path):
+    # regola 6: un DslAbort dentro run_input non lascia sporco il contatore
+    k = _mini(
+        tmp_path,
+        WIZ_FAILSTOP.replace(
+            "commands:\n",
+            "      rotto:\n        prompt: p\n        parse:\n"
+            "          any: {error: boom}\n"
+            "commands:\n",
+        ),
+    )
+    it = Interpreter(k, port=FakePort())
+    set_path(it.state, "runtime.current_state", "GameMode.T.rotto")
+    with pytest.raises(DslAbort):
+        it.run_input("x")
+    it.run_command("/interno")
+    assert it.output_log == [RIGA_SAVE_KO]
+    assert [f["comando"] for f in _fallite(it)] == ["/interno"]
