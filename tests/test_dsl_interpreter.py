@@ -2470,3 +2470,88 @@ def test_save_chiave_valida_valore_non_legato(tmp_path):
     assert it.output_log == ["Salvataggio non riuscito (parametro_non_legato)."]
     assert [f["motivo"] for f in _fallite(it)] == ["parametro_non_legato"]
     assert not port.data
+
+
+# ---- Contratto esito save, fetta 2: fail-stop su export ----
+
+EXPORT_FAILSTOP = """
+commands:
+  /e:
+    params: [format]
+    action:
+      - output: doc
+      - export: '{{ format }}'
+      - output: completato
+  /vuoto:
+    action:
+      - export: json
+      - output: completato
+  /esterno:
+    params: [format]
+    action:
+      - command: '/e format="{{ format }}"'
+      - output: esterno_ok
+"""
+
+
+def test_export_formato_non_valido_ferma_il_comando(tmp_path):
+    port = FakeExportPort()
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=port)
+    it.run_command("/e", format="exe")
+    assert "completato" not in it.output_log
+    assert it.output_log == ["doc", "Export non riuscito (formato_non_valido)."]
+    assert any("formato_export_non_valido" in e for e in it.events)  # regola 4
+    assert _fallite(it) == [
+        {"verbo": "export", "motivo": "formato_non_valido", "comando": "/e"}
+    ]
+    assert not port.files
+
+
+def test_export_senza_output_ferma_il_comando(tmp_path):
+    port = FakeExportPort()
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=port)
+    it.run_command("/vuoto")
+    assert it.output_log == ["Export non riuscito (nessun_output)."]
+    assert any("export_senza_output" in e for e in it.events)
+    assert [f["motivo"] for f in _fallite(it)] == ["nessun_output"]
+    assert not port.files
+
+
+def test_export_formato_non_legato_ferma_il_comando(tmp_path):
+    port = FakeExportPort()
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=port)
+    it.run_command("/e")  # format omesso
+    assert it.output_log == ["doc", "Export non riuscito (parametro_non_legato)."]
+    assert [f["motivo"] for f in _fallite(it)] == ["parametro_non_legato"]
+    assert not port.files
+
+
+def test_export_ok_stampa_successo_senza_scrittura_fallita(tmp_path):
+    port = FakeExportPort()
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=port)
+    it.run_command("/e", format="json")
+    assert it.output_log == ["doc", "completato"]
+    assert _fallite(it) == []
+    assert port.files == {"export_1.json": "doc"}
+
+
+def test_export_fallito_annidato_ferma_anche_il_chiamante(tmp_path):
+    it = Interpreter(_mini(tmp_path, EXPORT_FAILSTOP), export_port=FakeExportPort())
+    it.run_command("/esterno", format="exe")
+    assert "esterno_ok" not in it.output_log
+    assert it.output_log[-1] == "Export non riuscito (formato_non_valido)."
+    assert [f["comando"] for f in _fallite(it)] == ["/esterno"]
+
+
+def test_modulo_reale_export_build_formato_non_valido_non_mente(kernel: Kernel):
+    # gate sui moduli reali (fetta 2): export fallito su minmax_builder, nessuna
+    # eccezione verso l'host, copertura e G3 invariati dopo l'esecuzione
+    prima = (Interpreter(kernel).coverage_report(), kernel.static_check())
+    port = FakeExportPort()
+    it = Interpreter(kernel, port=FakePort(), export_port=port)
+    it.run_command("/export_build", format="exe")
+    assert not any("pronto" in str(riga) for riga in it.output_log)
+    assert it.output_log[-1] == "Export non riuscito (formato_non_valido)."
+    assert [f["motivo"] for f in _fallite(it)] == ["formato_non_valido"]
+    assert not port.files
+    assert (Interpreter(kernel).coverage_report(), kernel.static_check()) == prima

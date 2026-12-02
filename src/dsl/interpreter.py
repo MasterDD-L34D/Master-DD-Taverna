@@ -842,7 +842,8 @@ class Interpreter:
                     }
                 }
             )
-            self.output_log.append(f"Salvataggio non riuscito ({fermo.motivo}).")
+            riga = "Export" if fermo.verbo == "export" else "Salvataggio"
+            self.output_log.append(f"{riga} non riuscito ({fermo.motivo}).")
 
     def _run_actions(self, actions: list, params: dict, depth: int) -> None:
         for action in _as_list(actions):
@@ -1435,14 +1436,17 @@ class Interpreter:
         # porta dal contenuto della directory (mai un contatore volatile in
         # stato: review Codex P1 #555 giro 1).
         if self._skip_node(a.get("export"), "export:formato", params):
+            self._fermo("export", "parametro_non_legato")
             return
         fmt = self._rn(a.get("export"), params)
         ext = str(fmt).strip().lower() if fmt is not None else ""
         if ext not in EXPORT_EXTENSIONS:
             self.events.append({"formato_export_non_valido": str(fmt)[:40]})
+            self._fermo("export", "formato_non_valido")
             return
         if not self.output_log:
             self.events.append({"export_senza_output": ext})
+            self._fermo("export", "nessun_output")
             return
         name = self.export_port.write(ext, self.output_log[-1])
         self.scratch["exported_path"] = name
