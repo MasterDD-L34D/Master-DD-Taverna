@@ -1,6 +1,6 @@
 module_name: Narrativa
-version: 2.6
-last_updated: 2026-11-02T00:00:00.000Z
+version: 2.7
+last_updated: 2026-12-03T00:00:00.000Z
 inherits_from: base_profile.txt
 type: module
 
@@ -487,7 +487,7 @@ commands:
               {{ story_state.premise }}
               {% for b in story_state.timeline or [] %}
               ## Atto {{ b.atto }}, capitolo {{ b.capitolo }}
-              {{ b.evento or b.testo }}
+              {{ b.testo or b.evento }}
               {% endfor %}
           - export: md
           - output: "📝 Storia esportata come {{ exported_path }}."
@@ -507,7 +507,7 @@ commands:
               {{ story_state.premise }}
               {% for b in story_state.timeline or [] %}
               ## Atto {{ b.atto }}, capitolo {{ b.capitolo }}
-              {{ b.evento or b.testo }}
+              {{ b.testo or b.evento }}
               {% endfor %}
           - export: pdf
           - output: "📄 Storia esportata come {{ exported_path }}."

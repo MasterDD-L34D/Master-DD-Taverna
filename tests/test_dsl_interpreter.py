@@ -3284,3 +3284,14 @@ def test_narrative_bible_include_l_arco():
     it, port = _storia()
     it.run_command("/export_bible_md")
     assert "- Arco: want oro, need fiducia, lie solo io" in port.files["export_1.md"]
+
+
+def test_narrative_storia_preferisce_la_prosa_al_beat():
+    # Codex #587 (P2): `evento` e' l'etichetta del beat (Setup, Climax...),
+    # `testo` la prosa della scena: la storia esporta la prosa
+    it, port = _storia()
+    it.state["story_state"]["timeline"] = [
+        {"atto": 1, "capitolo": 1, "evento": "Setup", "testo": "Ilse entra."}
+    ]
+    it.run_command("/export_story_md")
+    assert "Ilse entra." in port.files["export_1.md"]
