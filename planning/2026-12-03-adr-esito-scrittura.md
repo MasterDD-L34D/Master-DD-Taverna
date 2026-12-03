@@ -83,9 +83,11 @@ quando il verbo fallisce. La verifica il gate statico
 `Kernel.static_check()["dopo_scrittura"]` (fetta 6). Il gate risolve il
 verbo come il runtime (prima chiave nota), segue la scrittura anche fuori dal
 ramo che la contiene e ammette un contenitore (`if`, `when`, ...) che contiene
-solo esiti. Limiti: guarda solo i `commands` (non le action dei nodi wizard,
-oggi nessuno scrive) e non segue un comando chiamato via `command:` /
-`route:` / `call_command:` che scrive. Anche `output_template` puo' fallire
+solo esiti. Segue anche le chiamate (`command:` / `route:` / `call_command:`,
+emendamento 2026-12-03): una chiamata a un comando che scrive, anche per via
+transitiva, conta come scrittura. Limiti: guarda solo i `commands` (non le
+action dei nodi wizard, oggi nessuno scrive) e non risolve un nome di comando
+scritto con un template (`{{ x }}`). Anche `output_template` puo' fallire
 (template mancante -> `DslAbort`): il gate lo ammette comunque come esito.
 
 ## Comportamenti cambiati verso l'host
@@ -159,3 +161,27 @@ Chiude i due rinviati della review della PR #582.
   diventerebbe un'eccezione per l'host.
 - **Rollback transazionale dello stato**: costo alto, nessun caso censito
   che lo richieda.
+
+## Emendamento 2026-12-03: il gate segue le chiamate
+
+Chiude il limite del gate statico sui comandi chiamati.
+
+- **Regola**: per `dopo_scrittura` una chiamata `command:` / `route:` /
+  `call_command:` a un comando che scrive (anche attraverso altre chiamate)
+  conta come scrittura. Il referto nomina la chiamata, es.
+  `/go: command /salva seguito da set`.
+- **Risoluzione del bersaglio**: come il runtime. La spec segue lo stesso
+  fallback di chiavi (`command` -> `route` -> `call_command`; `call_command`
+  -> `command`), la testa si legge con `shlex` (virgolette tolte; quoting
+  malformato: nessuna chiamata), poi nome esatto e primo token
+  (`/salva <k>`). Un nome con template non si risolve: nessun referto.
+- **Cicli e ordine**: chi scrive si calcola come punto fisso (si ripassa
+  finche' nessun comando nuovo risulta scrivente). Il risultato non dipende
+  dall'ordine dei comandi ne' dai cicli (review della PR #588).
+- **Moduli reali**: nessun referto. Un solo comando chiama un comando che
+  scrive (`/loot_export_vtt` -> `/export_vtt`) e dopo la chiamata non ha
+  action.
+- **Come si annulla**: togliere il ramo `_CHIAMATE` in
+  `_action_dopo_scrittura`; i test `test_gate_segue_*`,
+  `test_gate_scrittura_transitiva_*` e
+  `test_gate_vede_le_chiamate_dei_moduli_reali` lo segnalano.

@@ -204,27 +204,62 @@ _SOLO_ESITO = ("output", "output_template")
 _CONTENITORI = ("if", "when", "switch", "foreach", "for")
 
 
+_CHIAMATE = ("command", "route", "call_command")
+
+
+def _chiamato(action: dict, verbo: str, commands: dict) -> str | None:
+    """Il comando che una chiamata raggiunge, risolto come _v_command /
+    _v_call_command / _v_route e _dispatch_command: spec con lo stesso
+    fallback di chiavi, testa via shlex, nome esatto oppure primo token.
+    ponytail: un nome con template ("{{ x }}") non si risolve staticamente
+    -> None (nessun referto)."""
+    chiavi = {
+        "command": ("command", "route", "call_command"),
+        "call_command": ("call_command", "command"),
+    }.get(verbo, (verbo,))
+    spec = next((action.get(k) for k in chiavi if action.get(k)), None)
+    try:
+        token = shlex.split(spec) if isinstance(spec, str) else []
+    except ValueError:  # il runtime non chiama niente (tokenizzazione_fallita)
+        return None
+    if not token:
+        return None
+    testa = token[0]
+    if testa in commands:
+        return testa
+    return next((n for n in commands if n.split(" ", 1)[0] == testa), None)
+
+
 def _action_dopo_scrittura(commands: dict[str, dict]) -> list[str]:
     """Gate statico (ADR 016, regola di authoring): dopo un verbo che scrive,
     solo output / output_template. Il resto non girerebbe se il verbo
     fallisce, anche fuori dal ramo che lo contiene (il fermo risale). Un
     contenitore (if/when/switch/foreach/for) non e' un referto: lo sono le
-    sue action. ponytail: solo `commands`; non visti i nodi wizard (oggi
-    nessuno scrive) ne' un comando chiamato via command/route/call_command
-    che scrive (il fermo risale al chiamante): estendere qui se servira'."""
+    sue action. Una chiamata (command/route/call_command) a un comando che
+    scrive, anche per via transitiva, conta come scrittura: il fermo risale
+    al chiamante. ponytail: solo `commands`; non visti i nodi wizard (oggi
+    nessuno scrive): estendere qui se servira'."""
     out: list[str] = []
+    # comando -> prima scrittura (o None). Punto fisso: si ripassa finche'
+    # nessun comando nuovo risulta scrivente; indipendente dall'ordine e dai
+    # cicli (review #588 P2), monotono quindi al piu' len(commands) giri.
+    scrive: dict[str, str | None] = dict.fromkeys(commands)
 
-    def lista(name: str, node: Any, scritto: str | None) -> str | None:
+    def lista(name: str, node: Any, scritto: str | None, sink: list) -> str | None:
         for action in _as_list(node):
             if not isinstance(action, dict):
                 continue
             verbo = _verbo(action)
             if scritto and verbo not in _SOLO_ESITO + _CONTENITORI:
-                out.append(
+                sink.append(
                     f"{name}: {scritto} seguito da {verbo or next(iter(action), '?')}"
                 )
             if verbo in _VERBI_SCRITTURA:
                 scritto = scritto or verbo
+            if verbo in _CHIAMATE:
+                bersaglio = _chiamato(action, verbo, commands)
+                if bersaglio and scrive[bersaglio]:
+                    scritto = scritto or f"{verbo} {bersaglio}"
             if verbo not in _CONTENITORI:
                 continue
             # rami esclusivi: ognuno parte dallo stesso stato; una scrittura
@@ -235,12 +270,19 @@ def _action_dopo_scrittura(commands: dict[str, dict]) -> list[str]:
                 for c in _as_list(action.get("cases"))
                 if isinstance(c, dict)
             ]
-            dentro = [lista(name, r, scritto) for r in rami]
+            dentro = [lista(name, r, scritto, sink) for r in rami]
             scritto = scritto or next((d for d in dentro if d), None)
         return scritto
 
+    cambiato = True
+    while cambiato:
+        cambiato = False
+        for name, cmd in commands.items():
+            if not scrive[name]:
+                scrive[name] = lista(name, cmd.get("action"), None, [])
+                cambiato = cambiato or bool(scrive[name])
     for name, cmd in commands.items():
-        lista(name, cmd.get("action"), None)
+        lista(name, cmd.get("action"), None, out)
     return out
 
 
