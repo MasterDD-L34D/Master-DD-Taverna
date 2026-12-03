@@ -208,13 +208,23 @@ _CHIAMATE = ("command", "route", "call_command")
 
 
 def _chiamato(action: dict, verbo: str, commands: dict) -> str | None:
-    """Il comando che una chiamata raggiunge, risolto come _dispatch_command:
-    nome esatto oppure primo token. ponytail: un nome con template
-    ("{{ x }}") non si risolve staticamente -> None (nessun referto)."""
-    spec = action.get(verbo)
-    if not isinstance(spec, str) or not spec.split():
+    """Il comando che una chiamata raggiunge, risolto come _v_command /
+    _v_call_command / _v_route e _dispatch_command: spec con lo stesso
+    fallback di chiavi, testa via shlex, nome esatto oppure primo token.
+    ponytail: un nome con template ("{{ x }}") non si risolve staticamente
+    -> None (nessun referto)."""
+    chiavi = {
+        "command": ("command", "route", "call_command"),
+        "call_command": ("call_command", "command"),
+    }.get(verbo, (verbo,))
+    spec = next((action.get(k) for k in chiavi if action.get(k)), None)
+    try:
+        token = shlex.split(spec) if isinstance(spec, str) else []
+    except ValueError:  # il runtime non chiama niente (tokenizzazione_fallita)
         return None
-    testa = spec.split()[0]
+    if not token:
+        return None
+    testa = token[0]
     if testa in commands:
         return testa
     return next((n for n in commands if n.split(" ", 1)[0] == testa), None)
@@ -230,13 +240,10 @@ def _action_dopo_scrittura(commands: dict[str, dict]) -> list[str]:
     al chiamante. ponytail: solo `commands`; non visti i nodi wizard (oggi
     nessuno scrive): estendere qui se servira'."""
     out: list[str] = []
-    scrive: dict[str, str | None] = {}  # comando -> prima scrittura o None
-
-    def scrittura_di(nome: str) -> str | None:
-        if nome not in scrive:
-            scrive[nome] = None  # ciclo: in corso conta come "non scrive"
-            scrive[nome] = lista(nome, commands[nome].get("action"), None, [])
-        return scrive[nome]
+    # comando -> prima scrittura (o None). Punto fisso: si ripassa finche'
+    # nessun comando nuovo risulta scrivente; indipendente dall'ordine e dai
+    # cicli (review #588 P2), monotono quindi al piu' len(commands) giri.
+    scrive: dict[str, str | None] = dict.fromkeys(commands)
 
     def lista(name: str, node: Any, scritto: str | None, sink: list) -> str | None:
         for action in _as_list(node):
@@ -251,7 +258,7 @@ def _action_dopo_scrittura(commands: dict[str, dict]) -> list[str]:
                 scritto = scritto or verbo
             if verbo in _CHIAMATE:
                 bersaglio = _chiamato(action, verbo, commands)
-                if bersaglio and scrittura_di(bersaglio):
+                if bersaglio and scrive[bersaglio]:
                     scritto = scritto or f"{verbo} {bersaglio}"
             if verbo not in _CONTENITORI:
                 continue
@@ -267,6 +274,13 @@ def _action_dopo_scrittura(commands: dict[str, dict]) -> list[str]:
             scritto = scritto or next((d for d in dentro if d), None)
         return scritto
 
+    cambiato = True
+    while cambiato:
+        cambiato = False
+        for name, cmd in commands.items():
+            if not scrive[name]:
+                scrive[name] = lista(name, cmd.get("action"), None, [])
+                cambiato = cambiato or bool(scrive[name])
     for name, cmd in commands.items():
         lista(name, cmd.get("action"), None, out)
     return out

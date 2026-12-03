@@ -3133,6 +3133,61 @@ def test_gate_chiamate_cicliche_non_ricorrono(tmp_path):
     )
 
 
+def test_gate_ciclo_indipendente_dall_ordine(tmp_path):
+    # review #588 P2: /c raggiunge /x (che scrive) passando per un ciclo;
+    # il referto su /go non deve dipendere dall'ordine dei comandi
+    cmds = {
+        "/e": "  /e:\n    action: [{command: /x}]\n",
+        "/x": "  /x:\n    action: [{command: /c}, {save_session: {key: k, value: v}}]\n",
+        "/c": "  /c:\n    action: [{command: /x}]\n",
+        "/go": "  /go:\n    action: [{command: /c}, {set: build_state.a, value: 1}]\n",
+    }
+    for ordine in (["/e", "/x", "/c", "/go"], ["/go", "/e", "/x", "/c"]):
+        referti = _gate(tmp_path, "".join(cmds[n] for n in ordine))
+        assert "/go: command /c seguito da set" in referti, ordine
+
+
+def test_gate_bersaglio_come_il_runtime(tmp_path):
+    # review #588 P3: nome tra virgolette (shlex) e command vuoto con route
+    for chiamata in (
+        "{command: '\"/salva\" x'}",
+        "{command: '', route: /salva}",
+        "{call_command: '', command: /salva}",
+    ):
+        assert (
+            _gate(
+                tmp_path,
+                _SALVA + "  /go:\n    action:\n"
+                f"      - {chiamata}\n"
+                "      - set: build_state.x\n        value: 1\n",
+            )
+            != []
+        ), chiamata
+
+
+def test_gate_chiamante_prima_dello_scrivente(tmp_path):
+    # il punto fisso ripassa: /go -> /a -> /salva, con /salva definito dopo
+    assert _gate(
+        tmp_path,
+        "  /go:\n    action: [{command: /a}, {set: build_state.x, value: 1}]\n"
+        "  /a:\n    action: [{command: /b}]\n"
+        "  /b:\n    action: [{command: /salva}]\n" + _SALVA,
+    ) == ["/go: command /a seguito da set"]
+
+
+def test_gate_virgolette_malformate_nessun_referto(tmp_path):
+    # il runtime non chiama niente (tokenizzazione_fallita): niente crash
+    assert (
+        _gate(
+            tmp_path,
+            _SALVA + "  /go:\n    action:\n"
+            "      - command: '\"/salva'\n"
+            "      - set: build_state.x\n        value: 1\n",
+        )
+        == []
+    )
+
+
 def test_gate_vede_le_chiamate_dei_moduli_reali(kernel: Kernel):
     # non vacuita': /loot_export_vtt chiama /export_vtt, che esporta; un set
     # aggiunto dopo la chiamata va segnalato

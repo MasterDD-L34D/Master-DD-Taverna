@@ -170,9 +170,14 @@ Chiude il limite del gate statico sui comandi chiamati.
   `call_command:` a un comando che scrive (anche attraverso altre chiamate)
   conta come scrittura. Il referto nomina la chiamata, es.
   `/go: command /salva seguito da set`.
-- **Risoluzione del bersaglio**: come `_dispatch_command`, nome esatto e poi
-  primo token (`/salva <k>`). Un nome con template non si risolve: nessun
-  referto. Le chiamate cicliche non ricorrono.
+- **Risoluzione del bersaglio**: come il runtime. La spec segue lo stesso
+  fallback di chiavi (`command` -> `route` -> `call_command`; `call_command`
+  -> `command`), la testa si legge con `shlex` (virgolette tolte; quoting
+  malformato: nessuna chiamata), poi nome esatto e primo token
+  (`/salva <k>`). Un nome con template non si risolve: nessun referto.
+- **Cicli e ordine**: chi scrive si calcola come punto fisso (si ripassa
+  finche' nessun comando nuovo risulta scrivente). Il risultato non dipende
+  dall'ordine dei comandi ne' dai cicli (review della PR #588).
 - **Moduli reali**: nessun referto. Un solo comando chiama un comando che
   scrive (`/loot_export_vtt` -> `/export_vtt`) e dopo la chiamata non ha
   action.
