@@ -48,14 +48,19 @@ nessuna riga di successo puo' uscire.
    anche il chiamante. I punti d'ingresso sono `run_command` piu' esterno e
    `run_input`; condividono un contatore di annidamento sull'istanza,
    rimesso a posto nel `finally`. `scrittura_fallita.comando` nomina il
-   comando digitato (il piu' esterno), non quello annidato che ha fallito.
-   Ogni frame attraversato emette il proprio `update_parziale` prima di
-   risalire.
+   comando piu' esterno, non quello annidato che ha fallito: sotto
+   `run_command` e' il comando digitato; sotto `run_input` e' il comando
+   piu' esterno chiamato dal nodo oppure, se il verbo e' nelle action del
+   nodo senza comando intermedio, lo stato (nodo wizard) di partenza.
+   Ogni frame attraversato che ha action saltate emette il proprio
+   `update_parziale` prima di risalire.
 7. **Meccanica**: eccezione interna privata `_ScritturaFallita(verbo,
    motivo)`, sollevata dal verbo dopo il suo evento abituale e catturata
    solo ai punti d'ingresso. Non e' `DslAbort` (che segnala un difetto del
    modulo e risale all'host). Fuori da un punto d'ingresso il verbo resta
-   evento + no-op: nessuna eccezione verso l'host.
+   evento + no-op: nessuna eccezione verso l'host, nessuna riga di
+   fallimento e nessun evento `scrittura_fallita`, solo l'evento abituale
+   del verbo.
 8. **Stato corrente del wizard**: ogni punto d'ingresso fotografa
    `runtime.current_state` all'ingresso e, sul fermo, lo ripristina (con
    `pop` se era assente). Un input che fallisce una scrittura lascia il
