@@ -2999,11 +2999,15 @@ def test_gate_vede_le_scritture_dei_moduli_reali(kernel: Kernel):
     # la forma reale: un set dopo il save di un comando vero va segnalato
     from src.dsl.interpreter import _action_dopo_scrittura
 
-    nome, cmd = next(
+    reali = [
         (n, c)
         for n, c in kernel.commands.items()
-        if any("save_session" in a for a in c.get("action") or [])
-    )
+        if any(
+            isinstance(a, dict) and "save_session" in a for a in c.get("action") or []
+        )
+    ]
+    assert reali, "nessun comando reale con save_session al primo livello"
+    nome, cmd = reali[0]
     finto = copy.deepcopy(cmd)
     finto["action"].append({"set": "build_state.x", "value": 1})
     assert _action_dopo_scrittura({nome: finto}) == [
@@ -3017,3 +3021,28 @@ def test_gate_referto_nomina_il_verbo_non_la_prima_chiave(tmp_path):
         "      - save_session: {key: k, value: v}\n"
         "      - value: 1\n        set: build_state.x\n",
     ) == ["/go: save_session seguito da set"]
+
+
+def test_gate_corpi_di_foreach_for_e_cases(tmp_path):
+    # review #584 giro 2 P3: actions (foreach), do (for), cases.do (switch)
+    assert _dopo(
+        tmp_path,
+        "      - foreach: build_state.lista\n        actions:\n"
+        "          - save_session: {key: k, value: v}\n"
+        "          - set: build_state.x\n            value: 1\n",
+    ) == ["/go: save_session seguito da set"]
+    assert _dopo(
+        tmp_path,
+        "      - for: x in build_state.lista\n        do:\n"
+        "          - export: json\n"
+        "          - set: build_state.x\n            value: 1\n",
+    ) == ["/go: export seguito da set"]
+    switch = (
+        "      - switch: '{{ m }}'\n        cases:\n"
+        "          - when: a\n            do: [{save_session: {key: k, value: v}}]\n"
+        "          - when: b\n            do: [{set: build_state.x, value: 1}]\n"
+    )
+    assert _dopo(tmp_path, switch) == []  # case esclusivi
+    assert _dopo(tmp_path, switch + "      - append: build_state.l\n") == [
+        "/go: save_session seguito da append"
+    ]

@@ -944,10 +944,7 @@ class Interpreter:
             self._dispatch(action, params, depth)
 
     def _dispatch(self, a: dict, params: dict, depth: int) -> None:
-        verb = next(
-            (k for k in a if k in ESEGUIBILI or k in NO_OP or k in DOMAIN_VERBS),
-            None,
-        )
+        verb = _verbo(a)  # stessa risoluzione del gate dopo_scrittura
         if verb is None:
             self.noop_log.append({"verb": "?", "raw": str(a)[:120]})
             return
