@@ -25,4 +25,5 @@ piani in `planning/` e negli ADR in `planning/decisions.md`).
 - **Fail-stop**: regola per cui un esito di scrittura fallito ferma il
   comando in corso, e anche i comandi che lo hanno chiamato: nessuna action
   successiva gira e al posto della riga di successo esce una riga di
-  fallimento (ADR 016).
+  fallimento (ADR 016). Vale anche per una lettura (`load_session`,
+  `list_session_keys`) con errore di I/O (emendamento di ADR 016).

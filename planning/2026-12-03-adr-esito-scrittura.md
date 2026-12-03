@@ -116,12 +116,38 @@ oggi nessuno scrive) e non segue un comando chiamato via `command:` /
 
 ## Rinviati
 
-- `load_session` / `list_session_keys` propagano ancora errori di I/O
-  grezzi verso l'host (review della PR #582).
-- Il `dettaglio` dell'evento `errore_io` puo' contenere il percorso del file
-  store (review della PR #582).
+- Uno store annidato in modo patologico (`RecursionError` di `json.loads`)
+  esce ancora grezzo (review della PR #586).
 - Difetti dei moduli trovati durante il censimento (proposta, sezione 5.2):
   restano accodati, il contratto non li corregge.
+
+## Emendamento 2026-12-03: letture e dettaglio senza percorso
+
+Chiude i due rinviati della review della PR #582.
+
+- **Letture**: anche `load_session` e `list_session_keys` fermano il comando
+  quando la porta da' un errore di I/O (stesse eccezioni del punto 10), con
+  motivo `errore_io`. Censimento: tutti e 7 gli usi nei moduli hanno un ramo
+  "nessun salvataggio" / "nessuna storia"; proseguire con `None` o `[]`
+  stamperebbe quel falso esito su uno store illeggibile. Evento
+  `lettura_fallita: {verbo, motivo, comando}` (non `scrittura_fallita`), riga
+  "Lettura non riuscita (errore_io).". Fuori da un punto d'ingresso il verbo
+  lega comunque `None` / `[]`. Gli altri casi (chiave non valida, prefisso
+  non stringa) restano come prima: `None` / `[]` senza fermo. Il gate
+  statico (`dopo_scrittura`) non riguarda le letture.
+- **Comportamento rimosso verso l'host**: prima l'errore di I/O di una
+  lettura usciva grezzo da `run_command`.
+- **Store corrotto**: anche JSON valido che non e' un oggetto (`[]`,
+  `null`) conta come store illeggibile (`errore_io`), in lettura e in
+  scrittura. `JsonFilePort` non legge piu' il file nel costruttore: un store
+  corrotto non fa fallire `Interpreter()`, emerge al primo verbo.
+- **`dettaglio` di `errore_io`**: per un `OSError` e' `strerror` (es.
+  "Permission denied"), senza il percorso del file; per gli altri errori resta
+  `str(exc)`, che non contiene percorsi (al piu' un byte o un carattere
+  del contenuto). Il bersaglio dell'evento e' troncato a 80 caratteri.
+- **Come si annulla**: togliere i due `try` nei verbi di lettura e il ramo
+  `_VERBI_LETTURA` in `_chiudi_fermo`; i test `test_load_store_corrotto_*`,
+  `test_list_store_*` e `test_lettura_*` lo segnalano.
 
 ## Alternative scartate
 

@@ -186,6 +186,9 @@ class DslAbort(Exception):
 # errori della porta di scrittura (disco, permessi, file store illeggibile):
 # motivo errore_io, mai valore_non_serializzabile
 _ERRORI_IO = (OSError, json.JSONDecodeError, UnicodeDecodeError)
+# seguito ADR 016: una lettura fallita ferma il comando come una scrittura,
+# ma con evento lettura_fallita e riga "Lettura non riuscita"
+_VERBI_LETTURA = ("load_session", "list_session_keys")
 
 
 def _verbo(action: dict) -> str | None:
@@ -705,17 +708,16 @@ class Interpreter:
             set_path(self.state, "runtime.current_state", valore)
         elif isinstance(self.state.get("runtime"), dict):
             self.state["runtime"].pop("current_state", None)
+        if fermo.verbo in _VERBI_LETTURA:
+            evento, riga = "lettura_fallita", "Lettura non riuscita"
+        else:
+            evento = "scrittura_fallita"
+            riga = "Export" if fermo.verbo == "export" else "Salvataggio"
+            riga += " non riuscito"
         self.events.append(
-            {
-                "scrittura_fallita": {
-                    "verbo": fermo.verbo,
-                    "motivo": fermo.motivo,
-                    "comando": comando,
-                }
-            }
+            {evento: {"verbo": fermo.verbo, "motivo": fermo.motivo, "comando": comando}}
         )
-        riga = "Export" if fermo.verbo == "export" else "Salvataggio"
-        self.output_log.append(f"{riga} non riuscito ({fermo.motivo}).")
+        self.output_log.append(f"{riga} ({fermo.motivo}).")
 
     def _run_input(self, text: str, _depth: int) -> None:
         cur = get_path(self.state, "runtime.current_state")
@@ -1484,7 +1486,10 @@ class Interpreter:
     def _errore_io(self, verbo: str, bersaglio: str, exc: Exception) -> None:
         # contratto fetta 4: l'errore della porta non esce piu' grezzo verso
         # l'host; diventa evento + fermo con motivo errore_io
-        self.events.append({"errore_io": bersaglio, "dettaglio": str(exc)[:120]})
+        # review #582: str(OSError) contiene il path dello store; strerror no
+        # (None solo per OSError a un argomento, che non porta filename)
+        msg = exc.strerror if isinstance(exc, OSError) and exc.strerror else str(exc)
+        self.events.append({"errore_io": bersaglio[:80], "dettaglio": msg[:120]})
         self._fermo(verbo, "errore_io")
 
     def _fermo(self, verbo: str, motivo: str) -> None:
@@ -1497,7 +1502,14 @@ class Interpreter:
     def _v_load_session(self, a, params, depth):
         s = a["load_session"]
         key = self._session_key(s, params, "load_session")
-        self.scratch[s["as"]] = self.port.load(key) if key is not None else None
+        self.scratch[s["as"]] = None  # legato anche se il fermo e' no-op
+        if key is None:
+            return
+        try:
+            self.scratch[s["as"]] = self.port.load(key)
+        except _ERRORI_IO as exc:
+            # seguito ADR 016: None farebbe stampare "nessun salvataggio"
+            self._errore_io("load_session", key, exc)
 
     def _v_list_session_keys(self, a, params, depth):
         s = a["list_session_keys"]
@@ -1505,9 +1517,13 @@ class Interpreter:
             self.scratch[s["as"]] = []  # mai una lista da prefisso fabbricato
             return
         prefix = self._rn(s.get("prefix"), params)
-        self.scratch[s["as"]] = (
-            self.port.list(prefix) if isinstance(prefix, str) else []
-        )
+        self.scratch[s["as"]] = []
+        if not isinstance(prefix, str):
+            return
+        try:
+            self.scratch[s["as"]] = self.port.list(prefix)
+        except _ERRORI_IO as exc:
+            self._errore_io("list_session_keys", prefix, exc)
 
     def _v_emit_event(self, a, params, depth):
         e = a["emit_event"]
