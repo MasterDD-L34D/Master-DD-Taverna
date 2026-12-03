@@ -3054,3 +3054,20 @@ def test_gate_action_vuota_dopo_scrittura_non_rompe_il_check(tmp_path):
     assert _dopo(
         tmp_path, "      - save_session: {key: k, value: v}\n      - {}\n"
     ) == ["/go: save_session seguito da ?"]
+
+
+def test_encounter_save_load_param_name(tmp_path):
+    # /save_encounter e /load_encounter dichiarano il param `name`, lo stesso
+    # nome del primo argomento di run_command: prima del fix TypeError
+    # "got multiple values for argument 'name'" e il comando non partiva mai
+    from src.dsl.store import JsonFilePort
+
+    k = load_kernel(MODULES, only=("Encounter_Designer.txt",))
+    port = JsonFilePort(tmp_path / "store.json")
+    it = Interpreter(k, port=port)
+    it.state["encounter_state"] = {"enemies": ["goblin"]}
+    it.run_command("/save_encounter", name="cripta")
+    assert port.load("enc_cripta") == {"enemies": ["goblin"]}
+    it.state["encounter_state"] = {}
+    it.run_command("/load_encounter", name="cripta")
+    assert it.state["encounter_state"] == {"enemies": ["goblin"]}

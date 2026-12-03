@@ -882,7 +882,7 @@ class Interpreter:
         # gestita da run_input)
         set_path(self.state, "runtime.current_state", "IDLE")
 
-    def run_command(self, name: str, _depth: int = 0, **params: Any) -> None:
+    def run_command(self, name: str, /, _depth: int = 0, **params: Any) -> None:
         cmd = self.kernel.commands.get(name)
         if cmd is None:
             raise DslAbort(f"comando sconosciuto: {name}")
