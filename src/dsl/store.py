@@ -100,7 +100,7 @@ _ENV_EXPORTS_PATH = "MASTERS_DD_EXPORTS_PATH"
 # reso da template (quindi influenzabile da input utente): mai un nome
 # file arbitrario, mai path traversal.
 EXPORT_EXTENSIONS = frozenset(
-    {"json", "md", "markdown", "txt", "brew", "zip", "pdf", "canvas"}
+    {"json", "md", "markdown", "txt", "csv", "brew", "zip", "pdf", "canvas"}
 )
 
 

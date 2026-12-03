@@ -1,6 +1,6 @@
 module_name: Narrativa
-version: 2.6
-last_updated: 2026-11-02T00:00:00.000Z
+version: 2.7
+last_updated: 2026-12-03T00:00:00.000Z
 inherits_from: base_profile.txt
 type: module
 
@@ -432,44 +432,87 @@ commands:
   /export_bible_md:
     description: "Esporta Story Bible Markdown"
     action:
-      - output: "{{ '🚫 Export bloccato: QA incompleto (/qa_story).' if not story_state.qa.ready_for_export else '📚 Export story_bible.md pronto.' }}"
-      - when: "{{ story_state.qa.ready_for_export }}"
-        export:
-          format: md
-          filename: "story_bible.md"
-      - when: "{{ story_state.qa.ready_for_export }}"
-        output: "📚 Story Bible esportata come story_bible.md{{ ' — partial preview (truncated in QA)' if qa_result.preview_truncated else '' }}."
+      # ponytail: il verbo export persiste l'ultimo output, quindi prima il
+      # documento, poi export; il nome file lo assegna la porta (ADR 010)
+      - if: "{{ story_state.qa.ready_for_export }}"
+        then:
+          - output_template: |
+              # Story Bible -- {{ story_state.title }}
+              Genere: {{ story_state.genre }} | Tono: {{ story_state.tone }}
+
+              {{ story_state.premise }}
+
+              ## Protagonisti
+              {% for p in story_state.protagonists or [] %}
+              **{{ p.nome }}** -- {{ p.ruolo }}
+              - Motivazione: {{ p.motivazione }}
+              {% if p.arc %}- Arco: want {{ p.arc.want }}, need {{ p.arc.need }}, lie {{ p.arc.lie }}{% endif %}
+              {% endfor %}
+              ## Cast
+              {% for c in story_state.cast or [] %}- {{ c.nome }} ({{ c.ruolo }}) {{ c.note }}
+              {% endfor %}
+              ## Luoghi
+              {% for l in story_state.locations or [] %}- {{ l.nome }}: {{ l.descrizione }}
+              {% endfor %}
+          - export: md
+          - output: "📚 Story Bible esportata come {{ exported_path }}."
+        else:
+          - output: "🚫 Export bloccato: QA incompleto (/qa_story)."
   /export_beats_csv:
     description: "Esporta Beat Sheet (CSV)"
     action:
-      - output: "{{ '🚫 Export bloccato: QA incompleto (/qa_story).' if not story_state.qa.ready_for_export else '🧾 Export story_beats.csv pronto.' }}"
-      - when: "{{ story_state.qa.ready_for_export }}"
-        export:
-          format: csv
-          filename: "story_beats.csv"
-      - when: "{{ story_state.qa.ready_for_export }}"
-        output: "🧾 Beat Sheet esportato come story_beats.csv{{ ' — partial preview (truncated in QA)' if qa_result.preview_truncated else '' }}."
+      # ponytail: il verbo export persiste l'ultimo output, quindi prima il
+      # documento, poi export; il nome file lo assegna la porta (ADR 010)
+      - if: "{{ story_state.qa.ready_for_export }}"
+        then:
+          - output_template: |
+              atto,capitolo,evento
+              {% for b in story_state.timeline or [] %}{{ b.atto }},{{ b.capitolo }},"{{ (b.evento or b.testo or '') | replace('"', '""') }}"
+              {% endfor %}
+          - export: csv
+          - output: "🧾 Beat Sheet esportato come {{ exported_path }}."
+        else:
+          - output: "🚫 Export bloccato: QA incompleto (/qa_story)."
   /export_story_md:
     description: "Esporta la storia corrente in Markdown"
     action:
-      - output: "{{ '🚫 Export bloccato: QA incompleto (/qa_story).' if not story_state.qa.ready_for_export else '📝 Export narrative_story.md pronto.' }}"
-      - when: "{{ story_state.qa.ready_for_export }}"
-        export:
-          format: md
-          filename: "narrative_story.md"
-      - when: "{{ story_state.qa.ready_for_export }}"
-        output: "📝 Storia esportata come narrative_story.md{{ ' — partial preview (truncated in QA)' if qa_result.preview_truncated else '' }}."
+      # ponytail: il verbo export persiste l'ultimo output, quindi prima il
+      # documento, poi export; il nome file lo assegna la porta (ADR 010)
+      - if: "{{ story_state.qa.ready_for_export }}"
+        then:
+          - output_template: |
+              # {{ story_state.title }}
+              _{{ story_state.genre }} / {{ story_state.tone }}_
+
+              {{ story_state.premise }}
+              {% for b in story_state.timeline or [] %}
+              ## Atto {{ b.atto }}, capitolo {{ b.capitolo }}
+              {{ b.testo or b.evento }}
+              {% endfor %}
+          - export: md
+          - output: "📝 Storia esportata come {{ exported_path }}."
+        else:
+          - output: "🚫 Export bloccato: QA incompleto (/qa_story)."
   /export_story_pdf:
     description: "Esporta la storia corrente in PDF"
     action:
-      - output: "{{ '🚫 Export bloccato: QA incompleto (/qa_story).' if not story_state.qa.ready_for_export else '📄 Export narrative_story.pdf pronto.' }}"
-      - when: "{{ story_state.qa.ready_for_export }}"
-        export:
-          format: pdf
-          filename: "narrative_story.pdf"
-      - when: "{{ story_state.qa.ready_for_export }}"
-        output: "📄 Storia esportata come narrative_story.pdf{{ ' — partial preview (truncated in QA)' if qa_result.preview_truncated else '' }}."
+      # ponytail: il verbo export persiste l'ultimo output, quindi prima il
+      # documento, poi export; il nome file lo assegna la porta (ADR 010)
+      - if: "{{ story_state.qa.ready_for_export }}"
+        then:
+          - output_template: |
+              # {{ story_state.title }}
+              _{{ story_state.genre }} / {{ story_state.tone }}_
 
+              {{ story_state.premise }}
+              {% for b in story_state.timeline or [] %}
+              ## Atto {{ b.atto }}, capitolo {{ b.capitolo }}
+              {{ b.testo or b.evento }}
+              {% endfor %}
+          - export: pdf
+          - output: "📄 Storia esportata come {{ exported_path }}."
+        else:
+          - output: "🚫 Export bloccato: QA incompleto (/qa_story)."
   # Bridge verso altri moduli
   /spawn_npc_from_scene:
     description: "Invia seed PNG a Taverna NPC"
