@@ -218,7 +218,7 @@ def _action_dopo_scrittura(commands: dict[str, dict]) -> list[str]:
             verbo = _verbo(action)
             if scritto and verbo not in _SOLO_ESITO + _CONTENITORI:
                 out.append(
-                    f"{name}: {scritto} seguito da {verbo or next(iter(action))}"
+                    f"{name}: {scritto} seguito da {verbo or next(iter(action), '?')}"
                 )
             if verbo in _VERBI_SCRITTURA:
                 scritto = scritto or verbo

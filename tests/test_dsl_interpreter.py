@@ -3046,3 +3046,11 @@ def test_gate_corpi_di_foreach_for_e_cases(tmp_path):
     assert _dopo(tmp_path, switch + "      - append: build_state.l\n") == [
         "/go: save_session seguito da append"
     ]
+
+
+def test_gate_action_vuota_dopo_scrittura_non_rompe_il_check(tmp_path):
+    # Codex #584 P2: {} e' un no-op tollerato da _dispatch; il gate non
+    # deve sollevare StopIteration
+    assert _dopo(
+        tmp_path, "      - save_session: {key: k, value: v}\n      - {}\n"
+    ) == ["/go: save_session seguito da ?"]
