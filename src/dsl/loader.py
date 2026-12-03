@@ -135,6 +135,7 @@ class Kernel:
             "logic_errori": logic_errori,
             "template_errori": template_errori,
             "null_errori": _value_null_violations(self.commands),
+            "dopo_scrittura": _action_dopo_scrittura(self.commands),
         }
 
 
@@ -167,6 +168,36 @@ def _walk_actions(node: Any) -> Iterator[dict]:
         for case in action.get("cases") or []:
             if isinstance(case, dict):
                 yield from _walk_actions(case.get("do"))
+
+
+_VERBI_SCRITTURA = ("save_session", "export")
+_SOLO_ESITO = ("output", "output_template")
+
+
+def _action_dopo_scrittura(commands: dict[str, dict]) -> list[str]:
+    """ADR 016, regola di authoring: nella stessa lista di action, dopo un
+    verbo che scrive, solo output / output_template. Il resto non girerebbe
+    se il verbo fallisce (fail-stop). ponytail: solo `commands`, non le
+    action dei nodi wizard (state_machine); oggi nessun nodo scrive."""
+    out: list[str] = []
+
+    def lista(name: str, node: Any) -> None:
+        verbo = None
+        for action in node if isinstance(node, list) else [node]:
+            if not isinstance(action, dict):
+                continue
+            if verbo and not any(k in action for k in _SOLO_ESITO):
+                out.append(f"{name}: {verbo} seguito da {next(iter(action))}")
+            verbo = verbo or next((v for v in _VERBI_SCRITTURA if v in action), None)
+            for key in ("then", "else", "do", "actions"):
+                lista(name, action.get(key))
+            for case in action.get("cases") or []:
+                if isinstance(case, dict):
+                    lista(name, case.get("do"))
+
+    for name, cmd in commands.items():
+        lista(name, cmd.get("action"))
+    return out
 
 
 def _value_null_violations(commands: dict[str, dict]) -> list[str]:

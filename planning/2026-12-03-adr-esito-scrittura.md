@@ -79,8 +79,9 @@ nessuna riga di successo puo' uscire.
 
 Dopo un verbo che scrive, solo cio' che deve accadere SE ha scritto:
 `output` / `output_template`. Ogni altra action dopo il verbo non girera'
-quando il verbo fallisce. (Il controllo statico che la rende verificabile e'
-la fetta 6.)
+quando il verbo fallisce. La verifica il gate statico
+`Kernel.static_check()["dopo_scrittura"]` (fetta 6), sui `commands`; le
+action dei nodi wizard non sono coperte (oggi nessun nodo scrive).
 
 ## Comportamenti cambiati verso l'host
 
@@ -114,7 +115,6 @@ la fetta 6.)
   grezzi verso l'host (review della PR #582).
 - Il `dettaglio` dell'evento `errore_io` puo' contenere il percorso del file
   store (review della PR #582).
-- Controllo statico sulle action dopo un verbo che scrive (fetta 6).
 - Difetti dei moduli trovati durante il censimento (proposta, sezione 5.2):
   restano accodati, il contratto non li corregge.
 

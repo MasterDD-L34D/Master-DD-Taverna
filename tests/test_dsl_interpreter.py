@@ -2871,3 +2871,61 @@ def test_save_errore_non_io_della_porta_non_viene_inghiottito(tmp_path):
     it = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=_PortaBuggata())
     with pytest.raises(AttributeError):
         it.run_command("/s", nome="Grog")
+
+
+# ---- Contratto esito save, fetta 6: gate sulle action dopo una scrittura ----
+# ADR 016, regola di authoring: dopo un verbo che scrive, solo output /
+# output_template (il resto non girerebbe se il verbo fallisce).
+
+
+def test_gate_action_dopo_save_segnalata(tmp_path):
+    k = _mini(
+        tmp_path,
+        "commands:\n  /go:\n    action:\n"
+        "      - save_session: {key: k, value: v}\n"
+        "      - set: build_state.x\n        value: 1\n"
+        "      - output: ok\n",
+    )
+    assert k.static_check()["dopo_scrittura"] == ["/go: save_session seguito da set"]
+
+
+def test_gate_solo_output_dopo_scrittura_nessun_referto(tmp_path):
+    k = _mini(
+        tmp_path,
+        "commands:\n  /s:\n    action:\n"
+        "      - save_session: {key: k, value: v}\n"
+        "      - output: salvato\n"
+        "  /e:\n    action:\n"
+        "      - output: doc\n"
+        "      - export: json\n"
+        "      - output_template: fatto\n",
+    )
+    assert k.static_check()["dopo_scrittura"] == []
+
+
+def test_gate_action_dopo_export_annidato_in_then(tmp_path):
+    k = _mini(
+        tmp_path,
+        "commands:\n  /go:\n    action:\n"
+        "      - if: '{{ true }}'\n        then:\n"
+        "          - export: json\n"
+        "          - command: /altro\n",
+    )
+    assert k.static_check()["dopo_scrittura"] == ["/go: export seguito da command"]
+
+
+def test_gate_dopo_scrittura_moduli_reali_puliti(kernel: Kernel):
+    # atteso dal censimento della proposta (sezioni 2.1 e 2.3)
+    assert kernel.static_check()["dopo_scrittura"] == []
+
+
+def test_gate_action_dopo_output_che_segue_la_scrittura(tmp_path):
+    # l'output intermedio non "chiude" la scrittura: il set non girerebbe
+    k = _mini(
+        tmp_path,
+        "commands:\n  /go:\n    action:\n"
+        "      - save_session: {key: k, value: v}\n"
+        "      - output: ok\n"
+        "      - set: build_state.x\n        value: 1\n",
+    )
+    assert k.static_check()["dopo_scrittura"] == ["/go: save_session seguito da set"]
