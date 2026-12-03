@@ -3201,3 +3201,72 @@ def test_bersaglio_errore_io_troncato(tmp_path):
         {"list_session_keys": {"prefix": "p" * 200, "as": "ks"}}, {}, 0
     )
     assert [len(e["errore_io"]) for e in it.events if "errore_io" in e] == [80]
+
+
+# ---- narrative_flow: export mai eseguiti (contratto esito save, 5.2) ----
+
+
+def _storia(ready=True):
+    k = load_kernel(MODULES, only=("narrative_flow.txt",))
+    port = FakeExportPort()
+    it = Interpreter(k, export_port=port)
+    it.state["story_state"] = {
+        "title": "La Cripta di Vetro",
+        "genre": "Fantasy",
+        "tone": "Cupo",
+        "premise": "Un ladro deve restituire una reliquia.",
+        "protagonists": [{"nome": "Ilse", "ruolo": "ladra", "motivazione": "debito"}],
+        "timeline": [{"atto": 1, "capitolo": 1, "evento": "Furto alla cripta"}],
+        "qa": {"ready_for_export": ready},
+    }
+    return it, port
+
+
+@pytest.mark.parametrize(
+    "cmd, ext, atteso",
+    [
+        ("/export_bible_md", "md", "Ilse"),
+        ("/export_beats_csv", "csv", "Furto alla cripta"),
+        ("/export_story_md", "md", "Furto alla cripta"),
+        ("/export_story_pdf", "pdf", "La Cripta di Vetro"),
+    ],
+)
+def test_narrative_export_scrive_il_documento(cmd, ext, atteso):
+    # prima: `when` ed `export` nello stesso dict, `export` non girava mai e
+    # il comando stampava comunque "esportata come ..."
+    it, port = _storia()
+    it.run_command(cmd)
+    assert list(port.files) == [f"export_1.{ext}"]
+    doc = port.files[f"export_1.{ext}"]
+    assert atteso in doc and "pronto" not in doc and "esportat" not in doc
+    assert it.output_log[-1].endswith(f"export_1.{ext}.")
+
+
+@pytest.mark.parametrize(
+    "cmd",
+    ["/export_bible_md", "/export_beats_csv", "/export_story_md", "/export_story_pdf"],
+)
+def test_narrative_export_bloccato_senza_qa(cmd):
+    it, port = _storia(ready=False)
+    it.run_command(cmd)
+    assert port.files == {}
+    assert it.output_log == ["\U0001f6ab Export bloccato: QA incompleto (/qa_story)."]
+
+
+def test_narrative_export_porta_rotta_niente_successo():
+    it, _ = _storia()
+    it.export_port = _ExportRotto()
+    it.run_command("/export_story_md")
+    assert it.output_log[-1] == "Export non riuscito (errore_io)."
+
+
+def test_narrative_beats_csv_virgolette_raddoppiate():
+    it, port = _storia()
+    it.state["story_state"]["timeline"] = [
+        {"atto": 2, "capitolo": 1, "evento": 'Il "patto", rotto'}
+    ]
+    it.run_command("/export_beats_csv")
+    assert port.files["export_1.csv"].splitlines() == [
+        "atto,capitolo,evento",
+        '2,1,"Il ""patto"", rotto"',
+    ]

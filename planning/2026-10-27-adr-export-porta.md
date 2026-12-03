@@ -77,3 +77,11 @@ d'ingresso aggiunge la riga "Export non riuscito (<motivo>)." e l'evento
 `scrittura_fallita`; gli errori di I/O della porta diventano motivo
 `errore_io` invece di uscire verso l'host. Dettaglio:
 `planning/2026-12-03-adr-esito-scrittura.md`.
+
+## Emendamento 2026-12-03 (csv)
+
+`csv` entra nella whitelist. Lo dichiara `narrative_flow` `/export_beats_csv`,
+che prima non girava mai (`when` ed `export` nello stesso dict; contratto
+esito save, sezione 5.2). Come gli altri formati e' testo; il modulo rende il
+CSV con le virgolette raddoppiate. Il nome file resta della porta: i comandi
+di `narrative_flow` stampano `exported_path`, non un nome fisso.
