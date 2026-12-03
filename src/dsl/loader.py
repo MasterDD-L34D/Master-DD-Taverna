@@ -125,6 +125,10 @@ class Kernel:
         """G3: compile di ogni logic + parse di ogni stringa template."""
         import jinja2
 
+        # import pigro: interpreter importa loader (ciclo); il gate deve
+        # risolvere i verbi con gli stessi insiemi di _dispatch
+        from .interpreter import _action_dopo_scrittura
+
         logic_errori = list(self.helper_compile_errors)
         env = jinja2.Environment()
         template_errori: list[str] = []
@@ -135,6 +139,7 @@ class Kernel:
             "logic_errori": logic_errori,
             "template_errori": template_errori,
             "null_errori": _value_null_violations(self.commands),
+            "dopo_scrittura": _action_dopo_scrittura(self.commands),
         }
 
 
