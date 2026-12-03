@@ -19,3 +19,10 @@ piani in `planning/` e negli ADR in `planning/decisions.md`).
 - **Binding**: associazione tra params dichiarati e valori passati. I params
   non passati valgono `None` nelle condizioni (guardia), ma non vengono
   scritti nello stato.
+- **Esito di scrittura**: risultato di un verbo che scrive su porta
+  (`save_session`, `export`): `ok` oppure `fallito(motivo)`, con motivo da
+  un insieme chiuso. Non esiste un esito parziale (ADR 016).
+- **Fail-stop**: regola per cui un esito di scrittura fallito ferma il
+  comando in corso, e anche i comandi che lo hanno chiamato: nessuna action
+  successiva gira e al posto della riga di successo esce una riga di
+  fallimento (ADR 016).

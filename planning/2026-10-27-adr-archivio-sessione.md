@@ -75,3 +75,12 @@ accetta la porta in costruzione (default reale per il runtime).
   tra agenti → stati PG finirebbero nei commit altrui.
 - **goto_state come marcatore in a1**: nessun lettore (no oracolo), forma
   prematura rispetto alla fetta b.
+
+## Emendamento 2026-12-03 (ADR 016)
+
+Il verbo fallito ferma il comando: "evento + no-op del verbo" resta vero per
+il verbo, ma le action successive del comando non girano piu'. Il punto
+d'ingresso aggiunge la riga "Salvataggio non riuscito (<motivo>)." e l'evento
+`scrittura_fallita`; gli errori di I/O della porta diventano motivo
+`errore_io` invece di uscire verso l'host. Dettaglio:
+`planning/2026-12-03-adr-esito-scrittura.md`.

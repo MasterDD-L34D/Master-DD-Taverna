@@ -68,3 +68,12 @@ nell'output successivo — nessun file e' mai stato scritto (verbo no-op).
   lost update ADR 009 giro 2).
 - `export` come solo segnale (emit sulla porta): non chiude il
   requisito "l'artefatto esiste" della fetta a3.
+
+## Emendamento 2026-12-03 (ADR 016)
+
+Il verbo fallito ferma il comando: "evento + no-op del verbo" resta vero per
+il verbo, ma le action successive del comando non girano piu'. Il punto
+d'ingresso aggiunge la riga "Export non riuscito (<motivo>)." e l'evento
+`scrittura_fallita`; gli errori di I/O della porta diventano motivo
+`errore_io` invece di uscire verso l'host. Dettaglio:
+`planning/2026-12-03-adr-esito-scrittura.md`.
