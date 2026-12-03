@@ -24,7 +24,7 @@ nell'output successivo — nessun file e' mai stato scritto (verbo no-op).
 `export: <fmt>` con:
 
 1. **Formato** reso (`_rn`) → minuscolo → whitelist
-   `{json, md, markdown, txt, brew, zip, pdf, canvas}`. Formato non in
+   `{json, md, markdown, txt, csv, brew, zip, pdf, canvas}` (csv dal 2026-12-03). Formato non in
    whitelist (incluso path traversal come `../../x`): evento
    `formato_export_non_valido` + no-op — mai un nome file arbitrario
    da input utente. Formato con nomi non legati (template senza

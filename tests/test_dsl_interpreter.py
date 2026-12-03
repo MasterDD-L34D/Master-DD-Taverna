@@ -3215,7 +3215,14 @@ def _storia(ready=True):
         "genre": "Fantasy",
         "tone": "Cupo",
         "premise": "Un ladro deve restituire una reliquia.",
-        "protagonists": [{"nome": "Ilse", "ruolo": "ladra", "motivazione": "debito"}],
+        "protagonists": [
+            {
+                "nome": "Ilse",
+                "ruolo": "ladra",
+                "motivazione": "debito",
+                "arc": {"want": "oro", "need": "fiducia", "lie": "solo io"},
+            }
+        ],
         "timeline": [{"atto": 1, "capitolo": 1, "evento": "Furto alla cripta"}],
         "qa": {"ready_for_export": ready},
     }
@@ -3270,3 +3277,10 @@ def test_narrative_beats_csv_virgolette_raddoppiate():
         "atto,capitolo,evento",
         '2,1,"Il ""patto"", rotto"',
     ]
+
+
+def test_narrative_bible_include_l_arco():
+    # review #587 (P3): il ramo `p.arc` della bible non era esercitato
+    it, port = _storia()
+    it.run_command("/export_bible_md")
+    assert "- Arco: want oro, need fiducia, lie solo io" in port.files["export_1.md"]
