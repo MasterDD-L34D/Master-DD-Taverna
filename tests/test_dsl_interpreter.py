@@ -3087,3 +3087,81 @@ def test_encounter_percorso_digitato_e_chiave_depth(tmp_path):
     assert port.load("enc_cripta") == {"enemies": ["orco"]}
     it._dispatch_command("/save_encounter name=torre _depth=1", 0, {}, render=False)
     assert port.load("enc_torre") == {"enemies": ["orco"]}
+
+
+# ---- Seguito ADR 016: errori di I/O in lettura, dettaglio senza path ----
+
+LETTURA = """
+commands:
+  /l:
+    params: [nome]
+    action:
+      - load_session: { key: 'build_{{ nome }}', as: b }
+      - if: '{{ b is not none }}'
+        then: [ {output: caricata} ]
+        else: [ {output: nessuna} ]
+  /k:
+    action:
+      - list_session_keys: { prefix: build_, as: ks }
+      - if: '{{ ks | length > 0 }}'
+        then: [ {output: lista} ]
+        else: [ {output: vuota} ]
+"""
+
+
+def _lette(it):
+    return [e["lettura_fallita"] for e in it.events if "lettura_fallita" in e]
+
+
+def test_load_store_corrotto_ferma_senza_falso_non_trovato(tmp_path):
+    # censimento: i 7 load/list dei moduli hanno un ramo "nessun salvataggio";
+    # proseguire con None stamperebbe quel falso esito su store illeggibile
+    from src.dsl.store import JsonFilePort
+
+    path = tmp_path / "store.json"
+    port = JsonFilePort(path)  # lo store si guasta dopo l'init
+    path.write_text("{non json", encoding="utf-8")
+    it = Interpreter(_mini(tmp_path, LETTURA), port=port)
+    it.run_command("/l", nome="Grog")  # non solleva verso l'host
+    assert it.output_log == ["Lettura non riuscita (errore_io)."]
+    assert _lette(it) == [
+        {"verbo": "load_session", "motivo": "errore_io", "comando": "/l"}
+    ]
+    assert _fallite(it) == []  # una lettura non e' una scrittura fallita
+
+
+def test_list_store_non_utf8_ferma_senza_falsa_lista_vuota(tmp_path):
+    from src.dsl.store import JsonFilePort
+
+    path = tmp_path / "store.json"
+    port = JsonFilePort(path)  # lo store si guasta dopo l'init
+    path.write_bytes(b"\xff\xfe{}")
+    it = Interpreter(_mini(tmp_path, LETTURA), port=port)
+    it.run_command("/k")
+    assert it.output_log == ["Lettura non riuscita (errore_io)."]
+    assert any(e.get("errore_io") == "build_" for e in it.events)
+    assert [f["verbo"] for f in _lette(it)] == ["list_session_keys"]
+
+
+class _LetturaRotta(FakePort):
+    def load(self, key):
+        raise PermissionError(13, "Permission denied", "/segreto/store.json")
+
+    def list(self, prefix):
+        raise PermissionError(13, "Permission denied", "/segreto/store.json")
+
+
+def test_lettura_fuori_da_un_punto_d_ingresso_lega_comunque(tmp_path):
+    # fuori da run_command il fermo e' no-op: il nome deve restare legato
+    it = Interpreter(_mini(tmp_path, LETTURA), port=_LetturaRotta())
+    it._v_load_session({"load_session": {"key": "build_x", "as": "b"}}, {}, 0)
+    it._v_list_session_keys({"list_session_keys": {"prefix": "b", "as": "ks"}}, {}, 0)
+    assert it.scratch["b"] is None and it.scratch["ks"] == []
+
+
+def test_dettaglio_errore_io_senza_path(tmp_path):
+    # review #582: str(OSError) contiene il path dello store
+    it = Interpreter(_mini(tmp_path, LETTURA), port=_LetturaRotta())
+    it.run_command("/l", nome="Grog")
+    det = [e["dettaglio"] for e in it.events if "errore_io" in e]
+    assert det == ["Permission denied"]
