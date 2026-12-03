@@ -882,7 +882,9 @@ class Interpreter:
         # gestita da run_input)
         set_path(self.state, "runtime.current_state", "IDLE")
 
-    def run_command(self, name: str, /, _depth: int = 0, **params: Any) -> None:
+    def run_command(self, name: str, _depth: int = 0, /, **params: Any) -> None:
+        # name e _depth positional-only: un param di modulo o una chiave
+        # digitata con lo stesso nome finisce in **params (#585)
         cmd = self.kernel.commands.get(name)
         if cmd is None:
             raise DslAbort(f"comando sconosciuto: {name}")
@@ -1388,7 +1390,7 @@ class Interpreter:
                 else:
                     self.events.append({"argomento_posizionale_scolto": tok[:60]})
         self.run_command(
-            name, _depth=depth + 1, **{**kv, **(extra or {})}
+            name, depth + 1, **{**kv, **(extra or {})}
         )  # ALTA-2: depth si propaga; params action dichiarati > token stringa
 
     def _v_parse_json(self, a, params, depth):
