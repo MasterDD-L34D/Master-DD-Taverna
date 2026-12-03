@@ -80,8 +80,13 @@ nessuna riga di successo puo' uscire.
 Dopo un verbo che scrive, solo cio' che deve accadere SE ha scritto:
 `output` / `output_template`. Ogni altra action dopo il verbo non girera'
 quando il verbo fallisce. La verifica il gate statico
-`Kernel.static_check()["dopo_scrittura"]` (fetta 6), sui `commands`; le
-action dei nodi wizard non sono coperte (oggi nessun nodo scrive).
+`Kernel.static_check()["dopo_scrittura"]` (fetta 6). Il gate risolve il
+verbo come il runtime (prima chiave nota), segue la scrittura anche fuori dal
+ramo che la contiene e ammette un contenitore (`if`, `when`, ...) che contiene
+solo esiti. Limiti: guarda solo i `commands` (non le action dei nodi wizard,
+oggi nessuno scrive) e non segue un comando chiamato via `command:` /
+`route:` / `call_command:` che scrive. Anche `output_template` puo' fallire
+(template mancante -> `DslAbort`): il gate lo ammette comunque come esito.
 
 ## Comportamenti cambiati verso l'host
 

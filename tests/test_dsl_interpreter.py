@@ -2929,3 +2929,91 @@ def test_gate_action_dopo_output_che_segue_la_scrittura(tmp_path):
         "      - set: build_state.x\n        value: 1\n",
     )
     assert k.static_check()["dopo_scrittura"] == ["/go: save_session seguito da set"]
+
+
+def _dopo(tmp_path, azioni_yaml):
+    k = _mini(tmp_path, "commands:\n  /go:\n    action:\n" + azioni_yaml)
+    return k.static_check()["dopo_scrittura"]
+
+
+def test_gate_scrittura_annidata_ferma_anche_la_lista_esterna(tmp_path):
+    # review #584 P2: il fermo risale, il set esterno non girerebbe
+    assert _dopo(
+        tmp_path,
+        "      - if: '{{ true }}'\n        then:\n          - export: json\n"
+        "      - set: build_state.x\n        value: 1\n",
+    ) == ["/go: export seguito da set"]
+
+
+def test_gate_esito_condizionale_dopo_scrittura_ammesso(tmp_path):
+    # review #584 P2: un if che contiene solo output e' un esito, non un
+    # referto; un if che contiene un set e' un referto sul set
+    assert (
+        _dopo(
+            tmp_path,
+            "      - save_session: {key: k, value: v}\n"
+            "      - if: '{{ true }}'\n        then:\n          - output: ok\n"
+            "        else: {output: altro}\n",
+        )
+        == []
+    )
+    assert _dopo(
+        tmp_path,
+        "      - save_session: {key: k, value: v}\n"
+        "      - if: '{{ true }}'\n        then: {set: build_state.x, value: 1}\n",
+    ) == ["/go: save_session seguito da set"]
+
+
+def test_gate_rami_esclusivi_non_si_contaminano(tmp_path):
+    # una scrittura nel then non rende "dopo scrittura" l'else
+    assert (
+        _dopo(
+            tmp_path,
+            "      - if: '{{ true }}'\n        then: [{export: json}]\n"
+            "        else: [{set: build_state.x, value: 1}]\n",
+        )
+        == []
+    )
+
+
+def test_gate_verbo_risolto_come_il_runtime(tmp_path):
+    # review #584 P2: {when, export} esegue solo when (export morto): non e'
+    # una scrittura; il nome nel referto e' il verbo eseguito
+    assert (
+        _dopo(
+            tmp_path,
+            "      - when: '{{ true }}'\n        export: json\n"
+            "      - set: build_state.x\n        value: 1\n",
+        )
+        == []
+    )
+    assert _dopo(
+        tmp_path,
+        "      - export: json\n"
+        "      - when: '{{ true }}'\n        do: [{set: build_state.x, value: 1}]\n",
+    ) == ["/go: export seguito da set"]
+
+
+def test_gate_vede_le_scritture_dei_moduli_reali(kernel: Kernel):
+    # review #584 P3: il "zero referti" non e' vacuo solo se il gate visita
+    # la forma reale: un set dopo il save di un comando vero va segnalato
+    from src.dsl.interpreter import _action_dopo_scrittura
+
+    nome, cmd = next(
+        (n, c)
+        for n, c in kernel.commands.items()
+        if any("save_session" in a for a in c.get("action") or [])
+    )
+    finto = copy.deepcopy(cmd)
+    finto["action"].append({"set": "build_state.x", "value": 1})
+    assert _action_dopo_scrittura({nome: finto}) == [
+        f"{nome}: save_session seguito da set"
+    ]
+
+
+def test_gate_referto_nomina_il_verbo_non_la_prima_chiave(tmp_path):
+    assert _dopo(
+        tmp_path,
+        "      - save_session: {key: k, value: v}\n"
+        "      - value: 1\n        set: build_state.x\n",
+    ) == ["/go: save_session seguito da set"]

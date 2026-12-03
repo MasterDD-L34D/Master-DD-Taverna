@@ -188,6 +188,59 @@ class DslAbort(Exception):
 _ERRORI_IO = (OSError, json.JSONDecodeError, UnicodeDecodeError)
 
 
+def _verbo(action: dict) -> str | None:
+    """Il verbo che _dispatch esegue: la prima chiave nota, in ordine."""
+    return next(
+        (k for k in action if k in ESEGUIBILI or k in NO_OP or k in DOMAIN_VERBS),
+        None,
+    )
+
+
+_VERBI_SCRITTURA = ("save_session", "export")
+_SOLO_ESITO = ("output", "output_template")
+_CONTENITORI = ("if", "when", "switch", "foreach", "for")
+
+
+def _action_dopo_scrittura(commands: dict[str, dict]) -> list[str]:
+    """Gate statico (ADR 016, regola di authoring): dopo un verbo che scrive,
+    solo output / output_template. Il resto non girerebbe se il verbo
+    fallisce, anche fuori dal ramo che lo contiene (il fermo risale). Un
+    contenitore (if/when/switch/foreach/for) non e' un referto: lo sono le
+    sue action. ponytail: solo `commands`; non visti i nodi wizard (oggi
+    nessuno scrive) ne' un comando chiamato via command/route/call_command
+    che scrive (il fermo risale al chiamante): estendere qui se servira'."""
+    out: list[str] = []
+
+    def lista(name: str, node: Any, scritto: str | None) -> str | None:
+        for action in _as_list(node):
+            if not isinstance(action, dict):
+                continue
+            verbo = _verbo(action)
+            if scritto and verbo not in _SOLO_ESITO + _CONTENITORI:
+                out.append(
+                    f"{name}: {scritto} seguito da {verbo or next(iter(action))}"
+                )
+            if verbo in _VERBI_SCRITTURA:
+                scritto = scritto or verbo
+            if verbo not in _CONTENITORI:
+                continue
+            # rami esclusivi: ognuno parte dallo stesso stato; una scrittura
+            # in uno qualsiasi vale per le action che seguono il contenitore
+            rami = [action.get(k) for k in ("then", "else", "do", "actions")]
+            rami += [
+                c.get("do")
+                for c in _as_list(action.get("cases"))
+                if isinstance(c, dict)
+            ]
+            dentro = [lista(name, r, scritto) for r in rami]
+            scritto = scritto or next((d for d in dentro if d), None)
+        return scritto
+
+    for name, cmd in commands.items():
+        lista(name, cmd.get("action"), None)
+    return out
+
+
 class _ScritturaFallita(Exception):
     """Fail-stop (contratto esito save, regole 6-7): un verbo che scrive su
     porta e fallisce ferma il comando. Privata: non e' DslAbort (difetto del
