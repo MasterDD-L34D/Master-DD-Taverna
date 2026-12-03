@@ -3056,6 +3056,95 @@ def test_gate_action_vuota_dopo_scrittura_non_rompe_il_check(tmp_path):
     ) == ["/go: save_session seguito da ?"]
 
 
+# seguito ADR 016: il gate segue i comandi chiamati via command / route /
+# call_command. Un comando chiamato che scrive ferma anche il chiamante.
+_SALVA = (
+    "  /salva:\n    action:\n"
+    "      - if: '{{ true }}'\n        then: [{save_session: {key: k, value: v}}]\n"
+    "      - output: salvato\n"
+)
+
+
+def _gate(tmp_path, comandi_yaml):
+    return _mini(tmp_path, "commands:\n" + comandi_yaml).static_check()[
+        "dopo_scrittura"
+    ]
+
+
+def test_gate_segue_il_comando_chiamato_che_scrive(tmp_path):
+    for verbo in ("command", "route", "call_command"):
+        assert _gate(
+            tmp_path,
+            _SALVA + "  /go:\n    action:\n"
+            f"      - {verbo}: /salva\n"
+            "      - set: build_state.x\n        value: 1\n",
+        ) == [f"/go: {verbo} /salva seguito da set"], verbo
+
+
+def test_gate_comando_chiamato_senza_scrittura_nessun_referto(tmp_path):
+    assert (
+        _gate(
+            tmp_path,
+            "  /calcola:\n    action: [{set: build_state.y, value: 2}]\n"
+            "  /go:\n    action:\n"
+            "      - command: /calcola\n"
+            "      - set: build_state.x\n        value: 1\n",
+        )
+        == []
+    )
+
+
+def test_gate_scrittura_transitiva_e_nome_con_firma(tmp_path):
+    # /go -> /mezzo -> "/salva <k>" (match sul primo token, come il runtime)
+    assert _gate(
+        tmp_path,
+        _SALVA.replace("/salva:", "'/salva <k>':")
+        + "  /mezzo:\n    action: [{route: '/salva {{ k }}'}]\n"
+        "  /go:\n    action:\n"
+        "      - command: /mezzo\n"
+        "      - append: build_state.l\n",
+    ) == ["/go: command /mezzo seguito da append"]
+
+
+def test_gate_nome_esatto_prima_del_primo_token(tmp_path):
+    # come il runtime: "/salva" esiste, quindi "/salva <k>" (che scrive) non
+    # e' il bersaglio anche se viene prima
+    assert (
+        _gate(
+            tmp_path,
+            _SALVA.replace("/salva:", "'/salva <k>':")
+            + "  /salva:\n    action: [{output: niente}]\n"
+            "  /go:\n    action:\n"
+            "      - command: /salva\n"
+            "      - set: build_state.x\n        value: 1\n",
+        )
+        == []
+    )
+
+
+def test_gate_chiamate_cicliche_non_ricorrono(tmp_path):
+    assert (
+        _gate(
+            tmp_path,
+            "  /a:\n    action: [{command: /b}, {set: build_state.x, value: 1}]\n"
+            "  /b:\n    action: [{command: /a}]\n",
+        )
+        == []
+    )
+
+
+def test_gate_vede_le_chiamate_dei_moduli_reali(kernel: Kernel):
+    # non vacuita': /loot_export_vtt chiama /export_vtt, che esporta; un set
+    # aggiunto dopo la chiamata va segnalato
+    from src.dsl.interpreter import _action_dopo_scrittura
+
+    comandi = copy.deepcopy(kernel.commands)
+    comandi["/loot_export_vtt"]["action"].append({"set": "build_state.x", "value": 1})
+    assert "/loot_export_vtt: call_command /export_vtt seguito da set" in (
+        _action_dopo_scrittura(comandi)
+    )
+
+
 def test_encounter_save_load_param_name(tmp_path):
     # /save_encounter e /load_encounter dichiarano il param `name`, lo stesso
     # nome del primo argomento di run_command: prima del fix TypeError
