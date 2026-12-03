@@ -1489,7 +1489,7 @@ class Interpreter:
         # review #582: str(OSError) contiene il path dello store; strerror no
         # (None solo per OSError a un argomento, che non porta filename)
         msg = exc.strerror if isinstance(exc, OSError) and exc.strerror else str(exc)
-        self.events.append({"errore_io": bersaglio, "dettaglio": msg[:120]})
+        self.events.append({"errore_io": bersaglio[:80], "dettaglio": msg[:120]})
         self._fermo(verbo, "errore_io")
 
     def _fermo(self, verbo: str, motivo: str) -> None:

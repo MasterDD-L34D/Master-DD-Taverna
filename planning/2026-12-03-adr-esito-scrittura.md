@@ -116,6 +116,8 @@ oggi nessuno scrive) e non segue un comando chiamato via `command:` /
 
 ## Rinviati
 
+- Uno store annidato in modo patologico (`RecursionError` di `json.loads`)
+  esce ancora grezzo (review della PR #586).
 - Difetti dei moduli trovati durante il censimento (proposta, sezione 5.2):
   restano accodati, il contratto non li corregge.
 
@@ -135,9 +137,14 @@ Chiude i due rinviati della review della PR #582.
   statico (`dopo_scrittura`) non riguarda le letture.
 - **Comportamento rimosso verso l'host**: prima l'errore di I/O di una
   lettura usciva grezzo da `run_command`.
+- **Store corrotto**: anche JSON valido che non e' un oggetto (`[]`,
+  `null`) conta come store illeggibile (`errore_io`), in lettura e in
+  scrittura. `JsonFilePort` non legge piu' il file nel costruttore: un store
+  corrotto non fa fallire `Interpreter()`, emerge al primo verbo.
 - **`dettaglio` di `errore_io`**: per un `OSError` e' `strerror` (es.
   "Permission denied"), senza il percorso del file; per gli altri errori resta
-  `str(exc)`, che non contiene percorsi.
+  `str(exc)`, che non contiene percorsi (al piu' un byte o un carattere
+  del contenuto). Il bersaglio dell'evento e' troncato a 80 caratteri.
 - **Come si annulla**: togliere i due `try` nei verbi di lettura e il ramo
   `_VERBI_LETTURA` in `_chiudi_fermo`; i test `test_load_store_corrotto_*`,
   `test_list_store_*` e `test_lettura_*` lo segnalano.

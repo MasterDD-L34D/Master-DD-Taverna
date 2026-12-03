@@ -3165,3 +3165,39 @@ def test_dettaglio_errore_io_senza_path(tmp_path):
     it.run_command("/l", nome="Grog")
     det = [e["dettaglio"] for e in it.events if "errore_io" in e]
     assert det == ["Permission denied"]
+
+
+def test_store_non_oggetto_e_errore_io_non_attributeerror(tmp_path):
+    # review #586 (P2): `[]` e' JSON valido ma non uno store; prima load/list
+    # davano AttributeError grezzo verso l'host
+    from src.dsl.store import JsonFilePort
+
+    path = tmp_path / "store.json"
+    path.write_text("[]", encoding="utf-8")
+    it = Interpreter(_mini(tmp_path, LETTURA), port=JsonFilePort(path))
+    it.run_command("/l", nome="Grog")
+    assert it.output_log == ["Lettura non riuscita (errore_io)."]
+    it2 = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=JsonFilePort(path))
+    it2.run_command("/s", nome="Grog")  # accusa lo store, non il valore
+    assert [f["motivo"] for f in _fallite(it2)] == ["errore_io"]
+
+
+def test_store_corrotto_prima_dell_init_non_rompe_il_costruttore(tmp_path):
+    # review #586 (P2): JsonFilePort() leggeva il file nel costruttore, fuori
+    # da ogni punto d'ingresso: Interpreter() sollevava su store corrotto
+    from src.dsl.store import JsonFilePort
+
+    path = tmp_path / "store.json"
+    path.write_text("{non json", encoding="utf-8")
+    it = Interpreter(_mini(tmp_path, LETTURA), port=JsonFilePort(path))
+    it.run_command("/k")
+    assert it.output_log == ["Lettura non riuscita (errore_io)."]
+
+
+def test_bersaglio_errore_io_troncato(tmp_path):
+    # review #586 (P3): il prefisso non ha whitelist ne' limite di lunghezza
+    it = Interpreter(_mini(tmp_path, LETTURA), port=_LetturaRotta())
+    it._v_list_session_keys(
+        {"list_session_keys": {"prefix": "p" * 200, "as": "ks"}}, {}, 0
+    )
+    assert [len(e["errore_io"]) for e in it.events if "errore_io" in e] == [80]

@@ -40,8 +40,18 @@ class JsonFilePort:
         self.path = Path(path)
         self._data: dict[str, Any] = {}
         self.events_log: list[dict[str, Any]] = []
-        if self.path.exists():
-            self._data = json.loads(self.path.read_text(encoding="utf-8"))
+        # niente lettura qui (review #586): load/list rileggono comunque, e un
+        # errore nel costruttore uscirebbe fuori da ogni punto d'ingresso
+
+    def _leggi(self) -> dict[str, Any]:
+        """Store dal disco. JSON valido ma non oggetto (`[]`, `null`) e'
+        uno store corrotto: JSONDecodeError, come per il JSON malformato,
+        cosi' i verbi lo vedono come errore_io (review #586)."""
+        text = self.path.read_text(encoding="utf-8")
+        data = json.loads(text)
+        if not isinstance(data, dict):
+            raise json.JSONDecodeError("store non e' un oggetto JSON", text, 0)
+        return data
 
     def save(self, key: str, value: Any) -> None:
         """Scrittura atomica (tmp + os.replace) in read-modify-write: ogni
@@ -52,9 +62,7 @@ class JsonFilePort:
         dopo la serializzazione: un valore non serializzabile (TypeError da
         json.dumps) non resta ne' in _data ne' su disco (giro 1). Lo snapshot
         e' deepcopy del chiamante (verb), non qui."""
-        fresh: dict[str, Any] = {}
-        if self.path.exists():
-            fresh = json.loads(self.path.read_text(encoding="utf-8"))
+        fresh = self._leggi() if self.path.exists() else {}
         fresh[key] = value
         payload = json.dumps(fresh, ensure_ascii=False, indent=1)
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -72,7 +80,7 @@ class JsonFilePort:
         altre istanze dopo la nostra init (review Codex P2 #554 giro 5).
         TOCTOU tra processi concorrenti: fuori scope, modello sequenziale."""
         if self.path.exists():
-            self._data = json.loads(self.path.read_text(encoding="utf-8"))
+            self._data = self._leggi()
 
     def load(self, key: str) -> Any:
         self._refresh()
