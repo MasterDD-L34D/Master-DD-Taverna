@@ -24,7 +24,7 @@ from jinja2.visitor import NodeVisitor
 
 from .loader import DENIED_BUILTINS, Kernel, _safe_import
 from .state import _MISSING, get_path, set_path
-from .store import EXPORT_EXTENSIONS, ExportDirPort, JsonFilePort
+from .store import EXPORT_EXTENSIONS, ExportDirPort, JsonFilePort, loads
 
 MAX_DEPTH = 8
 _MISSING = object()
@@ -1442,7 +1442,7 @@ class Interpreter:
         if self._skip_node(o.get("input"), f"parse_json:{o.get('as')}", params):
             self.scratch.pop(o.get("as"), None)  # Codex P2 giro 2: stale
             return
-        self.scratch[o["as"]] = json.loads(self._rs(o["input"], params))
+        self.scratch[o["as"]] = loads(self._rs(o["input"], params))
 
     def _v_find_in(self, a, params, depth):
         f = a["find_in"]
