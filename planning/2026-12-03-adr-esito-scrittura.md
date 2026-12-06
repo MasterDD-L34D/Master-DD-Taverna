@@ -118,8 +118,11 @@ scritto con un template (`{{ x }}`). Anche `output_template` puo' fallire
 
 ## Rinviati
 
-- Uno store annidato in modo patologico (`RecursionError` di `json.loads`)
-  esce ancora grezzo (review della PR #586).
+- ~~Uno store annidato in modo patologico (`RecursionError` di `json.loads`)
+  esce ancora grezzo (review della PR #586).~~ Chiuso il 2026-12-06:
+  `JsonFilePort._leggi` lo tratta come store corrotto (`JSONDecodeError`),
+  quindi errore_io come il JSON malformato. Si annulla con il revert del
+  commit.
 - Difetti dei moduli trovati durante il censimento (proposta, sezione 5.2):
   restano accodati, il contratto non li corregge.
 
