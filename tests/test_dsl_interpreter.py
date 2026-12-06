@@ -3326,6 +3326,21 @@ def test_store_non_oggetto_e_errore_io_non_attributeerror(tmp_path):
     assert [f["motivo"] for f in _fallite(it2)] == ["errore_io"]
 
 
+def test_store_annidato_troppo_e_errore_io_non_recursionerror(tmp_path):
+    # ADR 016 "Rinviati" (review #586): json.loads su uno store annidato oltre
+    # il limite di ricorsione dava RecursionError grezzo verso l'host
+    from src.dsl.store import JsonFilePort
+
+    path = tmp_path / "store.json"
+    path.write_text('{"k": ' + "[" * 100_000 + "]" * 100_000 + "}", encoding="utf-8")
+    it = Interpreter(_mini(tmp_path, LETTURA), port=JsonFilePort(path))
+    it.run_command("/l", nome="Grog")
+    assert it.output_log == ["Lettura non riuscita (errore_io)."]
+    it2 = Interpreter(_mini(tmp_path, SAVE_FAILSTOP), port=JsonFilePort(path))
+    it2.run_command("/s", nome="Grog")  # accusa lo store, non il valore
+    assert [f["motivo"] for f in _fallite(it2)] == ["errore_io"]
+
+
 def test_store_corrotto_prima_dell_init_non_rompe_il_costruttore(tmp_path):
     # review #586 (P2): JsonFilePort() leggeva il file nel costruttore, fuori
     # da ogni punto d'ingresso: Interpreter() sollevava su store corrotto

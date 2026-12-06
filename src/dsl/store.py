@@ -46,9 +46,15 @@ class JsonFilePort:
     def _leggi(self) -> dict[str, Any]:
         """Store dal disco. JSON valido ma non oggetto (`[]`, `null`) e'
         uno store corrotto: JSONDecodeError, come per il JSON malformato,
-        cosi' i verbi lo vedono come errore_io (review #586)."""
+        cosi' i verbi lo vedono come errore_io (review #586). Anche uno store
+        annidato oltre il limite di ricorsione (ADR 016, "Rinviati")."""
         text = self.path.read_text(encoding="utf-8")
-        data = json.loads(text)
+        try:
+            data = json.loads(text)
+        except RecursionError:
+            raise json.JSONDecodeError(
+                "store annidato troppo in profondita'", text, 0
+            ) from None
         if not isinstance(data, dict):
             raise json.JSONDecodeError("store non e' un oggetto JSON", text, 0)
         return data
