@@ -258,6 +258,17 @@ def test_parse_json_in_scratch_e_foreach(tmp_path):
     assert it.output_log == ["1", "2"]
 
 
+def test_parse_json_annidato_troppo_e_jsondecodeerror_non_recursionerror(tmp_path):
+    # come il JSON malformato (ADR 016, "Rinviati"): niente RecursionError grezzo
+    k = _mini(
+        tmp_path,
+        "commands:\n  /go:\n    params: [x]\n    action:\n"
+        "      - parse_json: {input: '{{ x }}', as: r}\n",
+    )
+    with pytest.raises(json.JSONDecodeError):
+        Interpreter(k).run_command("/go", x="[" * 100_000 + "]" * 100_000)
+
+
 def test_action_dict_singolo_normalizzato(tmp_path):
     # MEDIA-4: then: {command: /x} (dict invece di lista) non e' piu' silenzioso
     k = _mini(

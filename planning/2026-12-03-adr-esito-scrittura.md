@@ -123,6 +123,11 @@ scritto con un template (`{{ x }}`). Anche `output_template` puo' fallire
   `JsonFilePort._leggi` lo tratta come store corrotto (`JSONDecodeError`),
   quindi errore_io come il JSON malformato. Si annulla con il revert del
   commit.
+- ~~Il verbo `parse_json` ha lo stesso `RecursionError` su un input annidato
+  in modo patologico.~~ Chiuso il 2026-12-06: lo store e `parse_json` usano
+  lo stesso `store.loads`, che lo tratta come JSON malformato
+  (`JSONDecodeError`, che oggi esce verso l'host come per ogni input
+  malformato). Si annulla con il revert del commit.
 - Difetti dei moduli trovati durante il censimento (proposta, sezione 5.2):
   restano accodati, il contratto non li corregge.
 

@@ -25,6 +25,18 @@ def default_path() -> Path:
     return Path(__file__).resolve().parents[2] / "var" / "sessions" / "store.json"
 
 
+def loads(text: str) -> Any:
+    """json.loads, ma un testo annidato oltre il limite di ricorsione e'
+    JSONDecodeError come il JSON malformato, non RecursionError (ADR 016,
+    "Rinviati"). Lo usano lo store e il verbo parse_json."""
+    try:
+        return json.loads(text)
+    except RecursionError:
+        raise json.JSONDecodeError(
+            "JSON annidato troppo in profondita'", text, 0
+        ) from None
+
+
 class JsonFilePort:
     """Porta JSON su file unico: save/load/list + emit in memoria.
 
@@ -49,12 +61,7 @@ class JsonFilePort:
         cosi' i verbi lo vedono come errore_io (review #586). Anche uno store
         annidato oltre il limite di ricorsione (ADR 016, "Rinviati")."""
         text = self.path.read_text(encoding="utf-8")
-        try:
-            data = json.loads(text)
-        except RecursionError:
-            raise json.JSONDecodeError(
-                "store annidato troppo in profondita'", text, 0
-            ) from None
+        data = loads(text)
         if not isinstance(data, dict):
             raise json.JSONDecodeError("store non e' un oggetto JSON", text, 0)
         return data
