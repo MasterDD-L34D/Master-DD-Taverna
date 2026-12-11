@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -147,12 +148,35 @@ def index_modules(
     )
 
 
+def _is_local_catalog(catalog: dict) -> bool:
+    """Definizione unica di catalogo locale: flag `local_only` o componente
+    `pi_local_only` nel percorso relativo dichiarato dal manifest.
+
+    Un "file" non stringa (manifest malformato) non solleva qui: si ricade
+    sulla sottostringa di str(), come prima, cosi' il catalogo viene saltato
+    o fallisce piu' avanti esattamente come prima.
+    """
+    if catalog.get("local_only", False):
+        return True
+    file = catalog.get("file", "")
+    if isinstance(file, str):
+        return "pi_local_only" in Path(file).parts
+    return "pi_local_only" in str(file)
+
+
 def _catalog_entries(catalog: dict, reference_dir: Path, include_local: bool):
     """Return the list of entries for a manifest catalog, or None if skipped."""
     path = reference_dir / catalog.get("file", "")
+    is_local = _is_local_catalog(catalog)
     if not path.exists():
+        if is_local and include_local:
+            kind = catalog.get("kind") or Path(catalog.get("file", "")).stem
+            warnings.warn(
+                f"Catalogo locale assente, saltato: kind={kind} file={path}",
+                UserWarning,
+                stacklevel=2,
+            )
         return None
-    is_local = catalog.get("local_only", False) or "pi_local_only" in path.parts
     if is_local and not include_local:
         return None
     data = json.load(open(path, encoding="utf-8"))
@@ -186,9 +210,7 @@ def index_reference_catalog(
     for catalog in catalogs:
         if not isinstance(catalog, dict):
             continue
-        is_local = catalog.get("local_only", False) or "pi_local_only" in str(
-            catalog.get("file", "")
-        )
+        is_local = _is_local_catalog(catalog)
         if is_local:
             if not include_local:
                 continue
