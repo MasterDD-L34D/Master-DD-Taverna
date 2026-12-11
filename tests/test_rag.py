@@ -297,7 +297,9 @@ def test_missing_local_catalog_warns_and_keeps_indexing_others(tmp_path, missing
     matching = [m for m in messages if missing["kind"] in m and expected_path in m]
     assert len(matching) == 1, messages
     assert n == 1
-    assert [c["source"] for c in store.chunks] == ["reference::synthetic::Voce Fittizia"]
+    assert [c["source"] for c in store.chunks] == [
+        "reference::synthetic::Voce Fittizia"
+    ]
 
 
 def test_each_missing_local_catalog_gets_its_own_warning(tmp_path):
@@ -373,7 +375,9 @@ def test_present_local_catalog_is_indexed_without_warning(tmp_path, present):
 
     assert messages == []
     assert n == 1
-    assert [c["source"] for c in store.chunks] == ["reference::synthetic::Voce Fittizia"]
+    assert [c["source"] for c in store.chunks] == [
+        "reference::synthetic::Voce Fittizia"
+    ]
 
 
 @pytest.mark.parametrize("include_local", [False, True])
@@ -453,7 +457,9 @@ def test_non_string_file_of_local_catalog_is_skipped_without_include_local(
     [
         pytest.param({"file": 123, "local_only": True}, id="int_local_only"),
         pytest.param({"file": None, "local_only": True}, id="none_local_only"),
-        pytest.param({"file": ["pi_local_only/synthetic.json"]}, id="lista_pi_local_only"),
+        pytest.param(
+            {"file": ["pi_local_only/synthetic.json"]}, id="lista_pi_local_only"
+        ),
     ],
 )
 def test_non_string_file_of_local_catalog_still_raises_with_include_local(
@@ -466,9 +472,7 @@ def test_non_string_file_of_local_catalog_still_raises_with_include_local(
     _write_synthetic_manifest(reference_dir, [dict(catalog, kind="synth_bad_file")])
 
     with pytest.raises(TypeError):
-        _index_catalog_collecting_warnings(
-            reference_dir, tmp_path, include_local=True
-        )
+        _index_catalog_collecting_warnings(reference_dir, tmp_path, include_local=True)
 
 
 @pytest.mark.parametrize(
