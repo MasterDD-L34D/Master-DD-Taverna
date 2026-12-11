@@ -1,6 +1,6 @@
 module_name: Documenti
-version: 1.7
-last_updated: 2026-07-18
+version: 1.8
+last_updated: 2026-12-11
 inherits_from: base_profile.txt
 type: module
 
@@ -453,8 +453,56 @@ commands:
             then:
               - output: "❌ Export bloccato: servono almeno 1 RAW/PFS (Archivist/Ruling)."
             else:
-              - output: "📤 Export {{format}} avviato (md/pdf/canvas/zip)."
+              # ADR 010/016: il documento precede export; il successo usa il path reale.
+              - output_template: |
+                  {%- macro render_sezione(nome) -%}
+                  ## {{ nome }}
+                  {%- set corpo = (doc_state.sections or {}).get(nome, '') %}
+                  {%- if corpo is string %}
+                  {{ corpo }}
+                  {%- elif corpo is sequence %}
+                  {%- for riga in corpo %}
+                  {{ riga }}
+                  {%- endfor %}
+                  {%- endif %}
+                  {%- endmacro %}
+                  {%- if doc_state.title %}
+                  # {{ doc_state.title }}
+                  {%- endif %}
+                  {%- if doc_state.kind %}
+                  Tipo: {{ doc_state.kind }}
+                  {%- endif %}
+                  {%- if doc_state.module_targets %}
+                  Target: {{ doc_state.module_targets|join(', ') }}
+                  {%- endif %}
+                  {%- set ns = namespace(sezioni=[]) %}
+                  {%- for nome in doc_state.outline or [] %}
+                  {%- if nome not in ns.sezioni %}
+                  {%- set _ = ns.sezioni.append(nome) %}
+                  {{ render_sezione(nome) }}
+                  {%- endif %}
+                  {%- endfor %}
+                  {%- for nome in (doc_state.sections or {})|sort %}
+                  {%- if nome not in ns.sezioni %}
+                  {%- set _ = ns.sezioni.append(nome) %}
+                  {{ render_sezione(nome) }}
+                  {%- endif %}
+                  {%- endfor %}
+                  {%- set fonti = doc_state.sources or {} %}
+                  {%- set ns_fonti = namespace(visti=[]) %}
+                  {%- if fonti %}
+                  ## Riferimenti
+                  {%- for badge, chiave in [['RAW', 'RAW'], ['PFS', 'PFS'], ['META', 'META'], ['RAW/PFS', 'archivist'], ['META', 'meta']] %}
+                  {%- for ref in fonti.get(chiave, []) or [] %}
+                  {%- if ref not in ns_fonti.visti %}
+                  {%- set _ = ns_fonti.visti.append(ref) %}
+                  - [{{ badge }}] {{ ref }}
+                  {%- endif %}
+                  {%- endfor %}
+                  {%- endfor %}
+                  {%- endif -%}
               - export: '{{ format }}'
+              - output: "📤 Documento esportato come {{ exported_path }}."
 
   export_doc_examples:
     - scenario: "Mancanza outline"
@@ -500,8 +548,56 @@ commands:
   /export_doc_brew:
     description: Esporta il documento in formato Homebrewery (Markdown V3)
     action:
-      - output: "📜 Export Homebrewery pronto. Copia il markdown su homebrewery.naturalcrit.com"
+      # Nessuna nuova guardia: il documento vuoto resta esportabile e deterministico.
+      - output_template: |
+          {%- macro render_sezione(nome) -%}
+          ## {{ nome }}
+          {%- set corpo = (doc_state.sections or {}).get(nome, '') %}
+          {%- if corpo is string %}
+          {{ corpo }}
+          {%- elif corpo is sequence %}
+          {%- for riga in corpo %}
+          {{ riga }}
+          {%- endfor %}
+          {%- endif %}
+          {%- endmacro %}
+          {%- if doc_state.title %}
+          # {{ doc_state.title }}
+          {%- endif %}
+          {%- if doc_state.kind %}
+          Tipo: {{ doc_state.kind }}
+          {%- endif %}
+          {%- if doc_state.module_targets %}
+          Target: {{ doc_state.module_targets|join(', ') }}
+          {%- endif %}
+          {%- set ns = namespace(sezioni=[]) %}
+          {%- for nome in doc_state.outline or [] %}
+          {%- if nome not in ns.sezioni %}
+          {%- set _ = ns.sezioni.append(nome) %}
+          {{ render_sezione(nome) }}
+          {%- endif %}
+          {%- endfor %}
+          {%- for nome in (doc_state.sections or {})|sort %}
+          {%- if nome not in ns.sezioni %}
+          {%- set _ = ns.sezioni.append(nome) %}
+          {{ render_sezione(nome) }}
+          {%- endif %}
+          {%- endfor %}
+          {%- set fonti = doc_state.sources or {} %}
+          {%- set ns_fonti = namespace(visti=[]) %}
+          {%- if fonti %}
+          ## Riferimenti
+          {%- for badge, chiave in [['RAW', 'RAW'], ['PFS', 'PFS'], ['META', 'META'], ['RAW/PFS', 'archivist'], ['META', 'meta']] %}
+          {%- for ref in fonti.get(chiave, []) or [] %}
+          {%- if ref not in ns_fonti.visti %}
+          {%- set _ = ns_fonti.visti.append(ref) %}
+          - [{{ badge }}] {{ ref }}
+          {%- endif %}
+          {%- endfor %}
+          {%- endfor %}
+          {%- endif -%}
       - export: brew
+      - output: "📜 Documento Homebrewery esportato come {{ exported_path }}."
 
   /render_brew_example:
     description: Restituisce snippet di esempio per Homebrewery (cover/toc/box/checklist/CTA)
