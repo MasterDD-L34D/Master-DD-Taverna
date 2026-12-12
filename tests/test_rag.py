@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import tempfile
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -221,6 +222,307 @@ def test_incremental_reindex_by_content_hash(tmp_path):
     _write_reference(reference_dir, entries)
     assert index_reference_catalog(reference_dir, store, "dummy", encoder) == 2
     assert not any("Power Attack" in c["source"] for c in store.chunks)
+
+
+def _write_synthetic_manifest(reference_dir: Path, catalogs: list[dict]):
+    """Manifest sintetico: nessun dato PI, nomi di entry fittizi."""
+    reference_dir.mkdir(parents=True, exist_ok=True)
+    (reference_dir / "manifest.json").write_text(
+        json.dumps({"catalogs": catalogs}), encoding="utf-8"
+    )
+
+
+def _write_synthetic_catalog(reference_dir: Path, file: str, entries: list[dict]):
+    path = reference_dir / file
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+
+
+def _index_catalog_collecting_warnings(
+    reference_dir: Path, tmp_path: Path, include_local: bool
+):
+    """Indicizza e restituisce (n, store, messaggi UserWarning).
+
+    Filtra i soli UserWarning: il PytestConfigWarning del pytest.ini dell'hub
+    e i DeprecationWarning di altri moduli sono baseline e non contano.
+    """
+    store = VectorStore(tmp_path / "store")
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        n = index_reference_catalog(
+            reference_dir,
+            store,
+            "dummy",
+            DummyEncoder(dim=16),
+            include_local=include_local,
+        )
+    messages = [str(w.message) for w in caught if issubclass(w.category, UserWarning)]
+    return n, store, messages
+
+
+_MISSING_LOCAL_DECLARATIONS = [
+    pytest.param(
+        {"file": "synthetic_missing.json", "kind": "synth_missing", "local_only": True},
+        id="local_only_esplicito",
+    ),
+    pytest.param(
+        {"file": "pi_local_only/synthetic_missing.json", "kind": "synth_missing"},
+        id="percorso_pi_local_only",
+    ),
+]
+
+
+@pytest.mark.parametrize("missing", _MISSING_LOCAL_DECLARATIONS)
+def test_missing_local_catalog_warns_and_keeps_indexing_others(tmp_path, missing):
+    """Catalogo locale assente con include_local=True: UserWarning con kind e
+    percorso; il catalogo presente viene comunque indicizzato.
+
+    Il catalogo mancante contribuisce 0 chunk: il totale 1 e' del secondo
+    catalogo sintetico, unica source reference::synthetic::Voce Fittizia.
+    """
+    reference_dir = tmp_path / "reference"
+    present = {"file": "synthetic_ok.json", "kind": "synthetic", "is_ogc": True}
+    _write_synthetic_manifest(reference_dir, [missing, present])
+    _write_synthetic_catalog(
+        reference_dir,
+        "synthetic_ok.json",
+        [{"name": "Voce Fittizia", "description": "Testo sintetico."}],
+    )
+
+    n, store, messages = _index_catalog_collecting_warnings(
+        reference_dir, tmp_path, include_local=True
+    )
+
+    expected_path = str(reference_dir / missing["file"])
+    matching = [m for m in messages if missing["kind"] in m and expected_path in m]
+    assert len(matching) == 1, messages
+    assert n == 1
+    assert [c["source"] for c in store.chunks] == [
+        "reference::synthetic::Voce Fittizia"
+    ]
+
+
+def test_each_missing_local_catalog_gets_its_own_warning(tmp_path):
+    """Due locali assenti -> due UserWarning distinti, ciascuno col proprio
+    kind e percorso; nessun warning per il catalogo presente."""
+    reference_dir = tmp_path / "reference"
+    first = {"file": "synthetic_a.json", "kind": "synth_a", "local_only": True}
+    second = {"file": "pi_local_only/synthetic_b.json", "kind": "synth_b"}
+    present = {"file": "synthetic_ok.json", "kind": "synthetic", "is_ogc": True}
+    _write_synthetic_manifest(reference_dir, [first, second, present])
+    _write_synthetic_catalog(
+        reference_dir,
+        "synthetic_ok.json",
+        [{"name": "Voce Fittizia", "description": "Testo sintetico."}],
+    )
+
+    n, store, messages = _index_catalog_collecting_warnings(
+        reference_dir, tmp_path, include_local=True
+    )
+
+    assert len(messages) == 2, messages
+    for catalog in (first, second):
+        own = [
+            m
+            for m in messages
+            if catalog["kind"] in m and str(reference_dir / catalog["file"]) in m
+        ]
+        assert len(own) == 1, messages
+    assert n == 1
+
+
+@pytest.mark.parametrize("missing", _MISSING_LOCAL_DECLARATIONS)
+def test_missing_local_catalog_is_silent_without_include_local(tmp_path, missing):
+    """Controllo di comportamento invariato: include_local=False salta senza diagnostica."""
+    reference_dir = tmp_path / "reference"
+    _write_synthetic_manifest(reference_dir, [missing])
+
+    n, store, messages = _index_catalog_collecting_warnings(
+        reference_dir, tmp_path, include_local=False
+    )
+
+    assert messages == []
+    assert n == 0
+    assert store.chunks == []
+
+
+@pytest.mark.parametrize(
+    "present",
+    [
+        pytest.param(
+            {"file": "synthetic_local.json", "kind": "synthetic", "local_only": True},
+            id="local_only_esplicito",
+        ),
+        pytest.param(
+            {"file": "pi_local_only/synthetic_local.json", "kind": "synthetic"},
+            id="percorso_pi_local_only",
+        ),
+    ],
+)
+def test_present_local_catalog_is_indexed_without_warning(tmp_path, present):
+    """Controllo di comportamento invariato: locale presente + include_local=True."""
+    reference_dir = tmp_path / "reference"
+    _write_synthetic_manifest(reference_dir, [present])
+    _write_synthetic_catalog(
+        reference_dir,
+        present["file"],
+        [{"name": "Voce Fittizia", "description": "Testo sintetico."}],
+    )
+
+    n, store, messages = _index_catalog_collecting_warnings(
+        reference_dir, tmp_path, include_local=True
+    )
+
+    assert messages == []
+    assert n == 1
+    assert [c["source"] for c in store.chunks] == [
+        "reference::synthetic::Voce Fittizia"
+    ]
+
+
+@pytest.mark.parametrize("include_local", [False, True])
+def test_missing_non_local_catalog_is_silent(tmp_path, include_local):
+    """Controllo di comportamento invariato: un catalogo NON locale assente
+    (is_ogc=True, cosi' il chiamante lo fa arrivare a _catalog_entries) resta
+    silenzioso con entrambi i valori di include_local."""
+    reference_dir = tmp_path / "reference"
+    _write_synthetic_manifest(
+        reference_dir,
+        [{"file": "synthetic_gone.json", "kind": "synth_gone", "is_ogc": True}],
+    )
+
+    n, store, messages = _index_catalog_collecting_warnings(
+        reference_dir, tmp_path, include_local=include_local
+    )
+
+    assert messages == []
+    assert n == 0
+    assert store.chunks == []
+
+
+@pytest.mark.parametrize("include_local", [False, True])
+@pytest.mark.parametrize("bad_file", [123, None, ["synthetic.json"]], ids=repr)
+def test_non_string_file_of_skipped_catalog_does_not_raise(
+    tmp_path, bad_file, include_local
+):
+    """Caratterizzazione di ea27a8e: un catalogo NON locale e NON OGC con
+    "file" non stringa viene saltato (n=0) senza eccezioni, con entrambi i
+    valori di include_local. Il manifest malformato non deve abbattere l'indice."""
+    reference_dir = tmp_path / "reference"
+    _write_synthetic_manifest(
+        reference_dir, [{"file": bad_file, "kind": "synth_bad_file"}]
+    )
+
+    n, store, messages = _index_catalog_collecting_warnings(
+        reference_dir, tmp_path, include_local=include_local
+    )
+
+    assert messages == []
+    assert n == 0
+    assert store.chunks == []
+
+
+@pytest.mark.parametrize(
+    "catalog",
+    [
+        pytest.param({"file": 123, "local_only": True}, id="int_local_only"),
+        pytest.param({"file": None, "local_only": True}, id="none_local_only"),
+        pytest.param(
+            {"file": ["pi_local_only/synthetic.json"], "is_ogc": True},
+            id="lista_con_pi_local_only_e_ogc",
+        ),
+    ],
+)
+def test_non_string_file_of_local_catalog_is_skipped_without_include_local(
+    tmp_path, catalog
+):
+    """Caratterizzazione di ea27a8e: con "file" non stringa il catalogo e'
+    locale se ha local_only o se str(file) contiene pi_local_only (una lista
+    con quel percorso conta come locale anche se is_ogc=True), quindi con
+    include_local=False viene saltato (n=0) senza eccezioni."""
+    reference_dir = tmp_path / "reference"
+    _write_synthetic_manifest(reference_dir, [dict(catalog, kind="synth_bad_file")])
+
+    n, store, messages = _index_catalog_collecting_warnings(
+        reference_dir, tmp_path, include_local=False
+    )
+
+    assert messages == []
+    assert n == 0
+    assert store.chunks == []
+
+
+@pytest.mark.parametrize(
+    "catalog",
+    [
+        pytest.param({"file": 123, "local_only": True}, id="int_local_only"),
+        pytest.param({"file": None, "local_only": True}, id="none_local_only"),
+        pytest.param(
+            {"file": ["pi_local_only/synthetic.json"]}, id="lista_pi_local_only"
+        ),
+    ],
+)
+def test_non_string_file_of_local_catalog_still_raises_with_include_local(
+    tmp_path, catalog
+):
+    """Caratterizzazione di ea27a8e: con include_local=True un catalogo locale
+    con "file" non stringa arriva al join del percorso e solleva TypeError
+    (invariato: non e' un catalogo "assente", e' un manifest malformato)."""
+    reference_dir = tmp_path / "reference"
+    _write_synthetic_manifest(reference_dir, [dict(catalog, kind="synth_bad_file")])
+
+    with pytest.raises(TypeError):
+        _index_catalog_collecting_warnings(reference_dir, tmp_path, include_local=True)
+
+
+@pytest.mark.parametrize(
+    "file, is_local",
+    [
+        ("pi_local_only/synthetic.json", True),
+        ("sub/pi_local_only/synthetic.json", True),
+        ("pi_local_only_x/synthetic.json", False),
+        ("synthetic_pi_local_only.json", False),
+    ],
+)
+def test_pi_local_only_is_a_path_component_not_a_substring(tmp_path, file, is_local):
+    """Semantica dichiarata dell'helper: conta il COMPONENTE `pi_local_only` del
+    percorso relativo, non la sottostringa. Catalogo OGC presente, include_local=
+    False: se e' locale viene saltato (n=0), altrimenti indicizzato (n=1).
+    (Cambio rispetto a ea27a8e, che usava la sottostringa: oggi inerte sui 22
+    cataloghi reali, dove le due definizioni coincidono.)"""
+    reference_dir = tmp_path / "reference"
+    _write_synthetic_manifest(
+        reference_dir, [{"file": file, "kind": "synthetic", "is_ogc": True}]
+    )
+    _write_synthetic_catalog(
+        reference_dir,
+        file,
+        [{"name": "Voce Fittizia", "description": "Testo sintetico."}],
+    )
+
+    n, store, messages = _index_catalog_collecting_warnings(
+        reference_dir, tmp_path, include_local=False
+    )
+
+    assert messages == []
+    assert n == (0 if is_local else 1)
+
+
+def test_missing_local_catalog_without_kind_warns_with_file_stem(tmp_path):
+    """Senza "kind" il messaggio usa lo stem del file come kind. Si asserisce
+    `kind=<stem> file=` perche' il percorso completo contiene gia' lo stem."""
+    reference_dir = tmp_path / "reference"
+    _write_synthetic_manifest(
+        reference_dir, [{"file": "pi_local_only/synthetic_senza_kind.json"}]
+    )
+
+    n, store, messages = _index_catalog_collecting_warnings(
+        reference_dir, tmp_path, include_local=True
+    )
+
+    assert n == 0
+    assert len(messages) == 1, messages
+    assert "kind=synthetic_senza_kind file=" in messages[0]
 
 
 def test_mock_provider():
