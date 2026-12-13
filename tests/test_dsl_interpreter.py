@@ -3465,3 +3465,168 @@ def test_narrative_storia_preferisce_la_prosa_al_beat():
     ]
     it.run_command("/export_story_md")
     assert "Ilse entra." in port.files["export_1.md"]
+
+
+# ---- meta_doc: export del documento reale (ADR 010 + ADR 016) ----
+
+
+def _meta_doc_export(vuoto=False):
+    """Stato seminato: /new_doc e /section sono residui separati."""
+    k = load_kernel(MODULES, only=("meta_doc.txt",))
+    port = FakeExportPort()
+    it = Interpreter(k, export_port=port)
+    if vuoto:
+        it.state["doc_state"] = {}
+        return it, port
+    it.state["doc_state"] = {
+        "title": "Guida Taverna",
+        "kind": "howto",
+        "module_targets": ["MinMax Builder"],
+        "targets": ["Legacy Target"],
+        "outline": ["Scopo", "Fonti"],
+        "sections": {
+            "Scopo": "Testo scopo {{pageNumber}}",
+            "Fonti": ["Riga fonti"],
+            "Extra": ["Primo frammento", "Secondo frammento"],
+        },
+        "sources": {
+            "RAW": ["CRB p. 10"],
+            "PFS": ["PFS p. 20"],
+            "META": ["Guida meta"],
+            "archivist": ["CRB p. 10", "PFS p. 20", "Solo Archivist"],
+            "meta": ["Guida meta", "Solo Explain"],
+        },
+        "embeds": {
+            "diagrams": ["NON_ESPORTARE_DIAGRAMMA"],
+            "any": ["NON_ESPORTARE_EMBED"],
+        },
+    }
+    return it, port
+
+
+@pytest.mark.parametrize(
+    "cmd, params, ext, annuncio",
+    [
+        ("/export_doc", {"format": "md"}, "md", "Export md avviato"),
+        ("/export_doc_brew", {}, "brew", "Export Homebrewery pronto"),
+    ],
+)
+def test_meta_doc_export_scrive_documento_reale_e_path(cmd, params, ext, annuncio):
+    it, port = _meta_doc_export()
+    it.run_command(cmd, **params)
+
+    path = f"export_1.{ext}"
+    assert list(port.files) == [path]
+    doc = port.files[path]
+    assert "Guida Taverna" in doc
+    assert "Tipo: howto" in doc
+    assert "MinMax Builder" in doc
+    assert "Legacy Target" not in doc
+    assert "Encounter Designer" not in doc  # esempio dei defaults, non un target
+    assert annuncio not in doc
+    assert "{{pageNumber}}" in doc
+    assert "NON_ESPORTARE_DIAGRAMMA" not in doc
+    assert "NON_ESPORTARE_EMBED" not in doc
+    assert "\n\n\n" not in doc
+
+    # Titoli e corpi seguono outline -> extra; le liste non diventano repr.
+    titoli = [doc.index(f"## {nome}") for nome in ("Scopo", "Fonti", "Extra")]
+    assert titoli == sorted(titoli)
+    assert all(doc.count(f"## {nome}") == 1 for nome in ("Scopo", "Fonti", "Extra"))
+    assert "Testo scopo" in doc
+    assert "Riga fonti" in doc
+    assert "['Primo frammento', 'Secondo frammento']" not in doc
+    assert "Primo frammento" in doc and "Secondo frammento" in doc
+    assert (
+        doc.index("Testo scopo")
+        < doc.index("Riga fonti")
+        < doc.index("Primo frammento")
+    )
+    assert doc.count("Primo frammento") == 1
+
+    # Le liste con badge precedono archivist/meta: dedup senza perdere ambito.
+    assert "[RAW] CRB p. 10" in doc
+    assert "[PFS] PFS p. 20" in doc
+    assert "[META] Guida meta" in doc
+    assert "Solo Archivist" in doc and "Solo Explain" in doc
+    assert doc.count("CRB p. 10") == 1
+    assert doc.count("PFS p. 20") == 1
+    assert doc.count("Guida meta") == 1
+
+    assert it.output_log[0] == doc
+    assert it.output_log[-1].endswith(f"{path}.")
+    assert annuncio not in it.output_log[-1]
+    assert _fallite(it) == []
+
+
+@pytest.mark.parametrize(
+    "campo, valore, messaggio",
+    [
+        (
+            "outline",
+            [],
+            "❌ Export bloccato: outline assente. Usa /import_template.",
+        ),
+        (
+            "sources",
+            {},
+            "❌ Export bloccato: servono almeno 1 RAW/PFS (Archivist/Ruling).",
+        ),
+    ],
+)
+def test_meta_doc_export_doc_guardie_invariate(campo, valore, messaggio):
+    it, port = _meta_doc_export()
+    it.state["doc_state"][campo] = valore
+    it.run_command("/export_doc", format="md")
+    assert it.output_log == [messaggio]
+    assert port.files == {}
+
+
+@pytest.mark.parametrize(
+    "params, motivo, evento",
+    [
+        ({}, "parametro_non_legato", "update_parziale"),
+        ({"format": "exe"}, "formato_non_valido", "formato_export_non_valido"),
+    ],
+)
+def test_meta_doc_export_doc_rifiuto_dopo_documento_senza_falso_successo(
+    params, motivo, evento
+):
+    it, port = _meta_doc_export()
+    it.run_command("/export_doc", **params)
+    assert "Guida Taverna" in it.output_log[0]
+    assert it.output_log[-1] == f"Export non riuscito ({motivo})."
+    assert len(it.output_log) == 2  # documento + riga standard, nessun successo
+    assert any(evento in e for e in it.events)
+    assert [f["motivo"] for f in _fallite(it)] == [motivo]
+    assert port.files == {}
+
+
+@pytest.mark.parametrize(
+    "cmd, params",
+    [("/export_doc", {"format": "md"}), ("/export_doc_brew", {})],
+)
+def test_meta_doc_export_porta_rotta_niente_successo(cmd, params):
+    it, _ = _meta_doc_export()
+    it.export_port = _ExportRotto()
+    it.run_command(cmd, **params)  # nessuna eccezione grezza verso l'host
+    assert "Guida Taverna" in it.output_log[0]
+    assert it.output_log[-1] == "Export non riuscito (errore_io)."
+    assert len(it.output_log) == 2  # documento + riga standard, nessun successo
+    assert [f["motivo"] for f in _fallite(it)] == ["errore_io"]
+
+
+def test_meta_doc_export_brew_stato_vuoto_senza_nuove_guardie():
+    it, port = _meta_doc_export(vuoto=True)
+    it.run_command("/export_doc_brew")
+    assert list(port.files) == ["export_1.brew"]
+    doc = port.files["export_1.brew"]
+    assert doc == ""
+    assert "Encounter Designer" not in doc
+    assert it.output_log[-1].endswith("export_1.brew.")
+    assert _fallite(it) == []
+
+    # Nessun dato inventato o nondeterminismo nel documento vuoto/minimo.
+    it2, port2 = _meta_doc_export(vuoto=True)
+    it2.run_command("/export_doc_brew")
+    assert port2.files["export_1.brew"] == doc
