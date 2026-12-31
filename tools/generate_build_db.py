@@ -476,7 +476,7 @@ def load_reference_catalog(
     if not directory.is_dir():
         raise FileNotFoundError(f"Catalogo OGL non trovato: {directory}")
 
-    for filename in ("spells.json", "feats.json", "items.json"):
+    for filename in ("spells.json", "feats.json", "items.json", "classes.json"):
         path = directory / filename
         if not path.is_file():
             continue
@@ -583,6 +583,8 @@ def _reference_url_coverage(
     }
 
     for category, entries in catalog.items():
+        if category == "classes":
+            continue
         for normalized_name, entry in entries.items():
             coverage["total"] += 1
             urls = entry.get("reference_urls") if isinstance(entry, Mapping) else []
@@ -661,6 +663,60 @@ def _collect_catalog_entries(
     return catalog_entries
 
 
+_ITEM_USAGE_PROFICIENCIES = {
+    "martial_weapon_proficiency": "martial_weapon",
+    "light_armor_proficiency": "light_armor",
+    "armor_proficiency_light": "light_armor",
+    "heavy_armor_proficiency": "heavy_armor",
+}
+
+
+def _class_grants_item_proficiency(
+    sheet_payload: Mapping[str, object],
+    catalog: Mapping[str, Mapping[str, Mapping[str, object]]],
+    requirement: str,
+    item_name: str,
+) -> bool:
+    classes = catalog.get("classes", {})
+    for key in ("classi", "classes"):
+        values = sheet_payload.get(key)
+        if not isinstance(values, Sequence) or isinstance(values, (str, bytes)):
+            continue
+        for value in values:
+            class_name = _string_name(value)
+            class_entry = classes.get(_normalize_catalog_key(class_name))
+            if not isinstance(class_entry, Mapping):
+                continue
+            mechanics = class_entry.get("mechanics")
+            proficiencies = (
+                mechanics.get("proficiencies")
+                if isinstance(mechanics, Mapping)
+                else None
+            )
+            if not isinstance(proficiencies, str):
+                continue
+            text = proficiencies.lower()
+            if requirement == "martial_weapon":
+                if re.search(r"\ball (?:simple and )?martial weapons\b", text):
+                    return True
+                base_name = re.sub(r"\([^)]*\)", "", item_name)
+                base_name = base_name.split(",", 1)[0]
+                base_name = re.sub(r"\s*\+\d+.*$", "", base_name).strip().lower()
+                if base_name and re.search(rf"\b{re.escape(base_name)}\b", text):
+                    return True
+                continue
+            if re.search(r"\bnot (?:proficient )?with any (?:type of )?armor\b", text):
+                continue
+            if "all armor" in text:
+                return True
+            armor_type = requirement.removesuffix("_armor")
+            if re.search(rf"\b{armor_type} armor\b", text):
+                return True
+            if armor_type in {"light", "medium"} and "light and medium armor" in text:
+                return True
+    return False
+
+
 def validate_sheet_with_catalog(
     sheet_payload: Mapping[str, object] | None,
     catalog: Mapping[str, Mapping[str, Mapping[str, object]]],
@@ -689,8 +745,8 @@ def validate_sheet_with_catalog(
         all_selected.update(names)
 
     known_catalog_keys = set()
-    for entries in catalog.values():
-        if isinstance(entries, Mapping):
+    for category, entries in catalog.items():
+        if category != "classes" and isinstance(entries, Mapping):
             known_catalog_keys.update(entries.keys())
 
     missing: list[str] = []
@@ -708,23 +764,32 @@ def validate_sheet_with_catalog(
                 target.append(f"{category}:{raw_name}")
                 continue
             prerequisites = entry.get("prerequisites")
-            if (
-                category != "items"
-                and isinstance(prerequisites, Sequence)
-                and not isinstance(prerequisites, (str, bytes))
+            if isinstance(prerequisites, Sequence) and not isinstance(
+                prerequisites, (str, bytes)
             ):
                 for prerequisite in prerequisites:
                     normalized_prerequisite = _normalize_catalog_key(prerequisite)
                     if not normalized_prerequisite:
                         continue
-                    if normalized_prerequisite not in known_catalog_keys:
+                    if category == "items":
+                        requirement = _ITEM_USAGE_PROFICIENCIES.get(
+                            normalized_prerequisite
+                        )
+                        if requirement is None:
+                            continue
+                        if normalized_prerequisite in normalized_sheet["feats"]:
+                            continue
+                        if _class_grants_item_proficiency(
+                            sheet_payload, catalog, requirement, raw_name
+                        ):
+                            continue
+                    elif normalized_prerequisite not in known_catalog_keys:
                         # Not verifiable (ability score thresholds, class names, BAB, etc.)
                         continue
-                    if normalized_prerequisite not in all_selected:
-                        display_name = entry.get("name") or raw_name
-                        prerequisite_violations.append(
-                            f"{display_name}: {prerequisite}"
-                        )
+                    elif normalized_prerequisite in all_selected:
+                        continue
+                    display_name = entry.get("name") or raw_name
+                    prerequisite_violations.append(f"{display_name}: {prerequisite}")
 
     for category, names in normalized_sheet.items():
         _collect_missing(names, category, missing)
