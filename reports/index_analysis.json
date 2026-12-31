@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T13:35:33Z",
+  "generated_at": "2026-12-31T14:35:03Z",
   "build_index": "src\\data\\build_index.json",
   "module_index": "src\\data\\module_index.json",
   "builds": {
     "total": 194,
-    "ok": 37,
-    "invalid": 147,
+    "ok": 85,
+    "invalid": 99,
     "errors": 10,
     "invalid_entries": [
       {
@@ -50,72 +50,6 @@
         ],
         "status": "missing",
         "error": "Checkpoint livello 10 dichiarato ma file assente"
-      },
-      {
-        "file": "src\\data\\builds\\alchemist-goblin-vivisectionist.json",
-        "status": "invalid",
-        "output_prefix": "alchemist_goblin_vivisectionist",
-        "class": "Alchemist",
-        "race": "Goblin",
-        "archetype": "Vivisectionist",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "alchemist_goblin_vivisectionist",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\alchemist-goblin-vivisectionist_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "alchemist_goblin_vivisectionist",
-        "class": "Alchemist",
-        "race": "Goblin",
-        "archetype": "Vivisectionist",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "alchemist_goblin_vivisectionist",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\alchemist-goblin-vivisectionist_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "alchemist_goblin_vivisectionist",
-        "class": "Alchemist",
-        "race": "Goblin",
-        "archetype": "Vivisectionist",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "alchemist_goblin_vivisectionist",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
       },
       {
         "file": "src\\data\\builds\\alchemist_goblin_bombardier.json",
@@ -194,72 +128,6 @@
         "extended_steps_available": true,
         "step_total_ok": true,
         "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\arcanist_tiefling_hexcrafter_blood_arcanist.json",
-        "status": "invalid",
-        "output_prefix": "arcanist_tiefling_hexcrafter_blood_arcanist",
-        "class": "Arcanist",
-        "race": "Tiefling",
-        "archetype": "Hexcrafter + Blood Arcanist",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "arcanist_tiefling_hexcrafter_blood_arcanist",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\arcanist_tiefling_hexcrafter_blood_arcanist_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "arcanist_tiefling_hexcrafter_blood_arcanist",
-        "class": "Arcanist",
-        "race": "Tiefling",
-        "archetype": "Hexcrafter + Blood Arcanist",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "arcanist_tiefling_hexcrafter_blood_arcanist",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\arcanist_tiefling_hexcrafter_blood_arcanist_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "arcanist_tiefling_hexcrafter_blood_arcanist",
-        "class": "Arcanist",
-        "race": "Tiefling",
-        "archetype": "Hexcrafter + Blood Arcanist",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "arcanist_tiefling_hexcrafter_blood_arcanist",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
         "catalog_version": [
           "2026.04.03"
         ]
@@ -841,6 +709,35 @@
         ],
         "level": 10,
         "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+        "catalog_version": [
+          "2026.04.03"
+        ]
+      },
+      {
+        "file": "src\\data\\builds\\archive\\magus_kitsune_bladebound_hexcrafter.json",
+        "status": "invalid",
+        "output_prefix": "magus_kitsune_bladebound_hexcrafter",
+        "class": "Magus",
+        "race": "Kitsune",
+        "archetype": "Bladebound Hexcrafter",
+        "mode": "extended",
+        "mode_normalized": "extended",
+        "spec_id": "magus_kitsune_bladebound_hexcrafter",
+        "background": null,
+        "model": null,
+        "level_checkpoints": [
+          1,
+          5,
+          10
+        ],
+        "level": 1,
+        "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
+        "completeness_errors": [
+          "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        ],
+        "prerequisite_violations": [
+          "Armatura di cuoio borchiato: Light armor proficiency"
+        ],
         "catalog_version": [
           "2026.04.03"
         ]
@@ -1456,31 +1353,6 @@
         ]
       },
       {
-        "file": "src\\data\\builds\\bard_kitsune_sound_striker_sandman_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "bard_kitsune_sound_striker_sandman",
-        "class": "Bard",
-        "race": "Kitsune",
-        "archetype": "Sound Striker + Sandman",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "bard_kitsune_sound_striker_sandman",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "prerequisite_violations": [
-          "Greater Spell Penetration: Spell Penetration"
-        ],
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
         "file": "src\\data\\builds\\bloodrager-shabti-steelblood-metamagic-rager.json",
         "status": "invalid",
         "output_prefix": "bloodrager-shabti-steelblood-metamagic-rager",
@@ -1584,138 +1456,6 @@
         ],
         "status": "missing",
         "error": "Checkpoint livello 10 dichiarato ma file assente"
-      },
-      {
-        "file": "src\\data\\builds\\brawler_grippli_mutagenic_mauler_strangler.json",
-        "status": "invalid",
-        "output_prefix": "brawler_grippli_mutagenic_mauler_strangler",
-        "class": "Brawler",
-        "race": "Grippli",
-        "archetype": "Mutagenic Mauler + Strangler",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "brawler_grippli_mutagenic_mauler_strangler",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\brawler_grippli_mutagenic_mauler_strangler_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "brawler_grippli_mutagenic_mauler_strangler",
-        "class": "Brawler",
-        "race": "Grippli",
-        "archetype": "Mutagenic Mauler + Strangler",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "brawler_grippli_mutagenic_mauler_strangler",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\brawler_grippli_mutagenic_mauler_strangler_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "brawler_grippli_mutagenic_mauler_strangler",
-        "class": "Brawler",
-        "race": "Grippli",
-        "archetype": "Mutagenic Mauler + Strangler",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "brawler_grippli_mutagenic_mauler_strangler",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\cavalier_strix_strategist_honor_guard.json",
-        "status": "invalid",
-        "output_prefix": "cavalier_strix_strategist_honor_guard",
-        "class": "Cavalier",
-        "race": "Strix",
-        "archetype": "Strategist Honor Guard",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "cavalier_strix_strategist_honor_guard",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\cavalier_strix_strategist_honor_guard_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "cavalier_strix_strategist_honor_guard",
-        "class": "Cavalier",
-        "race": "Strix",
-        "archetype": "Strategist Honor Guard",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "cavalier_strix_strategist_honor_guard",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\cavalier_strix_strategist_honor_guard_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "cavalier_strix_strategist_honor_guard",
-        "class": "Cavalier",
-        "race": "Strix",
-        "archetype": "Strategist Honor Guard",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "cavalier_strix_strategist_honor_guard",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
       },
       {
         "file": "src\\data\\builds\\cleric_samsaran_cloistered_evangelist.json",
@@ -2171,462 +1911,6 @@
         "error": "Checkpoint livello 10 dichiarato ma file assente"
       },
       {
-        "file": "src\\data\\builds\\gunslinger_strix_gun_tank.json",
-        "status": "invalid",
-        "output_prefix": "gunslinger_strix_gun_tank",
-        "class": "Gunslinger",
-        "race": "Strix",
-        "archetype": "Gun Tank",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "gunslinger_strix_gun_tank",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\gunslinger_strix_gun_tank_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "gunslinger_strix_gun_tank",
-        "class": "Gunslinger",
-        "race": "Strix",
-        "archetype": "Gun Tank",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "gunslinger_strix_gun_tank",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\gunslinger_strix_gun_tank_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "gunslinger_strix_gun_tank",
-        "class": "Gunslinger",
-        "race": "Strix",
-        "archetype": "Gun Tank",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "gunslinger_strix_gun_tank",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\gunslinger_tengu_pistolero_bolt_ace.json",
-        "status": "invalid",
-        "output_prefix": "gunslinger_tengu_pistolero_bolt_ace",
-        "class": "Gunslinger",
-        "race": "Tengu",
-        "archetype": "Pistolero + Bolt Ace",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "gunslinger_tengu_pistolero_bolt_ace",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\gunslinger_tengu_pistolero_bolt_ace_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "gunslinger_tengu_pistolero_bolt_ace",
-        "class": "Gunslinger",
-        "race": "Tengu",
-        "archetype": "Pistolero + Bolt Ace",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "gunslinger_tengu_pistolero_bolt_ace",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\gunslinger_tengu_pistolero_bolt_ace_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "gunslinger_tengu_pistolero_bolt_ace",
-        "class": "Gunslinger",
-        "race": "Tengu",
-        "archetype": "Pistolero + Bolt Ace",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "gunslinger_tengu_pistolero_bolt_ace",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\hunter_kasatha_packmaster.json",
-        "status": "invalid",
-        "output_prefix": "hunter_kasatha_packmaster",
-        "class": "Hunter",
-        "race": "Kasatha",
-        "archetype": "Packmaster",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "hunter_kasatha_packmaster",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\hunter_kasatha_packmaster_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "hunter_kasatha_packmaster",
-        "class": "Hunter",
-        "race": "Kasatha",
-        "archetype": "Packmaster",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "hunter_kasatha_packmaster",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\hunter_kasatha_packmaster_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "hunter_kasatha_packmaster",
-        "class": "Hunter",
-        "race": "Kasatha",
-        "archetype": "Packmaster",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "hunter_kasatha_packmaster",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\inquisitor_vishkanya_tactical_leader_preacher.json",
-        "status": "invalid",
-        "output_prefix": "inquisitor_vishkanya_tactical_leader_preacher",
-        "class": "Inquisitor",
-        "race": "Vishkanya",
-        "archetype": "Tactical Leader Preacher",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "inquisitor_vishkanya_tactical_leader_preacher",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\inquisitor_vishkanya_tactical_leader_preacher_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "inquisitor_vishkanya_tactical_leader_preacher",
-        "class": "Inquisitor",
-        "race": "Vishkanya",
-        "archetype": "Tactical Leader Preacher",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "inquisitor_vishkanya_tactical_leader_preacher",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\inquisitor_vishkanya_tactical_leader_preacher_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "inquisitor_vishkanya_tactical_leader_preacher",
-        "class": "Inquisitor",
-        "race": "Vishkanya",
-        "archetype": "Tactical Leader Preacher",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "inquisitor_vishkanya_tactical_leader_preacher",
-        "background": null,
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\investigator_catfolk_empiricist_psychic_detective.json",
-        "status": "invalid",
-        "output_prefix": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
-        "class": "Investigator",
-        "race": "Catfolk",
-        "archetype": "Empiricist + Psychic Detective",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
-        "background": "Detective psichico delle steppe felide",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\investigator_catfolk_empiricist_psychic_detective_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
-        "class": "Investigator",
-        "race": "Catfolk",
-        "archetype": "Empiricist + Psychic Detective",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
-        "background": "Detective psichico delle steppe felide",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\investigator_catfolk_empiricist_psychic_detective_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
-        "class": "Investigator",
-        "race": "Catfolk",
-        "archetype": "Empiricist + Psychic Detective",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
-        "background": "Detective psichico delle steppe felide",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\kineticist_strix_kinetic_knight_overwhelming_soul.json",
-        "status": "invalid",
-        "output_prefix": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
-        "class": "Kineticist",
-        "race": "Strix",
-        "archetype": "Kinetic Knight + Overwhelming Soul",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
-        "background": "Guardia alata delle cittadelle strix",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\kineticist_strix_kinetic_knight_overwhelming_soul_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
-        "class": "Kineticist",
-        "race": "Strix",
-        "archetype": "Kinetic Knight + Overwhelming Soul",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
-        "background": "Guardia alata delle cittadelle strix",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\kineticist_strix_kinetic_knight_overwhelming_soul_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
-        "class": "Kineticist",
-        "race": "Strix",
-        "archetype": "Kinetic Knight + Overwhelming Soul",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
-        "background": "Guardia alata delle cittadelle strix",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\kineticist_suli_kinetic_knight_overwhelming_soul.json",
-        "status": "invalid",
-        "output_prefix": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
-        "class": "Kineticist",
-        "race": "Suli",
-        "archetype": "Kinetic Knight + Overwhelming Soul",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
-        "background": "Guardia delle carovane dell'oasi suli",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\kineticist_suli_kinetic_knight_overwhelming_soul_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
-        "class": "Kineticist",
-        "race": "Suli",
-        "archetype": "Kinetic Knight + Overwhelming Soul",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
-        "background": "Guardia delle carovane dell'oasi suli",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\kineticist_suli_kinetic_knight_overwhelming_soul_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
-        "class": "Kineticist",
-        "race": "Suli",
-        "archetype": "Kinetic Knight + Overwhelming Soul",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
-        "background": "Guardia delle carovane dell'oasi suli",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
         "file": "src\\data\\builds\\magus_kitsune_bladebound_hexcrafter.json",
         "status": "invalid",
         "output_prefix": "magus_kitsune_bladebound_hexcrafter",
@@ -2644,6 +1928,10 @@
           10
         ],
         "level": 1,
+        "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
+        "completeness_errors": [
+          "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        ],
         "prerequisite_violations": [
           "Armatura di cuoio borchiato: Light armor proficiency"
         ],
@@ -2669,6 +1957,13 @@
           10
         ],
         "level": 1,
+        "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
+        "completeness_errors": [
+          "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        ],
+        "prerequisite_violations": [
+          "Armatura di cuoio borchiato: Light armor proficiency"
+        ],
         "catalog_version": [
           "2026.04.03"
         ]
@@ -2691,6 +1986,13 @@
           10
         ],
         "level": 1,
+        "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
+        "completeness_errors": [
+          "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        ],
+        "prerequisite_violations": [
+          "Armatura di cuoio borchiato: Light armor proficiency"
+        ],
         "catalog_version": [
           "2026.04.03"
         ]
@@ -3125,9 +2427,6 @@
         "missing_catalog_entries": [
           "feats:Skill Focus (Sleight of Hand)"
         ],
-        "prerequisite_violations": [
-          "Armatura di cuoio borchiato: Light armor proficiency"
-        ],
         "catalog_version": [
           "2026.04.03"
         ]
@@ -3161,9 +2460,6 @@
         "missing_catalog_entries": [
           "feats:Schivare prodigioso",
           "feats:Skill Focus (Sleight of Hand)"
-        ],
-        "prerequisite_violations": [
-          "Armatura di cuoio borchiato: Light armor proficiency"
         ],
         "catalog_version": [
           "2026.04.03"
@@ -3201,141 +2497,6 @@
           "feats:Skill Focus (Sleight of Hand)",
           "feats:Talento ladresco: Opportunista"
         ],
-        "prerequisite_violations": [
-          "Armatura di cuoio borchiato: Light armor proficiency"
-        ],
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\cleric\\cleric_wayang_shadowcaster_separatist.json",
-        "status": "invalid",
-        "output_prefix": "cleric_wayang_umbral_shadowcaster_separatist_cleric_wayang_ombra_che_separa_dottrina_e_fede_per_massimizzare_controllo_t1",
-        "class": "Cleric",
-        "race": "Wayang (Umbral)",
-        "archetype": "Shadowcaster + Separatist",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "cleric_wayang_umbral_shadowcaster_separatist_cleric_wayang_ombra_che_separa_dottrina_e_fede_per_massimizzare_controllo_t1",
-        "background": "Cleric wayang ombra che separa dottrina e fede per massimizzare controllo T1",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\cleric\\cleric_wayang_shadowcaster_separatist_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "cleric_wayang_umbral_shadowcaster_separatist_cleric_wayang_ombra_che_separa_dottrina_e_fede_per_massimizzare_controllo_t1",
-        "class": "Cleric",
-        "race": "Wayang (Umbral)",
-        "archetype": "Shadowcaster + Separatist",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "cleric_wayang_umbral_shadowcaster_separatist_cleric_wayang_ombra_che_separa_dottrina_e_fede_per_massimizzare_controllo_t1",
-        "background": "Cleric wayang ombra che separa dottrina e fede per massimizzare controllo T1",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 5,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\cleric\\cleric_wayang_shadowcaster_separatist_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "cleric_wayang_umbral_shadowcaster_separatist_cleric_wayang_ombra_che_separa_dottrina_e_fede_per_massimizzare_controllo_t1",
-        "class": "Cleric",
-        "race": "Wayang (Umbral)",
-        "archetype": "Shadowcaster + Separatist",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "cleric_wayang_umbral_shadowcaster_separatist_cleric_wayang_ombra_che_separa_dottrina_e_fede_per_massimizzare_controllo_t1",
-        "background": "Cleric wayang ombra che separa dottrina e fede per massimizzare controllo T1",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 10,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\mesmerist_catfolk_vexing_daredevil_enigma.json",
-        "status": "invalid",
-        "output_prefix": "mesmerist_catfolk_vexing_daredevil_enigma_acrobata_da_arena_che_ipnotizza_e_strappa_vantaggi_sporchi_per_il_clan",
-        "class": "Mesmerist",
-        "race": "Catfolk",
-        "archetype": "Vexing Daredevil + Enigma",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "mesmerist_catfolk_vexing_daredevil_enigma_acrobata_da_arena_che_ipnotizza_e_strappa_vantaggi_sporchi_per_il_clan",
-        "background": "Acrobata da arena che ipnotizza e strappa vantaggi sporchi per il clan",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\mesmerist_catfolk_vexing_daredevil_enigma_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "mesmerist_catfolk_vexing_daredevil_enigma_acrobata_da_arena_che_ipnotizza_e_strappa_vantaggi_sporchi_per_il_clan",
-        "class": "Mesmerist",
-        "race": "Catfolk",
-        "archetype": "Vexing Daredevil + Enigma",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "mesmerist_catfolk_vexing_daredevil_enigma_acrobata_da_arena_che_ipnotizza_e_strappa_vantaggi_sporchi_per_il_clan",
-        "background": "Acrobata da arena che ipnotizza e strappa vantaggi sporchi per il clan",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 5,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\mesmerist_catfolk_vexing_daredevil_enigma_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "mesmerist_catfolk_vexing_daredevil_enigma_acrobata_da_arena_che_ipnotizza_e_strappa_vantaggi_sporchi_per_il_clan",
-        "class": "Mesmerist",
-        "race": "Catfolk",
-        "archetype": "Vexing Daredevil + Enigma",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "mesmerist_catfolk_vexing_daredevil_enigma_acrobata_da_arena_che_ipnotizza_e_strappa_vantaggi_sporchi_per_il_clan",
-        "background": "Acrobata da arena che ipnotizza e strappa vantaggi sporchi per il clan",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 10,
         "catalog_version": [
           "2026.04.03"
         ]
@@ -3428,72 +2589,6 @@
         ]
       },
       {
-        "file": "src\\data\\builds\\strict\\oracle\\oracle_ghoran_spirit_guide_seer.json",
-        "status": "invalid",
-        "output_prefix": "oracle_ghoran_spirit_guide_seer_oracolo_ghoran_che_intreccia_presagi_vegetali_e_patroni_shamanici",
-        "class": "Oracle",
-        "race": "Ghoran",
-        "archetype": "Spirit Guide + Seer",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "oracle_ghoran_spirit_guide_seer_oracolo_ghoran_che_intreccia_presagi_vegetali_e_patroni_shamanici",
-        "background": "Oracolo Ghoran che intreccia presagi vegetali e patroni shamanici",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\oracle\\oracle_ghoran_spirit_guide_seer_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "oracle_ghoran_spirit_guide_seer_oracolo_ghoran_che_intreccia_presagi_vegetali_e_patroni_shamanici",
-        "class": "Oracle",
-        "race": "Ghoran",
-        "archetype": "Spirit Guide + Seer",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "oracle_ghoran_spirit_guide_seer_oracolo_ghoran_che_intreccia_presagi_vegetali_e_patroni_shamanici",
-        "background": "Oracolo Ghoran che intreccia presagi vegetali e patroni shamanici",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 5,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\oracle\\oracle_ghoran_spirit_guide_seer_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "oracle_ghoran_spirit_guide_seer_oracolo_ghoran_che_intreccia_presagi_vegetali_e_patroni_shamanici",
-        "class": "Oracle",
-        "race": "Ghoran",
-        "archetype": "Spirit Guide + Seer",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "oracle_ghoran_spirit_guide_seer_oracolo_ghoran_che_intreccia_presagi_vegetali_e_patroni_shamanici",
-        "background": "Oracolo Ghoran che intreccia presagi vegetali e patroni shamanici",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 10,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
         "file": "src\\data\\builds\\strict\\paladin\\paladin_aasimar_holy_tactician_sacred_servant.json",
         "status": "invalid",
         "output_prefix": "paladin_aasimar_holy_tactician_sacred_servant",
@@ -3576,138 +2671,6 @@
         "prerequisite_violations": [
           "Coordinated Charge: Combat Reflexes"
         ],
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\witch_sylph_gravewalker_hedge_witch.json",
-        "status": "invalid",
-        "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "class": "Witch",
-        "race": "Sylph",
-        "archetype": "Gravewalker + Hedge Witch",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "background": "Veggente del vento che guida anime e cura con erbe sospese",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\witch_sylph_gravewalker_hedge_witch_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "class": "Witch",
-        "race": "Sylph",
-        "archetype": "Gravewalker + Hedge Witch",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "background": "Veggente del vento che guida anime e cura con erbe sospese",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 5,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\strict\\witch_sylph_gravewalker_hedge_witch_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "class": "Witch",
-        "race": "Sylph",
-        "archetype": "Gravewalker + Hedge Witch",
-        "mode": "full-pg",
-        "mode_normalized": "extended",
-        "spec_id": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "background": "Veggente del vento che guida anime e cura con erbe sospese",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 10,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\witch_sylph_gravewalker_hedge_witch.json",
-        "status": "invalid",
-        "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "class": "Witch",
-        "race": "Sylph",
-        "archetype": "Gravewalker + Hedge Witch",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "background": "Veggente del vento che guida anime e cura con erbe sospese",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\witch_sylph_gravewalker_hedge_witch_lvl05.json",
-        "status": "invalid",
-        "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "class": "Witch",
-        "race": "Sylph",
-        "archetype": "Gravewalker + Hedge Witch",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "background": "Veggente del vento che guida anime e cura con erbe sospese",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
-        "catalog_version": [
-          "2026.04.03"
-        ]
-      },
-      {
-        "file": "src\\data\\builds\\witch_sylph_gravewalker_hedge_witch_lvl10.json",
-        "status": "invalid",
-        "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "class": "Witch",
-        "race": "Sylph",
-        "archetype": "Gravewalker + Hedge Witch",
-        "mode": "extended",
-        "mode_normalized": "extended",
-        "spec_id": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
-        "background": "Veggente del vento che guida anime e cura con erbe sospese",
-        "model": null,
-        "level_checkpoints": [
-          1,
-          5,
-          10
-        ],
-        "level": 1,
         "catalog_version": [
           "2026.04.03"
         ]
@@ -3941,7 +2904,6 @@
   "alerts": {
     "missing_core_classes": [
       "Barbarian",
-      "Cleric",
       "Druid",
       "Fighter",
       "Monk",

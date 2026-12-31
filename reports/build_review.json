@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T13:35:33Z",
+  "generated_at": "2026-12-31T14:35:03Z",
   "builds": {
     "total": 194,
-    "valid": 37,
-    "invalid": 147,
+    "valid": 85,
+    "invalid": 99,
     "errors": 0,
     "missing": 10,
     "entries": [
@@ -45,7 +45,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\alchemist-goblin-vivisectionist_lvl05.json",
@@ -67,7 +67,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\alchemist-goblin-vivisectionist_lvl10.json",
@@ -89,7 +89,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\alchemist_goblin_bombardier.json",
@@ -112,10 +112,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -139,10 +139,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -166,10 +166,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -192,7 +192,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\arcanist_tiefling_hexcrafter_blood_arcanist_lvl05.json",
@@ -214,7 +214,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\arcanist_tiefling_hexcrafter_blood_arcanist_lvl10.json",
@@ -236,7 +236,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\archive\\alchemist-goblin-vivisectionist.json",
@@ -1245,10 +1245,17 @@
         "file": "src\\data\\builds\\archive\\magus_kitsune_bladebound_hexcrafter.json",
         "class": "Magus",
         "mode": "extended",
+        "prerequisite_violations": [
+          "Armatura di cuoio borchiato: Light armor proficiency"
+        ],
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "ok",
+        "completeness_errors": [
+          "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
+        "status": "invalid",
         "level": 1,
         "output_prefix": "magus_kitsune_bladebound_hexcrafter",
         "level_checkpoints": [
@@ -1827,10 +1834,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -1854,10 +1861,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -1881,10 +1888,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -1948,17 +1955,13 @@
           10
         ],
         "level": 1,
-        "error": "Prerequisiti catalogo non soddisfatti: Greater Spell Penetration: Spell Penetration",
         "completeness_errors": [
           "Prerequisiti catalogo non soddisfatti: Greater Spell Penetration: Spell Penetration"
-        ],
-        "prerequisite_violations": [
-          "Greater Spell Penetration: Spell Penetration"
         ],
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\bloodrager-shabti-steelblood-metamagic-rager.json",
@@ -1981,10 +1984,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2008,10 +2011,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2035,10 +2038,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2061,7 +2064,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\brawler_grippli_mutagenic_mauler_strangler_lvl05.json",
@@ -2083,7 +2086,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\brawler_grippli_mutagenic_mauler_strangler_lvl10.json",
@@ -2105,7 +2108,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\cavalier_strix_strategist_honor_guard.json",
@@ -2127,7 +2130,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\cavalier_strix_strategist_honor_guard_lvl05.json",
@@ -2149,7 +2152,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\cavalier_strix_strategist_honor_guard_lvl10.json",
@@ -2171,7 +2174,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\cleric_samsaran_cloistered_evangelist.json",
@@ -2194,10 +2197,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2221,10 +2224,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2248,10 +2251,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2275,10 +2278,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2302,10 +2305,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2329,10 +2332,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2356,10 +2359,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2383,10 +2386,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2410,10 +2413,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2437,10 +2440,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2464,10 +2467,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2491,10 +2494,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2518,10 +2521,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2545,10 +2548,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2572,10 +2575,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -2598,7 +2601,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\gunslinger_strix_gun_tank_lvl05.json",
@@ -2620,7 +2623,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\gunslinger_strix_gun_tank_lvl10.json",
@@ -2642,7 +2645,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\gunslinger_tengu_pistolero_bolt_ace.json",
@@ -2664,7 +2667,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\gunslinger_tengu_pistolero_bolt_ace_lvl05.json",
@@ -2686,7 +2689,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\gunslinger_tengu_pistolero_bolt_ace_lvl10.json",
@@ -2708,7 +2711,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\hunter_kasatha_packmaster.json",
@@ -2729,7 +2732,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\hunter_kasatha_packmaster_lvl05.json",
@@ -2750,7 +2753,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\hunter_kasatha_packmaster_lvl10.json",
@@ -2771,7 +2774,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\inquisitor_vishkanya_tactical_leader_preacher.json",
@@ -2792,7 +2795,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\inquisitor_vishkanya_tactical_leader_preacher_lvl05.json",
@@ -2813,7 +2816,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\inquisitor_vishkanya_tactical_leader_preacher_lvl10.json",
@@ -2834,7 +2837,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\investigator_catfolk_empiricist_psychic_detective.json",
@@ -2856,7 +2859,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\investigator_catfolk_empiricist_psychic_detective_lvl05.json",
@@ -2878,7 +2881,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\investigator_catfolk_empiricist_psychic_detective_lvl10.json",
@@ -2900,7 +2903,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\kineticist_strix_kinetic_knight_overwhelming_soul.json",
@@ -2922,7 +2925,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\kineticist_strix_kinetic_knight_overwhelming_soul_lvl05.json",
@@ -2944,7 +2947,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\kineticist_strix_kinetic_knight_overwhelming_soul_lvl10.json",
@@ -2966,7 +2969,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\kineticist_suli_kinetic_knight_overwhelming_soul.json",
@@ -2988,7 +2991,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\kineticist_suli_kinetic_knight_overwhelming_soul_lvl05.json",
@@ -3010,7 +3013,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\kineticist_suli_kinetic_knight_overwhelming_soul_lvl10.json",
@@ -3032,7 +3035,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\magus_kitsune_bladebound_hexcrafter.json",
@@ -3051,16 +3054,16 @@
           10
         ],
         "level": 1,
-        "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
         "completeness_errors": [
           "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
-        ],
-        "prerequisite_violations": [
-          "Armatura di cuoio borchiato: Light armor proficiency"
         ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Armatura di cuoio borchiato: Light armor proficiency"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
         "status": "invalid"
       },
       {
@@ -3083,6 +3086,13 @@
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Armatura di cuoio borchiato: Light armor proficiency"
+        ],
+        "completeness_errors": [
+          "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
         "status": "invalid"
       },
       {
@@ -3105,6 +3115,13 @@
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Armatura di cuoio borchiato: Light armor proficiency"
+        ],
+        "completeness_errors": [
+          "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
         "status": "invalid"
       },
       {
@@ -3128,10 +3145,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -3155,10 +3172,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -3182,10 +3199,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -3209,19 +3226,19 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; Prerequisiti catalogo non soddisfatti: Scorpion Style: Improved Unarmed Strike",
         "completeness_errors": [
           "Prerequisiti catalogo non soddisfatti: Scorpion Style: Improved Unarmed Strike"
         ],
         "missing_catalog_entries": [
           "feats:Tiger Style + Crane Style"
         ],
-        "prerequisite_violations": [
-          "Scorpion Style: Improved Unarmed Strike"
-        ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Scorpion Style: Improved Unarmed Strike"
+        ],
+        "error": "'sheet_payload' is a required property; Prerequisiti catalogo non soddisfatti: Scorpion Style: Improved Unarmed Strike",
         "status": "invalid"
       },
       {
@@ -3245,7 +3262,6 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
         "completeness_errors": [
           "Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style",
           "Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
@@ -3255,6 +3271,9 @@
           "feats:Power Attack + Tiger Claws",
           "feats:Tiger Style + Crane Style"
         ],
+        "catalog_version": [
+          "2026.04.03"
+        ],
         "prerequisite_violations": [
           "Crane Style: Improved Unarmed Strike",
           "Crane Wing: Improved Unarmed Strike",
@@ -3263,9 +3282,7 @@
           "Tiger Claws: Improved Unarmed Strike",
           "Tiger Style: Improved Unarmed Strike"
         ],
-        "catalog_version": [
-          "2026.04.03"
-        ],
+        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
         "status": "invalid"
       },
       {
@@ -3289,7 +3306,6 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Riposte: Improved Unarmed Strike, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Ferocity: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Medusa's Wrath: Improved Unarmed Strike, Medusa's Wrath: Stunning Fist, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
         "completeness_errors": [
           "Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style",
           "Prerequisiti catalogo non soddisfatti: Crane Riposte: Improved Unarmed Strike, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Ferocity: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Medusa's Wrath: Improved Unarmed Strike, Medusa's Wrath: Stunning Fist, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
@@ -3298,6 +3314,9 @@
           "feats:Dodge + Mobility",
           "feats:Power Attack + Tiger Claws",
           "feats:Tiger Style + Crane Style"
+        ],
+        "catalog_version": [
+          "2026.04.03"
         ],
         "prerequisite_violations": [
           "Crane Riposte: Improved Unarmed Strike",
@@ -3311,9 +3330,7 @@
           "Tiger Claws: Improved Unarmed Strike",
           "Tiger Style: Improved Unarmed Strike"
         ],
-        "catalog_version": [
-          "2026.04.03"
-        ],
+        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Riposte: Improved Unarmed Strike, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Ferocity: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Medusa's Wrath: Improved Unarmed Strike, Medusa's Wrath: Stunning Fist, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
         "status": "invalid"
       },
       {
@@ -3333,16 +3350,16 @@
           10
         ],
         "level": 1,
-        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "completeness_errors": [
           "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes"
-        ],
-        "prerequisite_violations": [
-          "Coordinated Charge: Combat Reflexes"
         ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Coordinated Charge: Combat Reflexes"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "status": "invalid"
       },
       {
@@ -3362,16 +3379,16 @@
           10
         ],
         "level": 5,
-        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "completeness_errors": [
           "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes"
-        ],
-        "prerequisite_violations": [
-          "Coordinated Charge: Combat Reflexes"
         ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Coordinated Charge: Combat Reflexes"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "status": "invalid"
       },
       {
@@ -3391,16 +3408,16 @@
           10
         ],
         "level": 10,
-        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "completeness_errors": [
           "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes"
-        ],
-        "prerequisite_violations": [
-          "Coordinated Charge: Combat Reflexes"
         ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Coordinated Charge: Combat Reflexes"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "status": "invalid"
       },
       {
@@ -3424,10 +3441,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -3451,10 +3468,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -3478,10 +3495,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -3505,12 +3522,8 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Skill Focus (Sleight of Hand)",
         "completeness_errors": [
           "Elementi non presenti nel catalogo: feats:Skill Focus (Sleight of Hand)"
-        ],
-        "prerequisite_violations": [
-          "Armatura di cuoio borchiato: Light armor proficiency"
         ],
         "catalog_version": [
           "2026.04.03"
@@ -3518,6 +3531,7 @@
         "missing_catalog_entries": [
           "feats:Skill Focus (Sleight of Hand)"
         ],
+        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Skill Focus (Sleight of Hand)",
         "status": "invalid"
       },
       {
@@ -3541,7 +3555,6 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand)",
         "completeness_errors": [
           "Elementi non presenti nel catalogo: feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand)"
         ],
@@ -3549,12 +3562,10 @@
           "feats:Schivare prodigioso",
           "feats:Skill Focus (Sleight of Hand)"
         ],
-        "prerequisite_violations": [
-          "Armatura di cuoio borchiato: Light armor proficiency"
-        ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand)",
         "status": "invalid"
       },
       {
@@ -3578,7 +3589,6 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Arma accurata superiore, feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand), feats:Talento ladresco: Opportunista",
         "completeness_errors": [
           "Elementi non presenti nel catalogo: feats:Arma accurata superiore, feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand), feats:Talento ladresco: Opportunista"
         ],
@@ -3588,12 +3598,10 @@
           "feats:Skill Focus (Sleight of Hand)",
           "feats:Talento ladresco: Opportunista"
         ],
-        "prerequisite_violations": [
-          "Armatura di cuoio borchiato: Light armor proficiency"
-        ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Arma accurata superiore, feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand), feats:Talento ladresco: Opportunista",
         "status": "invalid"
       },
       {
@@ -3616,7 +3624,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\cleric\\cleric_wayang_shadowcaster_separatist_lvl05.json",
@@ -3638,7 +3646,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\cleric\\cleric_wayang_shadowcaster_separatist_lvl10.json",
@@ -3660,7 +3668,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\mesmerist_catfolk_vexing_daredevil_enigma.json",
@@ -3682,7 +3690,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\mesmerist_catfolk_vexing_daredevil_enigma_lvl05.json",
@@ -3704,7 +3712,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\mesmerist_catfolk_vexing_daredevil_enigma_lvl10.json",
@@ -3726,7 +3734,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\occultist\\occultist_ghoran_battle_host_panoply_savant.json",
@@ -3835,7 +3843,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\oracle\\oracle_ghoran_spirit_guide_seer_lvl05.json",
@@ -3857,7 +3865,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\oracle\\oracle_ghoran_spirit_guide_seer_lvl10.json",
@@ -3879,7 +3887,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\paladin\\paladin_aasimar_holy_tactician_sacred_servant.json",
@@ -3898,16 +3906,16 @@
           10
         ],
         "level": 1,
-        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "completeness_errors": [
           "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes"
-        ],
-        "prerequisite_violations": [
-          "Coordinated Charge: Combat Reflexes"
         ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Coordinated Charge: Combat Reflexes"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "status": "invalid"
       },
       {
@@ -3927,16 +3935,16 @@
           10
         ],
         "level": 5,
-        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "completeness_errors": [
           "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes"
-        ],
-        "prerequisite_violations": [
-          "Coordinated Charge: Combat Reflexes"
         ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Coordinated Charge: Combat Reflexes"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "status": "invalid"
       },
       {
@@ -3956,16 +3964,16 @@
           10
         ],
         "level": 10,
-        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "completeness_errors": [
           "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes"
-        ],
-        "prerequisite_violations": [
-          "Coordinated Charge: Combat Reflexes"
         ],
         "catalog_version": [
           "2026.04.03"
         ],
+        "prerequisite_violations": [
+          "Coordinated Charge: Combat Reflexes"
+        ],
+        "error": "Prerequisiti catalogo non soddisfatti: Coordinated Charge: Combat Reflexes",
         "status": "invalid"
       },
       {
@@ -3988,7 +3996,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\witch_sylph_gravewalker_hedge_witch_lvl05.json",
@@ -4010,7 +4018,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\strict\\witch_sylph_gravewalker_hedge_witch_lvl10.json",
@@ -4032,7 +4040,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\witch_sylph_gravewalker_hedge_witch.json",
@@ -4054,7 +4062,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\witch_sylph_gravewalker_hedge_witch_lvl05.json",
@@ -4076,7 +4084,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\witch_sylph_gravewalker_hedge_witch_lvl10.json",
@@ -4098,7 +4106,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
-        "status": "invalid"
+        "status": "ok"
       },
       {
         "file": "src\\data\\builds\\wizard_elf_universalist.json",
@@ -4121,10 +4129,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -4148,10 +4156,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -4175,10 +4183,10 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
         "status": "invalid"
       },
       {
@@ -4202,7 +4210,6 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; Elementi non presenti nel catalogo: items:Abito da viaggiatore, items:Bastone ferrato, items:Spellbook",
         "completeness_errors": [
           "Elementi non presenti nel catalogo: items:Abito da viaggiatore, items:Bastone ferrato, items:Spellbook"
         ],
@@ -4214,6 +4221,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; Elementi non presenti nel catalogo: items:Abito da viaggiatore, items:Bastone ferrato, items:Spellbook",
         "status": "invalid"
       },
       {
@@ -4237,7 +4245,6 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Perla di potere I, items:Spellbook, items:Veste da mago rinforzata",
         "completeness_errors": [
           "Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Perla di potere I, items:Spellbook, items:Veste da mago rinforzata"
         ],
@@ -4258,6 +4265,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Perla di potere I, items:Spellbook, items:Veste da mago rinforzata",
         "status": "invalid"
       },
       {
@@ -4281,7 +4289,6 @@
         "expected_step_total": 16,
         "extended_steps_available": true,
         "step_total_ok": true,
-        "error": "None is not of type 'string'; 4 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi focalizzati superiori (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Incantesimi potenziati (metamagia), feats:Incantesimi rapidi migliorati, feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), feats:Penetrare resistenza magica, feats:Penetrare resistenza magica migliorato, feats:Talento bonus (Difensivo), feats:Talento bonus (Mago) — Incantesimi rapidi, items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bacchetta di fulmine (CL9), items:Bacchetta di palla di fuoco (CL6), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Pergamena di muro di forza, items:Perla di potere I, items:Perla di potere IV, items:Spellbook, items:Testa di bacco runica, items:Veste da mago rinforzata",
         "completeness_errors": [
           "Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi focalizzati superiori (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Incantesimi potenziati (metamagia), feats:Incantesimi rapidi migliorati, feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), feats:Penetrare resistenza magica, feats:Penetrare resistenza magica migliorato, feats:Talento bonus (Difensivo), feats:Talento bonus (Mago) — Incantesimi rapidi, items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bacchetta di fulmine (CL9), items:Bacchetta di palla di fuoco (CL6), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Pergamena di muro di forza, items:Perla di potere I, items:Perla di potere IV, items:Spellbook, items:Testa di bacco runica, items:Veste da mago rinforzata"
         ],
@@ -4314,6 +4321,7 @@
         "catalog_version": [
           "2026.04.03"
         ],
+        "error": "None is not of type 'string'; 4 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi focalizzati superiori (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Incantesimi potenziati (metamagia), feats:Incantesimi rapidi migliorati, feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), feats:Penetrare resistenza magica, feats:Penetrare resistenza magica migliorato, feats:Talento bonus (Difensivo), feats:Talento bonus (Mago) — Incantesimi rapidi, items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bacchetta di fulmine (CL9), items:Bacchetta di palla di fuoco (CL6), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Pergamena di muro di forza, items:Perla di potere I, items:Perla di potere IV, items:Spellbook, items:Testa di bacco runica, items:Veste da mago rinforzata",
         "status": "invalid"
       },
       {
@@ -4440,19 +4448,19 @@
     "checkpoints": {
       "1": {
         "total": 111,
-        "invalid": 97,
+        "invalid": 63,
         "schema_errors": 45,
-        "completeness_errors": 14
+        "completeness_errors": 18
       },
       "5": {
         "total": 38,
-        "invalid": 26,
+        "invalid": 22,
         "schema_errors": 11,
         "completeness_errors": 11
       },
       "10": {
         "total": 38,
-        "invalid": 27,
+        "invalid": 23,
         "schema_errors": 11,
         "completeness_errors": 12
       }
