@@ -494,13 +494,15 @@ def load_reference_catalog(
         )
         entries = [
             (
-                {**entry, "tags": list(dict.fromkeys(entry["tags"]))}
-                if isinstance(entry.get("tags"), list)
-                and all(isinstance(tag, str) for tag in entry["tags"])
+                (
+                    {**entry, "tags": list(dict.fromkeys(entry["tags"]))}
+                    if isinstance(entry.get("tags"), list)
+                    and all(isinstance(tag, str) for tag in entry["tags"])
+                    else entry
+                )
+                if isinstance(entry, Mapping)
                 else entry
             )
-            if isinstance(entry, Mapping)
-            else entry
             for entry in entries
         ]
         validate_with_schema(REFERENCE_SCHEMA, entries, filename, strict=strict)
