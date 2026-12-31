@@ -225,6 +225,91 @@ def test_review_local_database_reports_status(tmp_path, monkeypatch):
     assert report["modules"]["invalid"] == 0
 
 
+def test_review_local_database_uses_current_validation_only(monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        "tools.generate_build_db.validate_with_schema", lambda *args, **kwargs: None
+    )
+    monkeypatch.setattr(
+        "tools.generate_build_db.get_reference_catalog",
+        lambda *args, **kwargs: {
+            "spells": {"light": {"name": "Light"}},
+            "feats": {"alertness": {"name": "Alertness"}},
+            "items": {
+                "starter_kit": {"name": "Starter kit"},
+                "potion": {"name": "Potion"},
+            },
+        },
+    )
+    monkeypatch.setattr(
+        "tools.generate_build_db.get_reference_manifest",
+        lambda *args, **kwargs: {"version": "fixture"},
+    )
+    build_dir = tmp_path / "builds"
+    module_dir = tmp_path / "modules"
+    build_dir.mkdir()
+    module_dir.mkdir()
+    old_entries = []
+
+    for number, old_status in enumerate(("invalid", "error", "invalid"), start=1):
+        payload = _make_sample_payload()
+        payload["reference_catalog_version"] = "fixture"
+        payload["ledger"] = {}
+        payload["build_state"]["class"] = "Oracle"
+        payload["request"] = BuildRequest(
+            class_name="Oracle", level=1, level_checkpoints=[1]
+        ).metadata()
+        path = build_dir / f"oracle_strict_{number}.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        old_entries.append(
+            {
+                "file": str(path),
+                "status": old_status,
+                "error": f"Errore obsoleto {number}",
+                "prerequisite_violations": [f"Prerequisito obsoleto {number}"],
+                "level": 1,
+                "level_checkpoints": [1],
+            }
+        )
+
+    current_payload = _make_sample_payload()
+    current_payload["reference_catalog_version"] = "fixture"
+    current_payload["ledger"] = {}
+    current_payload["request"] = BuildRequest(
+        class_name="Oracle", level=1, level_checkpoints=[1]
+    ).metadata()
+    current_payload["completeness"] = {"errors": ["Errore corrente reale"]}
+    current_path = build_dir / "oracle_current_error.json"
+    current_path.write_text(json.dumps(current_payload), encoding="utf-8")
+    old_entries.append(
+        {
+            "file": str(current_path),
+            "status": "error",
+            "error": "Errore obsoleto",
+            "prerequisite_violations": ["Prerequisito obsoleto"],
+            "level": 1,
+            "level_checkpoints": [1],
+        }
+    )
+    index_path = tmp_path / "build_index.json"
+    index_path.write_text(json.dumps({"entries": old_entries}), encoding="utf-8")
+
+    report = review_local_database(
+        build_dir, module_dir, build_index_path=index_path, strict=True
+    )
+
+    entries = {Path(entry["file"]).name: entry for entry in report["builds"]["entries"]}
+    for number in range(1, 4):
+        entry = entries[f"oracle_strict_{number}.json"]
+        assert entry["status"] == "ok", entry.get("error")
+        assert "error" not in entry
+        assert "prerequisite_violations" not in entry
+    current_entry = entries["oracle_current_error.json"]
+    assert current_entry["status"] == "invalid"
+    assert current_entry["error"] == "Errore corrente reale"
+    assert current_entry["completeness_errors"] == ["Errore corrente reale"]
+    assert "prerequisite_violations" not in current_entry
+
+
 def test_review_local_database_flags_missing_progression(monkeypatch, tmp_path):
     monkeypatch.setattr(
         "tools.generate_build_db.validate_with_schema", lambda *args, **kwargs: None
