@@ -22,6 +22,7 @@ from tools.generate_build_db import (
     load_reference_catalog,
     load_reference_manifest,
     review_local_database,
+    validate_sheet_with_catalog,
     run_harvest,
     run_dual_pass_harvest,
     parse_args,
@@ -367,6 +368,35 @@ def test_review_local_database_catalog_mismatch(monkeypatch, tmp_path):
         "Elementi non presenti nel catalogo" in error
         for error in entry.get("completeness_errors", [])
     )
+
+
+def test_item_creation_prerequisites_are_not_usage_requirements():
+    catalog = {
+        "spells": {"shield_of_faith": {"name": "Shield of Faith"}},
+        "feats": {
+            "alertness": {"name": "Alertness"},
+            "craft_wondrous_item": {"name": "Craft Wondrous Item"},
+            "forge_ring": {"name": "Forge Ring"},
+            "combat_reflexes": {
+                "name": "Combat Reflexes",
+                "prerequisites": ["Alertness"],
+            },
+        },
+        "items": {
+            "ring": {
+                "name": "Ring",
+                "prerequisites": ["Craft Wondrous Item", "Shield of Faith"],
+            }
+        },
+    }
+    sheet = {"equipaggiamento": ["Ring"], "talenti": ["Combat Reflexes"]}
+
+    errors, metadata = validate_sheet_with_catalog(sheet, catalog)
+
+    assert errors == [
+        "Prerequisiti catalogo non soddisfatti: Combat Reflexes: Alertness"
+    ]
+    assert metadata == {"prerequisite_violations": ["Combat Reflexes: Alertness"]}
 
 
 def test_review_local_database_reports_missing_aon_reference(monkeypatch, tmp_path):

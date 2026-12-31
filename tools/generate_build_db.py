@@ -708,8 +708,10 @@ def validate_sheet_with_catalog(
                 target.append(f"{category}:{raw_name}")
                 continue
             prerequisites = entry.get("prerequisites")
-            if isinstance(prerequisites, Sequence) and not isinstance(
-                prerequisites, (str, bytes)
+            if (
+                category != "items"
+                and isinstance(prerequisites, Sequence)
+                and not isinstance(prerequisites, (str, bytes))
             ):
                 for prerequisite in prerequisites:
                     normalized_prerequisite = _normalize_catalog_key(prerequisite)
