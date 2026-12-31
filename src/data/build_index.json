@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:35:03Z",
+  "generated_at": "2026-12-31T15:39:16Z",
   "api_url": null,
   "mode": "extended",
   "spec_file": "docs/examples/pg_variants.yml",
@@ -1481,7 +1481,7 @@
     },
     {
       "file": "src\\data\\builds\\archive\\magus_kitsune_bladebound_hexcrafter.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "magus_kitsune_bladebound_hexcrafter",
       "class": "Magus",
       "race": "Kitsune",
@@ -1497,13 +1497,6 @@
         10
       ],
       "level": 1,
-      "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
-      "completeness_errors": [
-        "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
-      ],
-      "prerequisite_violations": [
-        "Armatura di cuoio borchiato: Light armor proficiency"
-      ],
       "catalog_version": [
         "2026.04.03"
       ]
@@ -3442,7 +3435,7 @@
     },
     {
       "file": "src\\data\\builds\\magus_kitsune_bladebound_hexcrafter.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "magus_kitsune_bladebound_hexcrafter",
       "class": "Magus",
       "race": "Kitsune",
@@ -3458,20 +3451,13 @@
         10
       ],
       "level": 1,
-      "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
-      "completeness_errors": [
-        "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
-      ],
-      "prerequisite_violations": [
-        "Armatura di cuoio borchiato: Light armor proficiency"
-      ],
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\magus_kitsune_bladebound_hexcrafter_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "magus_kitsune_bladebound_hexcrafter",
       "class": "Magus",
       "race": "Kitsune",
@@ -3487,20 +3473,13 @@
         10
       ],
       "level": 1,
-      "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
-      "completeness_errors": [
-        "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
-      ],
-      "prerequisite_violations": [
-        "Armatura di cuoio borchiato: Light armor proficiency"
-      ],
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\magus_kitsune_bladebound_hexcrafter_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "magus_kitsune_bladebound_hexcrafter",
       "class": "Magus",
       "race": "Kitsune",
@@ -3516,13 +3495,6 @@
         10
       ],
       "level": 1,
-      "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
-      "completeness_errors": [
-        "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
-      ],
-      "prerequisite_violations": [
-        "Armatura di cuoio borchiato: Light armor proficiency"
-      ],
       "catalog_version": [
         "2026.04.03"
       ]
@@ -4755,9 +4727,9 @@
   "checkpoints": {
     "1": {
       "total": 111,
-      "invalid": 63,
+      "invalid": 59,
       "schema_errors": 45,
-      "completeness_errors": 18
+      "completeness_errors": 14
     },
     "5": {
       "total": 38,
