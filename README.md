@@ -269,8 +269,8 @@ citare solo se AoN è irraggiungibile):
 `tools/generate_build_db.py` ora integra la verifica contro il catalogo
 `data/reference/ogl/` e la generazione opzionale di combo T1:
 
-- `--reference-dir data/reference/ogl` punta alla directory del catalogo e del
-  manifest versionato (iniettato nei metadati delle build).
+- `--reference-dir data/reference/ogl` punta alla directory dei cataloghi OGL;
+  il manifest versionato e' letto dalla cartella madre e iniettato nei metadati delle build.
 - `--validate-combo` richiede che ogni scheda e ledger siano coerenti con il
   catalogo (incantesimi, talenti, equipaggiamento) e aggiunge errori di
   completezza se mancano voci/prerequisiti o se il ledger contiene elementi non

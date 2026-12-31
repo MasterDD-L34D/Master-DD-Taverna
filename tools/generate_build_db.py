@@ -664,10 +664,15 @@ def _collect_catalog_entries(
 
 
 _ITEM_USAGE_PROFICIENCIES = {
+    "simple_weapon_proficiency": "simple_weapon",
     "martial_weapon_proficiency": "martial_weapon",
+    "exotic_weapon_proficiency": "exotic_weapon",
     "light_armor_proficiency": "light_armor",
     "armor_proficiency_light": "light_armor",
+    "medium_armor_proficiency": "medium_armor",
+    "armor_proficiency_medium": "medium_armor",
     "heavy_armor_proficiency": "heavy_armor",
+    "armor_proficiency_heavy": "heavy_armor",
 }
 
 
@@ -676,44 +681,55 @@ def _class_grants_item_proficiency(
     catalog: Mapping[str, Mapping[str, Mapping[str, object]]],
     requirement: str,
     item_name: str,
+    build_payload: Mapping[str, object] | None = None,
 ) -> bool:
     classes = catalog.get("classes", {})
+    class_values = []
     for key in ("classi", "classes"):
         values = sheet_payload.get(key)
-        if not isinstance(values, Sequence) or isinstance(values, (str, bytes)):
+        if isinstance(values, Sequence) and not isinstance(values, (str, bytes)):
+            class_values.extend(values)
+    class_values.append(sheet_payload.get("class"))
+    if isinstance(build_payload, Mapping):
+        class_values.append(build_payload.get("class"))
+        build_state = build_payload.get("build_state")
+        if isinstance(build_state, Mapping):
+            class_values.append(build_state.get("class"))
+    for value in class_values:
+        class_name = _string_name(value)
+        class_entry = classes.get(_normalize_catalog_key(class_name))
+        if not isinstance(class_entry, Mapping):
             continue
-        for value in values:
-            class_name = _string_name(value)
-            class_entry = classes.get(_normalize_catalog_key(class_name))
-            if not isinstance(class_entry, Mapping):
-                continue
-            mechanics = class_entry.get("mechanics")
-            proficiencies = (
-                mechanics.get("proficiencies")
-                if isinstance(mechanics, Mapping)
-                else None
-            )
-            if not isinstance(proficiencies, str):
-                continue
-            text = proficiencies.lower()
-            if requirement == "martial_weapon":
-                if re.search(r"\ball (?:simple and )?martial weapons\b", text):
-                    return True
-                base_name = re.sub(r"\([^)]*\)", "", item_name)
-                base_name = base_name.split(",", 1)[0]
-                base_name = re.sub(r"\s*\+\d+.*$", "", base_name).strip().lower()
-                if base_name and re.search(rf"\b{re.escape(base_name)}\b", text):
-                    return True
-                continue
-            if re.search(r"\bnot (?:proficient )?with any (?:type of )?armor\b", text):
-                continue
-            if "all armor" in text:
+        mechanics = class_entry.get("mechanics")
+        proficiencies = (
+            mechanics.get("proficiencies") if isinstance(mechanics, Mapping) else None
+        )
+        if not isinstance(proficiencies, str):
+            continue
+        text = proficiencies.lower()
+        if requirement in {"simple_weapon", "martial_weapon", "exotic_weapon"}:
+            weapon_patterns = {
+                "simple_weapon": r"\ball simple(?: and martial)? weapons\b",
+                "martial_weapon": r"\ball (?:simple and )?martial weapons\b",
+                "exotic_weapon": r"\ball exotic weapons\b",
+            }
+            if re.search(weapon_patterns[requirement], text):
                 return True
-            armor_type = requirement.removesuffix("_armor")
-            if re.search(rf"\b{armor_type} armor\b", text):
+            base_name = re.sub(r"\([^)]*\)", "", item_name)
+            base_name = base_name.split(",", 1)[0]
+            base_name = re.sub(r"\s*\+\d+.*$", "", base_name).strip().lower()
+            if base_name and re.search(rf"\b{re.escape(base_name)}\b", text):
                 return True
-            if armor_type in {"light", "medium"} and "light and medium armor" in text:
-                return True
+            continue
+        if re.search(r"\bnot (?:proficient )?with any (?:type of )?armor\b", text):
+            continue
+        if "all armor" in text or "all types of armor" in text:
+            return True
+        armor_type = requirement.removesuffix("_armor")
+        if re.search(rf"\b{armor_type} armor\b", text):
+            return True
+        if armor_type in {"light", "medium"} and "light and medium armor" in text:
+            return True
     return False
 
 
@@ -722,6 +738,7 @@ def validate_sheet_with_catalog(
     catalog: Mapping[str, Mapping[str, Mapping[str, object]]],
     ledger: Mapping[str, object] | None = None,
     catalog_manifest: Mapping[str, object] | None = None,
+    build_payload: Mapping[str, object] | None = None,
 ) -> tuple[list[str], dict[str, list[str]]]:
     if not isinstance(sheet_payload, Mapping):
         return [], {}
@@ -777,10 +794,17 @@ def validate_sheet_with_catalog(
                         )
                         if requirement is None:
                             continue
-                        if normalized_prerequisite in normalized_sheet["feats"]:
+                        if any(
+                            _ITEM_USAGE_PROFICIENCIES.get(feat_name) == requirement
+                            for feat_name in normalized_sheet["feats"]
+                        ):
                             continue
                         if _class_grants_item_proficiency(
-                            sheet_payload, catalog, requirement, raw_name
+                            sheet_payload,
+                            catalog,
+                            requirement,
+                            raw_name,
+                            build_payload=build_payload,
                         ):
                             continue
                     elif normalized_prerequisite not in known_catalog_keys:
@@ -1949,7 +1973,11 @@ def review_local_database(
                     completeness_errors.append(error)
 
             catalog_errors, catalog_meta = validate_sheet_with_catalog(
-                sheet_payload, reference_catalog, ledger, reference_manifest
+                sheet_payload,
+                reference_catalog,
+                ledger,
+                reference_manifest,
+                build_payload=payload,
             )
             if catalog_policy == "strict":
                 for error in catalog_errors:
@@ -5329,7 +5357,11 @@ async def fetch_build(
                 completeness_errors.append(error)
 
         catalog_errors, catalog_meta = validate_sheet_with_catalog(
-            sheet_payload, reference_catalog, ledger, reference_manifest
+            sheet_payload,
+            reference_catalog,
+            ledger,
+            reference_manifest,
+            build_payload=payload,
         )
         if catalog_errors:
             if catalog_policy == "warn":

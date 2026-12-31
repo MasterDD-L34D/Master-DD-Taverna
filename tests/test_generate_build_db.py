@@ -17,6 +17,7 @@ from tools.generate_build_db import (
     BuildRequest,
     DEFAULT_REFERENCE_DIR,
     _enrich_sheet_payload,
+    _normalize_catalog_key,
     _reference_url_coverage,
     analyze_indices,
     load_reference_catalog,
@@ -470,6 +471,66 @@ def test_review_local_database_catalog_mismatch(monkeypatch, tmp_path):
     )
 
 
+@pytest.mark.parametrize(
+    "class_form", ["classi", "class", "root.class", "build_state.class"]
+)
+def test_item_proficiency_reads_versioned_class_forms(class_form):
+    catalog = {
+        "classes": {
+            "fighter": {
+                "name": "Fighter",
+                "mechanics": {
+                    "proficiencies": "A fighter is proficient with all simple and martial weapons"
+                },
+            },
+            "wizard": {
+                "name": "Wizard",
+                "mechanics": {
+                    "proficiencies": "Wizards are proficient with the club and dagger"
+                },
+            },
+        },
+        "items": {
+            "longsword": {
+                "name": "Longsword",
+                "prerequisites": ["Martial weapon proficiency"],
+            }
+        },
+    }
+
+    def payloads(class_name):
+        sheet = {"equipaggiamento": ["Longsword"]}
+        build = {}
+        if class_form == "classi":
+            sheet["classi"] = [{"nome": class_name}]
+        elif class_form == "class":
+            sheet["class"] = class_name
+        elif class_form == "root.class":
+            build["class"] = class_name
+        else:
+            build["build_state"] = {"class": class_name}
+        return sheet, build
+
+    def validate(sheet, build):
+        if build:
+            return validate_sheet_with_catalog(sheet, catalog, build_payload=build)
+        return validate_sheet_with_catalog(sheet, catalog)
+
+    fighter_sheet, fighter_build = payloads("Fighter")
+    wizard_sheet, wizard_build = payloads("Wizard")
+    fighter_result = validate(fighter_sheet, fighter_build)
+    wizard_result = validate(wizard_sheet, wizard_build)
+
+    assert fighter_result == ([], {})
+    assert wizard_result == (
+        [
+            "Prerequisiti catalogo non soddisfatti: "
+            "Longsword: Martial weapon proficiency"
+        ],
+        {"prerequisite_violations": ["Longsword: Martial weapon proficiency"]},
+    )
+
+
 def test_item_usage_proficiency_comes_from_class_or_feat():
     catalog = {
         "classes": {
@@ -537,6 +598,111 @@ def test_item_usage_proficiency_comes_from_class_or_feat():
         "talenti": ["Light Armor Proficiency"],
     }
     assert validate_sheet_with_catalog(wizard_with_feat, catalog) == ([], {})
+
+
+def test_item_armor_proficiency_all_types_phrase():
+    catalog = {
+        "classes": {
+            "paladin": {
+                "name": "Paladin",
+                "mechanics": {
+                    "proficiencies": (
+                        "Paladins are proficient with all simple and martial weapons, "
+                        "with all types of armor (heavy, medium, and light), and with shields"
+                    )
+                },
+            },
+            "wizard": {
+                "name": "Wizard",
+                "mechanics": {
+                    "proficiencies": (
+                        "Wizards are proficient with the club and dagger, "
+                        "but not with any type of armor or shield"
+                    )
+                },
+            },
+        },
+        "items": {
+            "full_plate": {
+                "name": "Full Plate",
+                "prerequisites": ["Heavy armor proficiency"],
+            },
+            "chain_shirt": {
+                "name": "Chain Shirt",
+                "prerequisites": ["Light armor proficiency"],
+            },
+        },
+    }
+
+    paladin_sheet = {
+        "class": "Paladin",
+        "equipaggiamento": ["Full Plate", "Chain Shirt"],
+    }
+    wizard_sheet = {
+        "class": "Wizard",
+        "equipaggiamento": ["Full Plate", "Chain Shirt"],
+    }
+
+    assert validate_sheet_with_catalog(paladin_sheet, catalog) == ([], {})
+    assert validate_sheet_with_catalog(wizard_sheet, catalog) == (
+        [
+            "Prerequisiti catalogo non soddisfatti: "
+            "Chain Shirt: Light armor proficiency, Full Plate: Heavy armor proficiency"
+        ],
+        {
+            "prerequisite_violations": [
+                "Chain Shirt: Light armor proficiency",
+                "Full Plate: Heavy armor proficiency",
+            ]
+        },
+    )
+
+
+@pytest.mark.parametrize(
+    ("prerequisite", "feat_name"),
+    [
+        ("Light armor proficiency", "Armor Proficiency (light)"),
+        ("Light armor proficiency", "Armor Proficiency, Light"),
+        ("Medium armor proficiency", "Armor Proficiency, Medium"),
+        ("Heavy armor proficiency", "Armor Proficiency, Heavy"),
+        ("Martial weapon proficiency", "Martial Weapon Proficiency"),
+        ("Simple weapon proficiency", "Simple Weapon Proficiency"),
+        ("Exotic weapon proficiency", "Exotic Weapon Proficiency"),
+    ],
+)
+def test_item_usage_proficiency_feat_aliases(prerequisite, feat_name):
+    catalog = {
+        "classes": {
+            "wizard": {
+                "name": "Wizard",
+                "mechanics": {
+                    "proficiencies": (
+                        "Wizards are proficient with the club and dagger, "
+                        "but not with any type of armor or shield"
+                    )
+                },
+            }
+        },
+        "feats": {_normalize_catalog_key(feat_name): {"name": feat_name}},
+        "items": {
+            "fixture_item": {
+                "name": "Fixture Item",
+                "prerequisites": [prerequisite, "Craft Magic Arms and Armor"],
+            }
+        },
+    }
+    sheet = {
+        "class": "Wizard",
+        "equipaggiamento": ["Fixture Item"],
+    }
+    expected = (
+        ["Prerequisiti catalogo non soddisfatti: " f"Fixture Item: {prerequisite}"],
+        {"prerequisite_violations": [f"Fixture Item: {prerequisite}"]},
+    )
+
+    assert validate_sheet_with_catalog(sheet, catalog) == expected
+    sheet_with_feat = {**sheet, "talenti": [feat_name]}
+    assert validate_sheet_with_catalog(sheet_with_feat, catalog) == ([], {})
 
 
 def test_item_creation_prerequisites_are_not_usage_requirements():
