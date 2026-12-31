@@ -7,6 +7,7 @@ import sys
 import logging
 
 import httpx
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -14,8 +15,12 @@ if str(ROOT) not in sys.path:
 
 from tools.generate_build_db import (
     BuildRequest,
+    DEFAULT_REFERENCE_DIR,
     _enrich_sheet_payload,
+    _reference_url_coverage,
     analyze_indices,
+    load_reference_catalog,
+    load_reference_manifest,
     review_local_database,
     run_harvest,
     run_dual_pass_harvest,
@@ -114,6 +119,46 @@ def _make_dual_pass_args(tmp_path: Path, **overrides) -> argparse.Namespace:
     args.invalid_archive_dir = overrides.get("invalid_archive_dir")
     args.dual_pass_report = overrides.get("dual_pass_report")
     return args
+
+
+def test_default_reference_dir_targets_versioned_ogl(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["generate_build_db.py"])
+
+    assert DEFAULT_REFERENCE_DIR == ROOT / "data" / "reference" / "ogl"
+    assert parse_args().reference_dir == Path("data/reference/ogl")
+
+
+def test_reference_ogl_catalog_reads_entries_and_parent_manifest(tmp_path):
+    reference_dir = tmp_path / "reference" / "ogl"
+    reference_dir.mkdir(parents=True)
+    (reference_dir.parent / "manifest.json").write_text(
+        json.dumps({"version": "fixture"}), encoding="utf-8"
+    )
+    entry = {
+        "name": "Acrobatic",
+        "source": "OGL fixture",
+        "source_id": "fixture:acrobatic",
+        "prerequisites": [],
+        "tags": ["class:oracle", "class:oracle"],
+        "references": ["OGL fixture"],
+        "reference_urls": ["https://aonprd.com/FeatDisplay.aspx?ItemName=Acrobatic"],
+    }
+    (reference_dir / "feats.json").write_text(
+        json.dumps({"entries": [entry]}), encoding="utf-8"
+    )
+
+    catalog = load_reference_catalog(reference_dir, strict=True)
+
+    assert catalog["feats"]["acrobatic"] == {**entry, "tags": ["class:oracle"]}
+    assert _reference_url_coverage(catalog)["total"] == 1
+    assert load_reference_manifest(reference_dir)["version"] == "fixture"
+
+
+def test_reference_ogl_catalog_missing_directory_is_explicit_error(tmp_path):
+    missing_dir = tmp_path / "reference" / "ogl"
+
+    with pytest.raises(FileNotFoundError, match="Catalogo OGL non trovato"):
+        load_reference_catalog(missing_dir)
 
 
 def test_review_local_database_reports_status(tmp_path, monkeypatch):

@@ -30,7 +30,9 @@ from pathlib import Path
 from typing import Any, Iterable, List, Mapping, MutableMapping, Sequence
 from email.utils import parsedate_to_datetime
 
-DEFAULT_REFERENCE_DIR = Path(__file__).resolve().parent.parent / "data" / "reference"
+DEFAULT_REFERENCE_DIR = (
+    Path(__file__).resolve().parent.parent / "data" / "reference" / "ogl"
+)
 REFERENCE_SCHEMA = "reference_catalog.schema.json"
 
 logger = logging.getLogger(__name__)
@@ -471,15 +473,15 @@ def load_reference_catalog(
 ) -> dict[str, dict[str, Mapping[str, object]]]:
     directory = reference_dir or DEFAULT_REFERENCE_DIR
     catalog: dict[str, dict[str, Mapping[str, object]]] = {}
-    if not directory.exists():
-        return catalog
+    if not directory.is_dir():
+        raise FileNotFoundError(f"Catalogo OGL non trovato: {directory}")
 
     for filename in ("spells.json", "feats.json", "items.json"):
         path = directory / filename
         if not path.is_file():
             continue
         try:
-            entries = json.loads(path.read_text(encoding="utf-8"))
+            payload = json.loads(path.read_text(encoding="utf-8"))
         except Exception as exc:  # pragma: no cover - defensive log
             logging.warning(
                 "Impossibile leggere il catalogo di riferimento %s: %s", path, exc
@@ -487,6 +489,20 @@ def load_reference_catalog(
             if strict:
                 raise
             continue
+        entries = (
+            payload.get("entries", []) if isinstance(payload, Mapping) else payload
+        )
+        entries = [
+            (
+                {**entry, "tags": list(dict.fromkeys(entry["tags"]))}
+                if isinstance(entry.get("tags"), list)
+                and all(isinstance(tag, str) for tag in entry["tags"])
+                else entry
+            )
+            if isinstance(entry, Mapping)
+            else entry
+            for entry in entries
+        ]
         validate_with_schema(REFERENCE_SCHEMA, entries, filename, strict=strict)
         normalized: dict[str, Mapping[str, object]] = {}
         for entry in entries:
@@ -506,6 +522,8 @@ def load_reference_manifest(
 ) -> Mapping[str, object]:
     directory = reference_dir or DEFAULT_REFERENCE_DIR
     manifest_path = directory / "manifest.json"
+    if not manifest_path.is_file() and directory.name == "ogl":
+        manifest_path = directory.parent / "manifest.json"
     if not manifest_path.is_file():
         return {}
 
@@ -2490,8 +2508,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--reference-dir",
         type=Path,
-        default=Path("data/reference"),
-        help="Directory con il catalogo normalizzato di incantesimi/talenti/equipaggiamento",
+        default=Path("data/reference/ogl"),
+        help="Directory OGL con il catalogo normalizzato di incantesimi/talenti/equipaggiamento",
     )
     parser.add_argument(
         "--catalog-policy",
