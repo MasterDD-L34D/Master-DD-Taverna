@@ -1798,7 +1798,11 @@ def review_local_database(
         completeness_errors: list[str] = []
         if index_entry:
             entry.update(
-                {k: v for k, v in index_entry.items() if k not in {"file", "status"}}
+                {
+                    k: v
+                    for k, v in index_entry.items()
+                    if k not in {"file", "status", "error", "prerequisite_violations"}
+                }
             )
 
         if not path.exists():
@@ -1916,11 +1920,6 @@ def review_local_database(
             status = "error"
             entry["error"] = str(exc)
 
-        status = _worst_status(
-            status, str(index_entry.get("status")) if index_entry else None
-        )
-        if "error" not in entry and index_entry and index_entry.get("error"):
-            entry["error"] = index_entry["error"]
         entry["status"] = status
         if target_level:
             entry["level"] = target_level
