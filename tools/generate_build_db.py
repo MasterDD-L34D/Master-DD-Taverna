@@ -30,7 +30,9 @@ from pathlib import Path
 from typing import Any, Iterable, List, Mapping, MutableMapping, Sequence
 from email.utils import parsedate_to_datetime
 
-DEFAULT_REFERENCE_DIR = Path(__file__).resolve().parent.parent / "data" / "reference"
+DEFAULT_REFERENCE_DIR = (
+    Path(__file__).resolve().parent.parent / "data" / "reference" / "ogl"
+)
 REFERENCE_SCHEMA = "reference_catalog.schema.json"
 
 logger = logging.getLogger(__name__)
@@ -471,15 +473,15 @@ def load_reference_catalog(
 ) -> dict[str, dict[str, Mapping[str, object]]]:
     directory = reference_dir or DEFAULT_REFERENCE_DIR
     catalog: dict[str, dict[str, Mapping[str, object]]] = {}
-    if not directory.exists():
-        return catalog
+    if not directory.is_dir():
+        raise FileNotFoundError(f"Catalogo OGL non trovato: {directory}")
 
-    for filename in ("spells.json", "feats.json", "items.json"):
+    for filename in ("spells.json", "feats.json", "items.json", "classes.json"):
         path = directory / filename
         if not path.is_file():
             continue
         try:
-            entries = json.loads(path.read_text(encoding="utf-8"))
+            payload = json.loads(path.read_text(encoding="utf-8"))
         except Exception as exc:  # pragma: no cover - defensive log
             logging.warning(
                 "Impossibile leggere il catalogo di riferimento %s: %s", path, exc
@@ -487,6 +489,22 @@ def load_reference_catalog(
             if strict:
                 raise
             continue
+        entries = (
+            payload.get("entries", []) if isinstance(payload, Mapping) else payload
+        )
+        entries = [
+            (
+                (
+                    {**entry, "tags": list(dict.fromkeys(entry["tags"]))}
+                    if isinstance(entry.get("tags"), list)
+                    and all(isinstance(tag, str) for tag in entry["tags"])
+                    else entry
+                )
+                if isinstance(entry, Mapping)
+                else entry
+            )
+            for entry in entries
+        ]
         validate_with_schema(REFERENCE_SCHEMA, entries, filename, strict=strict)
         normalized: dict[str, Mapping[str, object]] = {}
         for entry in entries:
@@ -506,6 +524,8 @@ def load_reference_manifest(
 ) -> Mapping[str, object]:
     directory = reference_dir or DEFAULT_REFERENCE_DIR
     manifest_path = directory / "manifest.json"
+    if not manifest_path.is_file() and directory.name == "ogl":
+        manifest_path = directory.parent / "manifest.json"
     if not manifest_path.is_file():
         return {}
 
@@ -563,6 +583,8 @@ def _reference_url_coverage(
     }
 
     for category, entries in catalog.items():
+        if category == "classes":
+            continue
         for normalized_name, entry in entries.items():
             coverage["total"] += 1
             urls = entry.get("reference_urls") if isinstance(entry, Mapping) else []
@@ -641,11 +663,82 @@ def _collect_catalog_entries(
     return catalog_entries
 
 
+_ITEM_USAGE_PROFICIENCIES = {
+    "simple_weapon_proficiency": "simple_weapon",
+    "martial_weapon_proficiency": "martial_weapon",
+    "exotic_weapon_proficiency": "exotic_weapon",
+    "light_armor_proficiency": "light_armor",
+    "armor_proficiency_light": "light_armor",
+    "medium_armor_proficiency": "medium_armor",
+    "armor_proficiency_medium": "medium_armor",
+    "heavy_armor_proficiency": "heavy_armor",
+    "armor_proficiency_heavy": "heavy_armor",
+}
+
+
+def _class_grants_item_proficiency(
+    sheet_payload: Mapping[str, object],
+    catalog: Mapping[str, Mapping[str, Mapping[str, object]]],
+    requirement: str,
+    item_name: str,
+    build_payload: Mapping[str, object] | None = None,
+) -> bool:
+    classes = catalog.get("classes", {})
+    class_values = []
+    for key in ("classi", "classes"):
+        values = sheet_payload.get(key)
+        if isinstance(values, Sequence) and not isinstance(values, (str, bytes)):
+            class_values.extend(values)
+    class_values.append(sheet_payload.get("class"))
+    if isinstance(build_payload, Mapping):
+        class_values.append(build_payload.get("class"))
+        build_state = build_payload.get("build_state")
+        if isinstance(build_state, Mapping):
+            class_values.append(build_state.get("class"))
+    for value in class_values:
+        class_name = _string_name(value)
+        class_entry = classes.get(_normalize_catalog_key(class_name))
+        if not isinstance(class_entry, Mapping):
+            continue
+        mechanics = class_entry.get("mechanics")
+        proficiencies = (
+            mechanics.get("proficiencies") if isinstance(mechanics, Mapping) else None
+        )
+        if not isinstance(proficiencies, str):
+            continue
+        text = proficiencies.lower()
+        if requirement in {"simple_weapon", "martial_weapon", "exotic_weapon"}:
+            weapon_patterns = {
+                "simple_weapon": r"\ball simple(?: and martial)? weapons\b",
+                "martial_weapon": r"\ball (?:simple and )?martial weapons\b",
+                "exotic_weapon": r"\ball exotic weapons\b",
+            }
+            if re.search(weapon_patterns[requirement], text):
+                return True
+            base_name = re.sub(r"\([^)]*\)", "", item_name)
+            base_name = base_name.split(",", 1)[0]
+            base_name = re.sub(r"\s*\+\d+.*$", "", base_name).strip().lower()
+            if base_name and re.search(rf"\b{re.escape(base_name)}\b", text):
+                return True
+            continue
+        if re.search(r"\bnot (?:proficient )?with any (?:type of )?armor\b", text):
+            continue
+        if "all armor" in text or "all types of armor" in text:
+            return True
+        armor_type = requirement.removesuffix("_armor")
+        if re.search(rf"\b{armor_type} armor\b", text):
+            return True
+        if armor_type in {"light", "medium"} and "light and medium armor" in text:
+            return True
+    return False
+
+
 def validate_sheet_with_catalog(
     sheet_payload: Mapping[str, object] | None,
     catalog: Mapping[str, Mapping[str, Mapping[str, object]]],
     ledger: Mapping[str, object] | None = None,
     catalog_manifest: Mapping[str, object] | None = None,
+    build_payload: Mapping[str, object] | None = None,
 ) -> tuple[list[str], dict[str, list[str]]]:
     if not isinstance(sheet_payload, Mapping):
         return [], {}
@@ -669,8 +762,8 @@ def validate_sheet_with_catalog(
         all_selected.update(names)
 
     known_catalog_keys = set()
-    for entries in catalog.values():
-        if isinstance(entries, Mapping):
+    for category, entries in catalog.items():
+        if category != "classes" and isinstance(entries, Mapping):
             known_catalog_keys.update(entries.keys())
 
     missing: list[str] = []
@@ -695,14 +788,32 @@ def validate_sheet_with_catalog(
                     normalized_prerequisite = _normalize_catalog_key(prerequisite)
                     if not normalized_prerequisite:
                         continue
-                    if normalized_prerequisite not in known_catalog_keys:
+                    if category == "items":
+                        requirement = _ITEM_USAGE_PROFICIENCIES.get(
+                            normalized_prerequisite
+                        )
+                        if requirement is None:
+                            continue
+                        if any(
+                            _ITEM_USAGE_PROFICIENCIES.get(feat_name) == requirement
+                            for feat_name in normalized_sheet["feats"]
+                        ):
+                            continue
+                        if _class_grants_item_proficiency(
+                            sheet_payload,
+                            catalog,
+                            requirement,
+                            raw_name,
+                            build_payload=build_payload,
+                        ):
+                            continue
+                    elif normalized_prerequisite not in known_catalog_keys:
                         # Not verifiable (ability score thresholds, class names, BAB, etc.)
                         continue
-                    if normalized_prerequisite not in all_selected:
-                        display_name = entry.get("name") or raw_name
-                        prerequisite_violations.append(
-                            f"{display_name}: {prerequisite}"
-                        )
+                    elif normalized_prerequisite in all_selected:
+                        continue
+                    display_name = entry.get("name") or raw_name
+                    prerequisite_violations.append(f"{display_name}: {prerequisite}")
 
     for category, names in normalized_sheet.items():
         _collect_missing(names, category, missing)
@@ -1776,7 +1887,11 @@ def review_local_database(
         completeness_errors: list[str] = []
         if index_entry:
             entry.update(
-                {k: v for k, v in index_entry.items() if k not in {"file", "status"}}
+                {
+                    k: v
+                    for k, v in index_entry.items()
+                    if k not in {"file", "status", "error", "prerequisite_violations"}
+                }
             )
 
         if not path.exists():
@@ -1858,7 +1973,11 @@ def review_local_database(
                     completeness_errors.append(error)
 
             catalog_errors, catalog_meta = validate_sheet_with_catalog(
-                sheet_payload, reference_catalog, ledger, reference_manifest
+                sheet_payload,
+                reference_catalog,
+                ledger,
+                reference_manifest,
+                build_payload=payload,
             )
             if catalog_policy == "strict":
                 for error in catalog_errors:
@@ -1894,11 +2013,6 @@ def review_local_database(
             status = "error"
             entry["error"] = str(exc)
 
-        status = _worst_status(
-            status, str(index_entry.get("status")) if index_entry else None
-        )
-        if "error" not in entry and index_entry and index_entry.get("error"):
-            entry["error"] = index_entry["error"]
         entry["status"] = status
         if target_level:
             entry["level"] = target_level
@@ -2490,8 +2604,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--reference-dir",
         type=Path,
-        default=Path("data/reference"),
-        help="Directory con il catalogo normalizzato di incantesimi/talenti/equipaggiamento",
+        default=Path("data/reference/ogl"),
+        help="Directory OGL con il catalogo normalizzato di incantesimi/talenti/equipaggiamento",
     )
     parser.add_argument(
         "--catalog-policy",
@@ -5243,7 +5357,11 @@ async def fetch_build(
                 completeness_errors.append(error)
 
         catalog_errors, catalog_meta = validate_sheet_with_catalog(
-            sheet_payload, reference_catalog, ledger, reference_manifest
+            sheet_payload,
+            reference_catalog,
+            ledger,
+            reference_manifest,
+            build_payload=payload,
         )
         if catalog_errors:
             if catalog_policy == "warn":

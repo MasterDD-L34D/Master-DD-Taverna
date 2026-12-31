@@ -267,10 +267,10 @@ citare solo se AoN è irraggiungibile):
 ### Flag CLI per validazione catalogo e combo T1
 
 `tools/generate_build_db.py` ora integra la verifica contro il catalogo
-`data/reference/` e la generazione opzionale di combo T1:
+`data/reference/ogl/` e la generazione opzionale di combo T1:
 
-- `--reference-dir data/reference` punta alla directory del catalogo e del
-  manifest versionato (iniettato nei metadati delle build).
+- `--reference-dir data/reference/ogl` punta alla directory dei cataloghi OGL;
+  il manifest versionato e' letto dalla cartella madre e iniettato nei metadati delle build.
 - `--validate-combo` richiede che ogni scheda e ledger siano coerenti con il
   catalogo (incantesimi, talenti, equipaggiamento) e aggiunge errori di
   completezza se mancano voci/prerequisiti o se il ledger contiene elementi non
@@ -286,11 +286,11 @@ citare solo se AoN è irraggiungibile):
 
   ```bash
   python tools/generate_build_db.py --class Ranger \
-    --suggest-combos --validate-combo --reference-dir data/reference \
+    --suggest-combos --validate-combo --reference-dir data/reference/ogl \
     --api-url http://localhost:8000
 
   python tools/generate_build_db.py --class Magus --archetype "eldritch scion" \
-    --suggest-combos --reference-dir data/reference --mode extended
+    --suggest-combos --reference-dir data/reference/ogl --mode extended
   ```
 
 L'output arricchito include:

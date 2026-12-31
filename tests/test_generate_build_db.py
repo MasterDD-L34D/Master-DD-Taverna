@@ -7,6 +7,7 @@ import sys
 import logging
 
 import httpx
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -14,9 +15,15 @@ if str(ROOT) not in sys.path:
 
 from tools.generate_build_db import (
     BuildRequest,
+    DEFAULT_REFERENCE_DIR,
     _enrich_sheet_payload,
+    _normalize_catalog_key,
+    _reference_url_coverage,
     analyze_indices,
+    load_reference_catalog,
+    load_reference_manifest,
     review_local_database,
+    validate_sheet_with_catalog,
     run_harvest,
     run_dual_pass_harvest,
     parse_args,
@@ -116,6 +123,61 @@ def _make_dual_pass_args(tmp_path: Path, **overrides) -> argparse.Namespace:
     return args
 
 
+def test_default_reference_dir_targets_versioned_ogl(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["generate_build_db.py"])
+
+    assert DEFAULT_REFERENCE_DIR == ROOT / "data" / "reference" / "ogl"
+    assert parse_args().reference_dir == Path("data/reference/ogl")
+
+
+def test_reference_ogl_catalog_reads_entries_and_parent_manifest(tmp_path):
+    reference_dir = tmp_path / "reference" / "ogl"
+    reference_dir.mkdir(parents=True)
+    (reference_dir.parent / "manifest.json").write_text(
+        json.dumps({"version": "fixture"}), encoding="utf-8"
+    )
+    entry = {
+        "name": "Acrobatic",
+        "source": "OGL fixture",
+        "source_id": "fixture:acrobatic",
+        "prerequisites": [],
+        "tags": ["class:oracle", "class:oracle"],
+        "references": ["OGL fixture"],
+        "reference_urls": ["https://aonprd.com/FeatDisplay.aspx?ItemName=Acrobatic"],
+    }
+    (reference_dir / "feats.json").write_text(
+        json.dumps({"entries": [entry]}), encoding="utf-8"
+    )
+    class_entry = {
+        **entry,
+        "name": "Fighter",
+        "source_id": "fixture:fighter",
+        "mechanics": {
+            "proficiencies": "A fighter is proficient with all simple and martial weapons"
+        },
+    }
+    (reference_dir / "classes.json").write_text(
+        json.dumps({"entries": [class_entry]}), encoding="utf-8"
+    )
+
+    catalog = load_reference_catalog(reference_dir, strict=True)
+
+    assert catalog["feats"]["acrobatic"] == {**entry, "tags": ["class:oracle"]}
+    assert (
+        "all simple and martial weapons"
+        in catalog["classes"]["fighter"]["mechanics"]["proficiencies"]
+    )
+    assert _reference_url_coverage(catalog)["total"] == 1
+    assert load_reference_manifest(reference_dir)["version"] == "fixture"
+
+
+def test_reference_ogl_catalog_missing_directory_is_explicit_error(tmp_path):
+    missing_dir = tmp_path / "reference" / "ogl"
+
+    with pytest.raises(FileNotFoundError, match="Catalogo OGL non trovato"):
+        load_reference_catalog(missing_dir)
+
+
 def test_review_local_database_reports_status(tmp_path, monkeypatch):
     monkeypatch.setattr(
         "tools.generate_build_db.validate_with_schema", lambda *args, **kwargs: None
@@ -177,6 +239,91 @@ def test_review_local_database_reports_status(tmp_path, monkeypatch):
     assert report["builds"]["invalid"] >= 1
     assert report["modules"]["valid"] == 1
     assert report["modules"]["invalid"] == 0
+
+
+def test_review_local_database_uses_current_validation_only(monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        "tools.generate_build_db.validate_with_schema", lambda *args, **kwargs: None
+    )
+    monkeypatch.setattr(
+        "tools.generate_build_db.get_reference_catalog",
+        lambda *args, **kwargs: {
+            "spells": {"light": {"name": "Light"}},
+            "feats": {"alertness": {"name": "Alertness"}},
+            "items": {
+                "starter_kit": {"name": "Starter kit"},
+                "potion": {"name": "Potion"},
+            },
+        },
+    )
+    monkeypatch.setattr(
+        "tools.generate_build_db.get_reference_manifest",
+        lambda *args, **kwargs: {"version": "fixture"},
+    )
+    build_dir = tmp_path / "builds"
+    module_dir = tmp_path / "modules"
+    build_dir.mkdir()
+    module_dir.mkdir()
+    old_entries = []
+
+    for number, old_status in enumerate(("invalid", "error", "invalid"), start=1):
+        payload = _make_sample_payload()
+        payload["reference_catalog_version"] = "fixture"
+        payload["ledger"] = {}
+        payload["build_state"]["class"] = "Oracle"
+        payload["request"] = BuildRequest(
+            class_name="Oracle", level=1, level_checkpoints=[1]
+        ).metadata()
+        path = build_dir / f"oracle_strict_{number}.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        old_entries.append(
+            {
+                "file": str(path),
+                "status": old_status,
+                "error": f"Errore obsoleto {number}",
+                "prerequisite_violations": [f"Prerequisito obsoleto {number}"],
+                "level": 1,
+                "level_checkpoints": [1],
+            }
+        )
+
+    current_payload = _make_sample_payload()
+    current_payload["reference_catalog_version"] = "fixture"
+    current_payload["ledger"] = {}
+    current_payload["request"] = BuildRequest(
+        class_name="Oracle", level=1, level_checkpoints=[1]
+    ).metadata()
+    current_payload["completeness"] = {"errors": ["Errore corrente reale"]}
+    current_path = build_dir / "oracle_current_error.json"
+    current_path.write_text(json.dumps(current_payload), encoding="utf-8")
+    old_entries.append(
+        {
+            "file": str(current_path),
+            "status": "error",
+            "error": "Errore obsoleto",
+            "prerequisite_violations": ["Prerequisito obsoleto"],
+            "level": 1,
+            "level_checkpoints": [1],
+        }
+    )
+    index_path = tmp_path / "build_index.json"
+    index_path.write_text(json.dumps({"entries": old_entries}), encoding="utf-8")
+
+    report = review_local_database(
+        build_dir, module_dir, build_index_path=index_path, strict=True
+    )
+
+    entries = {Path(entry["file"]).name: entry for entry in report["builds"]["entries"]}
+    for number in range(1, 4):
+        entry = entries[f"oracle_strict_{number}.json"]
+        assert entry["status"] == "ok", entry.get("error")
+        assert "error" not in entry
+        assert "prerequisite_violations" not in entry
+    current_entry = entries["oracle_current_error.json"]
+    assert current_entry["status"] == "invalid"
+    assert current_entry["error"] == "Errore corrente reale"
+    assert current_entry["completeness_errors"] == ["Errore corrente reale"]
+    assert "prerequisite_violations" not in current_entry
 
 
 def test_review_local_database_flags_missing_progression(monkeypatch, tmp_path):
@@ -322,6 +469,269 @@ def test_review_local_database_catalog_mismatch(monkeypatch, tmp_path):
         "Elementi non presenti nel catalogo" in error
         for error in entry.get("completeness_errors", [])
     )
+
+
+@pytest.mark.parametrize(
+    "class_form", ["classi", "class", "root.class", "build_state.class"]
+)
+def test_item_proficiency_reads_versioned_class_forms(class_form):
+    catalog = {
+        "classes": {
+            "fighter": {
+                "name": "Fighter",
+                "mechanics": {
+                    "proficiencies": "A fighter is proficient with all simple and martial weapons"
+                },
+            },
+            "wizard": {
+                "name": "Wizard",
+                "mechanics": {
+                    "proficiencies": "Wizards are proficient with the club and dagger"
+                },
+            },
+        },
+        "items": {
+            "longsword": {
+                "name": "Longsword",
+                "prerequisites": ["Martial weapon proficiency"],
+            }
+        },
+    }
+
+    def payloads(class_name):
+        sheet = {"equipaggiamento": ["Longsword"]}
+        build = {}
+        if class_form == "classi":
+            sheet["classi"] = [{"nome": class_name}]
+        elif class_form == "class":
+            sheet["class"] = class_name
+        elif class_form == "root.class":
+            build["class"] = class_name
+        else:
+            build["build_state"] = {"class": class_name}
+        return sheet, build
+
+    def validate(sheet, build):
+        if build:
+            return validate_sheet_with_catalog(sheet, catalog, build_payload=build)
+        return validate_sheet_with_catalog(sheet, catalog)
+
+    fighter_sheet, fighter_build = payloads("Fighter")
+    wizard_sheet, wizard_build = payloads("Wizard")
+    fighter_result = validate(fighter_sheet, fighter_build)
+    wizard_result = validate(wizard_sheet, wizard_build)
+
+    assert fighter_result == ([], {})
+    assert wizard_result == (
+        [
+            "Prerequisiti catalogo non soddisfatti: "
+            "Longsword: Martial weapon proficiency"
+        ],
+        {"prerequisite_violations": ["Longsword: Martial weapon proficiency"]},
+    )
+
+
+def test_item_usage_proficiency_comes_from_class_or_feat():
+    catalog = {
+        "classes": {
+            "fighter": {
+                "name": "Fighter",
+                "mechanics": {
+                    "proficiencies": (
+                        "A fighter is proficient with all simple and martial weapons "
+                        "and with all armor (heavy, light, and medium) and shields"
+                    )
+                },
+            },
+            "wizard": {
+                "name": "Wizard",
+                "mechanics": {
+                    "proficiencies": (
+                        "Wizards are proficient with the club, dagger, heavy crossbow, "
+                        "light crossbow, and quarterstaff, but not with any type of armor"
+                    )
+                },
+            },
+        },
+        "feats": {
+            "light_armor_proficiency": {"name": "Light Armor Proficiency"},
+        },
+        "items": {
+            "longsword": {
+                "name": "Longsword",
+                "prerequisites": ["Martial weapon proficiency"],
+            },
+            "chain_shirt": {
+                "name": "Chain Shirt",
+                "prerequisites": [
+                    "Craft Magic Arms and Armor",
+                    "Light armor proficiency",
+                ],
+            },
+        },
+    }
+    fighter_sheet = {
+        "classi": [{"nome": "Fighter"}],
+        "equipaggiamento": ["Longsword", "Chain Shirt"],
+    }
+    wizard_sheet = {
+        "classi": [{"nome": "Wizard"}],
+        "equipaggiamento": ["Longsword", "Chain Shirt"],
+    }
+
+    assert validate_sheet_with_catalog(fighter_sheet, catalog) == ([], {})
+    errors, metadata = validate_sheet_with_catalog(wizard_sheet, catalog)
+
+    assert errors == [
+        "Prerequisiti catalogo non soddisfatti: "
+        "Chain Shirt: Light armor proficiency, Longsword: Martial weapon proficiency"
+    ]
+    assert metadata == {
+        "prerequisite_violations": [
+            "Chain Shirt: Light armor proficiency",
+            "Longsword: Martial weapon proficiency",
+        ]
+    }
+    wizard_with_feat = {
+        "classi": [{"nome": "Wizard"}],
+        "equipaggiamento": ["Chain Shirt"],
+        "talenti": ["Light Armor Proficiency"],
+    }
+    assert validate_sheet_with_catalog(wizard_with_feat, catalog) == ([], {})
+
+
+def test_item_armor_proficiency_all_types_phrase():
+    catalog = {
+        "classes": {
+            "paladin": {
+                "name": "Paladin",
+                "mechanics": {
+                    "proficiencies": (
+                        "Paladins are proficient with all simple and martial weapons, "
+                        "with all types of armor (heavy, medium, and light), and with shields"
+                    )
+                },
+            },
+            "wizard": {
+                "name": "Wizard",
+                "mechanics": {
+                    "proficiencies": (
+                        "Wizards are proficient with the club and dagger, "
+                        "but not with any type of armor or shield"
+                    )
+                },
+            },
+        },
+        "items": {
+            "full_plate": {
+                "name": "Full Plate",
+                "prerequisites": ["Heavy armor proficiency"],
+            },
+            "chain_shirt": {
+                "name": "Chain Shirt",
+                "prerequisites": ["Light armor proficiency"],
+            },
+        },
+    }
+
+    paladin_sheet = {
+        "class": "Paladin",
+        "equipaggiamento": ["Full Plate", "Chain Shirt"],
+    }
+    wizard_sheet = {
+        "class": "Wizard",
+        "equipaggiamento": ["Full Plate", "Chain Shirt"],
+    }
+
+    assert validate_sheet_with_catalog(paladin_sheet, catalog) == ([], {})
+    assert validate_sheet_with_catalog(wizard_sheet, catalog) == (
+        [
+            "Prerequisiti catalogo non soddisfatti: "
+            "Chain Shirt: Light armor proficiency, Full Plate: Heavy armor proficiency"
+        ],
+        {
+            "prerequisite_violations": [
+                "Chain Shirt: Light armor proficiency",
+                "Full Plate: Heavy armor proficiency",
+            ]
+        },
+    )
+
+
+@pytest.mark.parametrize(
+    ("prerequisite", "feat_name"),
+    [
+        ("Light armor proficiency", "Armor Proficiency (light)"),
+        ("Light armor proficiency", "Armor Proficiency, Light"),
+        ("Medium armor proficiency", "Armor Proficiency, Medium"),
+        ("Heavy armor proficiency", "Armor Proficiency, Heavy"),
+        ("Martial weapon proficiency", "Martial Weapon Proficiency"),
+        ("Simple weapon proficiency", "Simple Weapon Proficiency"),
+        ("Exotic weapon proficiency", "Exotic Weapon Proficiency"),
+    ],
+)
+def test_item_usage_proficiency_feat_aliases(prerequisite, feat_name):
+    catalog = {
+        "classes": {
+            "wizard": {
+                "name": "Wizard",
+                "mechanics": {
+                    "proficiencies": (
+                        "Wizards are proficient with the club and dagger, "
+                        "but not with any type of armor or shield"
+                    )
+                },
+            }
+        },
+        "feats": {_normalize_catalog_key(feat_name): {"name": feat_name}},
+        "items": {
+            "fixture_item": {
+                "name": "Fixture Item",
+                "prerequisites": [prerequisite, "Craft Magic Arms and Armor"],
+            }
+        },
+    }
+    sheet = {
+        "class": "Wizard",
+        "equipaggiamento": ["Fixture Item"],
+    }
+    expected = (
+        ["Prerequisiti catalogo non soddisfatti: " f"Fixture Item: {prerequisite}"],
+        {"prerequisite_violations": [f"Fixture Item: {prerequisite}"]},
+    )
+
+    assert validate_sheet_with_catalog(sheet, catalog) == expected
+    sheet_with_feat = {**sheet, "talenti": [feat_name]}
+    assert validate_sheet_with_catalog(sheet_with_feat, catalog) == ([], {})
+
+
+def test_item_creation_prerequisites_are_not_usage_requirements():
+    catalog = {
+        "spells": {"shield_of_faith": {"name": "Shield of Faith"}},
+        "feats": {
+            "alertness": {"name": "Alertness"},
+            "craft_wondrous_item": {"name": "Craft Wondrous Item"},
+            "forge_ring": {"name": "Forge Ring"},
+            "combat_reflexes": {
+                "name": "Combat Reflexes",
+                "prerequisites": ["Alertness"],
+            },
+        },
+        "items": {
+            "ring": {
+                "name": "Ring",
+                "prerequisites": ["Craft Wondrous Item", "Shield of Faith"],
+            }
+        },
+    }
+    sheet = {"equipaggiamento": ["Ring"], "talenti": ["Combat Reflexes"]}
+
+    errors, metadata = validate_sheet_with_catalog(sheet, catalog)
+
+    assert errors == [
+        "Prerequisiti catalogo non soddisfatti: Combat Reflexes: Alertness"
+    ]
+    assert metadata == {"prerequisite_violations": ["Combat Reflexes: Alertness"]}
 
 
 def test_review_local_database_reports_missing_aon_reference(monkeypatch, tmp_path):
