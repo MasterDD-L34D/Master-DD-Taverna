@@ -1,12 +1,55 @@
 {
-  "generated_at": "2026-07-16T16:29:07Z",
+  "generated_at": "2026-12-31T15:39:16Z",
   "api_url": null,
   "mode": "extended",
   "spec_file": "docs/examples/pg_variants.yml",
   "entries": [
     {
-      "file": "src\\data\\builds\\alchemist-goblin-vivisectionist.json",
+      "file": "src\\data\\builds\\_oracle_defects.json",
       "status": "invalid",
+      "output_prefix": "_oracle_defects",
+      "class": null,
+      "race": null,
+      "archetype": null,
+      "mode": null,
+      "mode_normalized": "extended",
+      "spec_id": null,
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "error": "'build_state' is a required property; 'benchmark' is a required property; 'export' is a required property; 'sheet_payload' is a required property; 'composite' is a required property"
+    },
+    {
+      "file": "src\\data\\builds\\_oracle_defects_lvl05.json",
+      "output_prefix": "_oracle_defects",
+      "level": 5,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 5 dichiarato ma file assente"
+    },
+    {
+      "file": "src\\data\\builds\\_oracle_defects_lvl10.json",
+      "output_prefix": "_oracle_defects",
+      "level": 10,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 10 dichiarato ma file assente"
+    },
+    {
+      "file": "src\\data\\builds\\alchemist-goblin-vivisectionist.json",
+      "status": "ok",
       "output_prefix": "alchemist_goblin_vivisectionist",
       "class": "Alchemist",
       "race": "Goblin",
@@ -28,7 +71,7 @@
     },
     {
       "file": "src\\data\\builds\\alchemist-goblin-vivisectionist_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "alchemist_goblin_vivisectionist",
       "class": "Alchemist",
       "race": "Goblin",
@@ -43,14 +86,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\alchemist-goblin-vivisectionist_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "alchemist_goblin_vivisectionist",
       "class": "Alchemist",
       "race": "Goblin",
@@ -65,7 +108,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
@@ -114,7 +157,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -141,7 +184,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -153,7 +196,7 @@
     },
     {
       "file": "src\\data\\builds\\arcanist_tiefling_hexcrafter_blood_arcanist.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "arcanist_tiefling_hexcrafter_blood_arcanist",
       "class": "Arcanist",
       "race": "Tiefling",
@@ -175,7 +218,208 @@
     },
     {
       "file": "src\\data\\builds\\arcanist_tiefling_hexcrafter_blood_arcanist_lvl05.json",
+      "status": "ok",
+      "output_prefix": "arcanist_tiefling_hexcrafter_blood_arcanist",
+      "class": "Arcanist",
+      "race": "Tiefling",
+      "archetype": "Hexcrafter + Blood Arcanist",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "arcanist_tiefling_hexcrafter_blood_arcanist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\arcanist_tiefling_hexcrafter_blood_arcanist_lvl10.json",
+      "status": "ok",
+      "output_prefix": "arcanist_tiefling_hexcrafter_blood_arcanist",
+      "class": "Arcanist",
+      "race": "Tiefling",
+      "archetype": "Hexcrafter + Blood Arcanist",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "arcanist_tiefling_hexcrafter_blood_arcanist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\alchemist-goblin-vivisectionist.json",
+      "status": "ok",
+      "output_prefix": "alchemist_goblin_vivisectionist",
+      "class": "Alchemist",
+      "race": "Goblin",
+      "archetype": "Vivisectionist",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "alchemist_goblin_vivisectionist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\alchemist-goblin-vivisectionist_lvl05.json",
+      "status": "ok",
+      "output_prefix": "alchemist_goblin_vivisectionist",
+      "class": "Alchemist",
+      "race": "Goblin",
+      "archetype": "Vivisectionist",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "alchemist_goblin_vivisectionist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\alchemist-goblin-vivisectionist_lvl10.json",
+      "status": "ok",
+      "output_prefix": "alchemist_goblin_vivisectionist",
+      "class": "Alchemist",
+      "race": "Goblin",
+      "archetype": "Vivisectionist",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "alchemist_goblin_vivisectionist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\alchemist_goblin_bombardier.json",
       "status": "invalid",
+      "output_prefix": "alchemist_goblin_bombardier",
+      "class": "Alchemist",
+      "race": "Goblin",
+      "archetype": "Bombardier",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "alchemist_goblin_bombardier",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\alchemist_goblin_bombardier_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "alchemist_goblin_bombardier",
+      "class": "Alchemist",
+      "race": "Goblin",
+      "archetype": "Bombardier",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "alchemist_goblin_bombardier",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\alchemist_goblin_bombardier_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "alchemist_goblin_bombardier",
+      "class": "Alchemist",
+      "race": "Goblin",
+      "archetype": "Bombardier",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "alchemist_goblin_bombardier",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\arcanist_tiefling_hexcrafter_blood_arcanist.json",
+      "status": "ok",
+      "output_prefix": "arcanist_tiefling_hexcrafter_blood_arcanist",
+      "class": "Arcanist",
+      "race": "Tiefling",
+      "archetype": "Hexcrafter + Blood Arcanist",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "arcanist_tiefling_hexcrafter_blood_arcanist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\arcanist_tiefling_hexcrafter_blood_arcanist_lvl05.json",
+      "status": "ok",
       "output_prefix": "arcanist_tiefling_hexcrafter_blood_arcanist",
       "class": "Arcanist",
       "race": "Tiefling",
@@ -196,8 +440,8 @@
       ]
     },
     {
-      "file": "src\\data\\builds\\arcanist_tiefling_hexcrafter_blood_arcanist_lvl10.json",
-      "status": "invalid",
+      "file": "src\\data\\builds\\archive\\arcanist_tiefling_hexcrafter_blood_arcanist_lvl10.json",
+      "status": "ok",
       "output_prefix": "arcanist_tiefling_hexcrafter_blood_arcanist",
       "class": "Arcanist",
       "race": "Tiefling",
@@ -213,6 +457,1685 @@
         10
       ],
       "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\barbarian_fetchling_invulnerable_rager.json",
+      "status": "invalid",
+      "output_prefix": "barbarian_fetchling_invulnerable_rager",
+      "class": "Barbarian",
+      "race": "Fetchling",
+      "archetype": "Invulnerable Rager",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "barbarian_fetchling_invulnerable_rager",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\barbarian_fetchling_invulnerable_rager_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "barbarian_fetchling_invulnerable_rager",
+      "class": "Barbarian",
+      "race": "Fetchling",
+      "archetype": "Invulnerable Rager",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "barbarian_fetchling_invulnerable_rager",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\barbarian_fetchling_invulnerable_rager_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "barbarian_fetchling_invulnerable_rager",
+      "class": "Barbarian",
+      "race": "Fetchling",
+      "archetype": "Invulnerable Rager",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "barbarian_fetchling_invulnerable_rager",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\bard_kitsune_sound_striker_sandman.json",
+      "status": "ok",
+      "output_prefix": "bard_kitsune_sound_striker_sandman",
+      "class": "Bard",
+      "race": "Kitsune",
+      "archetype": "Sound Striker + Sandman",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "bard_kitsune_sound_striker_sandman",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\bard_kitsune_sound_striker_sandman_lvl05.json",
+      "status": "ok",
+      "output_prefix": "bard_kitsune_sound_striker_sandman",
+      "class": "Bard",
+      "race": "Kitsune",
+      "archetype": "Sound Striker + Sandman",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "bard_kitsune_sound_striker_sandman",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\bard_kitsune_sound_striker_sandman_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "bard_kitsune_sound_striker_sandman",
+      "class": "Bard",
+      "race": "Kitsune",
+      "archetype": "Sound Striker + Sandman",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "bard_kitsune_sound_striker_sandman",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "Prerequisiti catalogo non soddisfatti: Greater Spell Penetration: Spell Penetration",
+      "completeness_errors": [
+        "Prerequisiti catalogo non soddisfatti: Greater Spell Penetration: Spell Penetration"
+      ],
+      "prerequisite_violations": [
+        "Greater Spell Penetration: Spell Penetration"
+      ],
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\bloodrager-shabti-steelblood-metamagic-rager.json",
+      "status": "invalid",
+      "output_prefix": "bloodrager_shabti_steelblood_metamagic_rager",
+      "class": "Bloodrager",
+      "race": "Shabti",
+      "archetype": "Steelblood Metamagic Rager",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "bloodrager_shabti_steelblood_metamagic_rager",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\bloodrager-shabti-steelblood-metamagic-rager_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "bloodrager_shabti_steelblood_metamagic_rager",
+      "class": "Bloodrager",
+      "race": "Shabti",
+      "archetype": "Steelblood Metamagic Rager",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "bloodrager_shabti_steelblood_metamagic_rager",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\bloodrager-shabti-steelblood-metamagic-rager_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "bloodrager_shabti_steelblood_metamagic_rager",
+      "class": "Bloodrager",
+      "race": "Shabti",
+      "archetype": "Steelblood Metamagic Rager",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "bloodrager_shabti_steelblood_metamagic_rager",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\brawler_grippli_mutagenic_mauler_strangler.json",
+      "status": "ok",
+      "output_prefix": "brawler_grippli_mutagenic_mauler_strangler",
+      "class": "Brawler",
+      "race": "Grippli",
+      "archetype": "Mutagenic Mauler + Strangler",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "brawler_grippli_mutagenic_mauler_strangler",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\brawler_grippli_mutagenic_mauler_strangler_lvl05.json",
+      "status": "ok",
+      "output_prefix": "brawler_grippli_mutagenic_mauler_strangler",
+      "class": "Brawler",
+      "race": "Grippli",
+      "archetype": "Mutagenic Mauler + Strangler",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "brawler_grippli_mutagenic_mauler_strangler",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\brawler_grippli_mutagenic_mauler_strangler_lvl10.json",
+      "status": "ok",
+      "output_prefix": "brawler_grippli_mutagenic_mauler_strangler",
+      "class": "Brawler",
+      "race": "Grippli",
+      "archetype": "Mutagenic Mauler + Strangler",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "brawler_grippli_mutagenic_mauler_strangler",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\cavalier_strix_strategist_honor_guard.json",
+      "status": "ok",
+      "output_prefix": "cavalier_strix_strategist_honor_guard",
+      "class": "Cavalier",
+      "race": "Strix",
+      "archetype": "Strategist Honor Guard",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "cavalier_strix_strategist_honor_guard",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\cavalier_strix_strategist_honor_guard_lvl05.json",
+      "status": "ok",
+      "output_prefix": "cavalier_strix_strategist_honor_guard",
+      "class": "Cavalier",
+      "race": "Strix",
+      "archetype": "Strategist Honor Guard",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "cavalier_strix_strategist_honor_guard",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\cavalier_strix_strategist_honor_guard_lvl10.json",
+      "status": "ok",
+      "output_prefix": "cavalier_strix_strategist_honor_guard",
+      "class": "Cavalier",
+      "race": "Strix",
+      "archetype": "Strategist Honor Guard",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "cavalier_strix_strategist_honor_guard",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\cleric_samsaran_cloistered_evangelist.json",
+      "status": "invalid",
+      "output_prefix": "cleric_samsaran_cloistered_evangelist",
+      "class": "Cleric",
+      "race": "Samsaran",
+      "archetype": "Cloistered Evangelist",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "cleric_samsaran_cloistered_evangelist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\cleric_samsaran_cloistered_evangelist_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "cleric_samsaran_cloistered_evangelist",
+      "class": "Cleric",
+      "race": "Samsaran",
+      "archetype": "Cloistered Evangelist",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "cleric_samsaran_cloistered_evangelist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\cleric_samsaran_cloistered_evangelist_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "cleric_samsaran_cloistered_evangelist",
+      "class": "Cleric",
+      "race": "Samsaran",
+      "archetype": "Cloistered Evangelist",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "cleric_samsaran_cloistered_evangelist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\druid_half_orc_feral.json",
+      "status": "invalid",
+      "output_prefix": "druid_half_orc_feral",
+      "class": "Druid",
+      "race": "Half Orc",
+      "archetype": "Feral",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "druid_half_orc_feral",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\druid_half_orc_feral_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "druid_half_orc_feral",
+      "class": "Druid",
+      "race": "Half Orc",
+      "archetype": "Feral",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "druid_half_orc_feral",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\druid_half_orc_feral_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "druid_half_orc_feral",
+      "class": "Druid",
+      "race": "Half Orc",
+      "archetype": "Feral",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "druid_half_orc_feral",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\druid_wayang_mooncaller_shapeshifter.json",
+      "status": "invalid",
+      "output_prefix": "druid_wayang_mooncaller_shapeshifter",
+      "class": "Druid",
+      "race": "Wayang",
+      "archetype": "Mooncaller Shapeshifter",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "druid_wayang_mooncaller_shapeshifter",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\druid_wayang_mooncaller_shapeshifter_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "druid_wayang_mooncaller_shapeshifter",
+      "class": "Druid",
+      "race": "Wayang",
+      "archetype": "Mooncaller Shapeshifter",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "druid_wayang_mooncaller_shapeshifter",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\druid_wayang_mooncaller_shapeshifter_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "druid_wayang_mooncaller_shapeshifter",
+      "class": "Druid",
+      "race": "Wayang",
+      "archetype": "Mooncaller Shapeshifter",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "druid_wayang_mooncaller_shapeshifter",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\fighter_dwarf_shielded.json",
+      "status": "invalid",
+      "output_prefix": "fighter_dwarf_shielded_fighter",
+      "class": "Fighter",
+      "race": "Dwarf",
+      "archetype": "Shielded Fighter",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "fighter_dwarf_shielded_fighter",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\fighter_dwarf_shielded_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "fighter_dwarf_shielded_fighter",
+      "class": "Fighter",
+      "race": "Dwarf",
+      "archetype": "Shielded Fighter",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "fighter_dwarf_shielded_fighter",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\fighter_dwarf_shielded_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "fighter_dwarf_shielded_fighter",
+      "class": "Fighter",
+      "race": "Dwarf",
+      "archetype": "Shielded Fighter",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "fighter_dwarf_shielded_fighter",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\fighter_weapon_master_human.json",
+      "status": "invalid",
+      "output_prefix": "fighter_human_weapon_master",
+      "class": "Fighter",
+      "race": "Human",
+      "archetype": "Weapon Master",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "fighter_human_weapon_master",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\fighter_weapon_master_human_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "fighter_human_weapon_master",
+      "class": "Fighter",
+      "race": "Human",
+      "archetype": "Weapon Master",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "fighter_human_weapon_master",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\fighter_weapon_master_human_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "fighter_human_weapon_master",
+      "class": "Fighter",
+      "race": "Human",
+      "archetype": "Weapon Master",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "fighter_human_weapon_master",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\gunslinger_strix_gun_tank.json",
+      "status": "ok",
+      "output_prefix": "gunslinger_strix_gun_tank",
+      "class": "Gunslinger",
+      "race": "Strix",
+      "archetype": "Gun Tank",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "gunslinger_strix_gun_tank",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\gunslinger_strix_gun_tank_lvl05.json",
+      "status": "ok",
+      "output_prefix": "gunslinger_strix_gun_tank",
+      "class": "Gunslinger",
+      "race": "Strix",
+      "archetype": "Gun Tank",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "gunslinger_strix_gun_tank",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\gunslinger_strix_gun_tank_lvl10.json",
+      "status": "ok",
+      "output_prefix": "gunslinger_strix_gun_tank",
+      "class": "Gunslinger",
+      "race": "Strix",
+      "archetype": "Gun Tank",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "gunslinger_strix_gun_tank",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\gunslinger_tengu_pistolero_bolt_ace.json",
+      "status": "ok",
+      "output_prefix": "gunslinger_tengu_pistolero_bolt_ace",
+      "class": "Gunslinger",
+      "race": "Tengu",
+      "archetype": "Pistolero + Bolt Ace",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "gunslinger_tengu_pistolero_bolt_ace",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\gunslinger_tengu_pistolero_bolt_ace_lvl05.json",
+      "status": "ok",
+      "output_prefix": "gunslinger_tengu_pistolero_bolt_ace",
+      "class": "Gunslinger",
+      "race": "Tengu",
+      "archetype": "Pistolero + Bolt Ace",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "gunslinger_tengu_pistolero_bolt_ace",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\gunslinger_tengu_pistolero_bolt_ace_lvl10.json",
+      "status": "ok",
+      "output_prefix": "gunslinger_tengu_pistolero_bolt_ace",
+      "class": "Gunslinger",
+      "race": "Tengu",
+      "archetype": "Pistolero + Bolt Ace",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "gunslinger_tengu_pistolero_bolt_ace",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\investigator_catfolk_empiricist_psychic_detective.json",
+      "status": "ok",
+      "output_prefix": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
+      "class": "Investigator",
+      "race": "Catfolk",
+      "archetype": "Empiricist + Psychic Detective",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
+      "background": "Detective psichico delle steppe felide",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\investigator_catfolk_empiricist_psychic_detective_lvl05.json",
+      "status": "ok",
+      "output_prefix": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
+      "class": "Investigator",
+      "race": "Catfolk",
+      "archetype": "Empiricist + Psychic Detective",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
+      "background": "Detective psichico delle steppe felide",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\investigator_catfolk_empiricist_psychic_detective_lvl10.json",
+      "status": "ok",
+      "output_prefix": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
+      "class": "Investigator",
+      "race": "Catfolk",
+      "archetype": "Empiricist + Psychic Detective",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
+      "background": "Detective psichico delle steppe felide",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\kineticist_strix_kinetic_knight_overwhelming_soul.json",
+      "status": "ok",
+      "output_prefix": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
+      "class": "Kineticist",
+      "race": "Strix",
+      "archetype": "Kinetic Knight + Overwhelming Soul",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
+      "background": "Guardia alata delle cittadelle strix",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\kineticist_strix_kinetic_knight_overwhelming_soul_lvl05.json",
+      "status": "ok",
+      "output_prefix": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
+      "class": "Kineticist",
+      "race": "Strix",
+      "archetype": "Kinetic Knight + Overwhelming Soul",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
+      "background": "Guardia alata delle cittadelle strix",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\kineticist_strix_kinetic_knight_overwhelming_soul_lvl10.json",
+      "status": "ok",
+      "output_prefix": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
+      "class": "Kineticist",
+      "race": "Strix",
+      "archetype": "Kinetic Knight + Overwhelming Soul",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
+      "background": "Guardia alata delle cittadelle strix",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\kineticist_suli_kinetic_knight_overwhelming_soul.json",
+      "status": "ok",
+      "output_prefix": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
+      "class": "Kineticist",
+      "race": "Suli",
+      "archetype": "Kinetic Knight + Overwhelming Soul",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
+      "background": "Guardia delle carovane dell'oasi suli",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\kineticist_suli_kinetic_knight_overwhelming_soul_lvl05.json",
+      "status": "ok",
+      "output_prefix": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
+      "class": "Kineticist",
+      "race": "Suli",
+      "archetype": "Kinetic Knight + Overwhelming Soul",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
+      "background": "Guardia delle carovane dell'oasi suli",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\kineticist_suli_kinetic_knight_overwhelming_soul_lvl10.json",
+      "status": "ok",
+      "output_prefix": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
+      "class": "Kineticist",
+      "race": "Suli",
+      "archetype": "Kinetic Knight + Overwhelming Soul",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
+      "background": "Guardia delle carovane dell'oasi suli",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\magus_kitsune_bladebound_hexcrafter.json",
+      "status": "ok",
+      "output_prefix": "magus_kitsune_bladebound_hexcrafter",
+      "class": "Magus",
+      "race": "Kitsune",
+      "archetype": "Bladebound Hexcrafter",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "magus_kitsune_bladebound_hexcrafter",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\magus_kitsune_bladebound_hexcrafter_lvl05.json",
+      "status": "ok",
+      "output_prefix": "magus_kitsune_bladebound_hexcrafter",
+      "class": "Magus",
+      "race": "Kitsune",
+      "archetype": "Bladebound Hexcrafter",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "magus_kitsune_bladebound_hexcrafter",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\magus_kitsune_bladebound_hexcrafter_lvl10.json",
+      "status": "ok",
+      "output_prefix": "magus_kitsune_bladebound_hexcrafter",
+      "class": "Magus",
+      "race": "Kitsune",
+      "archetype": "Bladebound Hexcrafter",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "magus_kitsune_bladebound_hexcrafter",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\medium_oread_spirit_dancer_reanimated_medium.json",
+      "status": "invalid",
+      "output_prefix": "medium_oread_spirit_dancer_reanimated_medium",
+      "class": "Medium",
+      "race": "Oread",
+      "archetype": "Spirit Dancer + Reanimated Medium",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "medium_oread_spirit_dancer_reanimated_medium",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\medium_oread_spirit_dancer_reanimated_medium_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "medium_oread_spirit_dancer_reanimated_medium",
+      "class": "Medium",
+      "race": "Oread",
+      "archetype": "Spirit Dancer + Reanimated Medium",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "medium_oread_spirit_dancer_reanimated_medium",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\medium_oread_spirit_dancer_reanimated_medium_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "medium_oread_spirit_dancer_reanimated_medium",
+      "class": "Medium",
+      "race": "Oread",
+      "archetype": "Spirit Dancer + Reanimated Medium",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "medium_oread_spirit_dancer_reanimated_medium",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\monk_vanara_qinggong_master_of_many_styles.json",
+      "status": "invalid",
+      "output_prefix": "monk_vanara_qinggong_master_of_many_styles",
+      "class": "Monk",
+      "race": "Vanara",
+      "archetype": "Qinggong + Master of Many Styles",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "monk_vanara_qinggong_master_of_many_styles",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: feats:Tiger Style + Crane Style",
+        "Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
+      ],
+      "missing_catalog_entries": [
+        "feats:Tiger Style + Crane Style"
+      ],
+      "prerequisite_violations": [
+        "Crane Style: Improved Unarmed Strike",
+        "Tiger Style: Improved Unarmed Strike"
+      ],
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\monk_vanara_qinggong_master_of_many_styles_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "monk_vanara_qinggong_master_of_many_styles",
+      "class": "Monk",
+      "race": "Vanara",
+      "archetype": "Qinggong + Master of Many Styles",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "monk_vanara_qinggong_master_of_many_styles",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style",
+        "Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
+      ],
+      "missing_catalog_entries": [
+        "feats:Dodge + Mobility",
+        "feats:Power Attack + Tiger Claws",
+        "feats:Tiger Style + Crane Style"
+      ],
+      "prerequisite_violations": [
+        "Crane Style: Improved Unarmed Strike",
+        "Crane Wing: Improved Unarmed Strike",
+        "Dragon Style: Improved Unarmed Strike",
+        "Tiger Claws: Improved Unarmed Strike",
+        "Tiger Style: Improved Unarmed Strike"
+      ],
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\monk_vanara_qinggong_master_of_many_styles_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "monk_vanara_qinggong_master_of_many_styles",
+      "class": "Monk",
+      "race": "Vanara",
+      "archetype": "Qinggong + Master of Many Styles",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "monk_vanara_qinggong_master_of_many_styles",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Riposte: Improved Unarmed Strike, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Ferocity: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Medusa's Wrath: Improved Unarmed Strike, Medusa's Wrath: Stunning Fist, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style",
+        "Prerequisiti catalogo non soddisfatti: Crane Riposte: Improved Unarmed Strike, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Ferocity: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Medusa's Wrath: Improved Unarmed Strike, Medusa's Wrath: Stunning Fist, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
+      ],
+      "missing_catalog_entries": [
+        "feats:Dodge + Mobility",
+        "feats:Power Attack + Tiger Claws",
+        "feats:Tiger Style + Crane Style"
+      ],
+      "prerequisite_violations": [
+        "Crane Riposte: Improved Unarmed Strike",
+        "Crane Style: Improved Unarmed Strike",
+        "Crane Wing: Improved Unarmed Strike",
+        "Dragon Ferocity: Improved Unarmed Strike",
+        "Dragon Style: Improved Unarmed Strike",
+        "Medusa's Wrath: Improved Unarmed Strike",
+        "Medusa's Wrath: Stunning Fist",
+        "Tiger Claws: Improved Unarmed Strike",
+        "Tiger Style: Improved Unarmed Strike"
+      ],
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\ranger_halfelf_skirmisher.json",
+      "status": "invalid",
+      "output_prefix": "ranger_half-elf_skirmisher",
+      "class": "Ranger",
+      "race": "Half-Elf",
+      "archetype": "Skirmisher",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "ranger_half-elf_skirmisher",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\ranger_halfelf_skirmisher_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "ranger_half-elf_skirmisher",
+      "class": "Ranger",
+      "race": "Half-Elf",
+      "archetype": "Skirmisher",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "ranger_half-elf_skirmisher",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\ranger_halfelf_skirmisher_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "ranger_half-elf_skirmisher",
+      "class": "Ranger",
+      "race": "Half-Elf",
+      "archetype": "Skirmisher",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "ranger_half-elf_skirmisher",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\rogue_halfling_cutpurse.json",
+      "status": "invalid",
+      "output_prefix": "rogue_halfling_cutpurse",
+      "class": "Rogue",
+      "race": "Halfling",
+      "archetype": "Cutpurse",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "rogue_halfling_cutpurse",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "'sheet_payload' is a required property",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\rogue_halfling_cutpurse_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "rogue_halfling_cutpurse",
+      "class": "Rogue",
+      "race": "Halfling",
+      "archetype": "Cutpurse",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "rogue_halfling_cutpurse",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Schivare prodigioso",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: feats:Schivare prodigioso"
+      ],
+      "missing_catalog_entries": [
+        "feats:Schivare prodigioso"
+      ],
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\rogue_halfling_cutpurse_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "rogue_halfling_cutpurse",
+      "class": "Rogue",
+      "race": "Halfling",
+      "archetype": "Cutpurse",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "rogue_halfling_cutpurse",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Arma accurata superiore, feats:Schivare prodigioso, feats:Talento ladresco: Opportunista",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: feats:Arma accurata superiore, feats:Schivare prodigioso, feats:Talento ladresco: Opportunista"
+      ],
+      "missing_catalog_entries": [
+        "feats:Arma accurata superiore",
+        "feats:Schivare prodigioso",
+        "feats:Talento ladresco: Opportunista"
+      ],
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\witch_sylph_gravewalker_hedge_witch.json",
+      "status": "ok",
+      "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
+      "class": "Witch",
+      "race": "Sylph",
+      "archetype": "Gravewalker + Hedge Witch",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
+      "background": "Veggente del vento che guida anime e cura con erbe sospese",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\witch_sylph_gravewalker_hedge_witch_lvl05.json",
+      "status": "ok",
+      "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
+      "class": "Witch",
+      "race": "Sylph",
+      "archetype": "Gravewalker + Hedge Witch",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
+      "background": "Veggente del vento che guida anime e cura con erbe sospese",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\witch_sylph_gravewalker_hedge_witch_lvl10.json",
+      "status": "ok",
+      "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
+      "class": "Witch",
+      "race": "Sylph",
+      "archetype": "Gravewalker + Hedge Witch",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
+      "background": "Veggente del vento che guida anime e cura con erbe sospese",
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\wizard_elf_universalist.json",
+      "status": "invalid",
+      "output_prefix": "wizard_elf_universalist",
+      "class": "Wizard",
+      "race": "Elf",
+      "archetype": "Universalist",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "wizard_elf_universalist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\wizard_elf_universalist_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "wizard_elf_universalist",
+      "class": "Wizard",
+      "race": "Elf",
+      "archetype": "Universalist",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "wizard_elf_universalist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\wizard_elf_universalist_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "wizard_elf_universalist",
+      "class": "Wizard",
+      "race": "Elf",
+      "archetype": "Universalist",
+      "mode": "full-pg",
+      "mode_normalized": "extended",
+      "spec_id": "wizard_elf_universalist",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "'sheet_payload' is a required property; 4 is not of type 'array'; 3 is not of type 'array'; 4 is not of type 'array'; 3 is not of type 'array'",
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\wizard_human_evoker.json",
+      "status": "invalid",
+      "output_prefix": "wizard_human_evoker",
+      "class": "Wizard",
+      "race": "Human",
+      "archetype": "Evoker",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "wizard_human_evoker",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 1,
+      "error": "None is not of type 'string'; 4 is not of type 'array'; Elementi non presenti nel catalogo: items:Abito da viaggiatore, items:Bastone ferrato, items:Spellbook",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: items:Abito da viaggiatore, items:Bastone ferrato, items:Spellbook"
+      ],
+      "missing_catalog_entries": [
+        "items:Abito da viaggiatore",
+        "items:Bastone ferrato",
+        "items:Spellbook"
+      ],
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\wizard_human_evoker_lvl05.json",
+      "status": "invalid",
+      "output_prefix": "wizard_human_evoker",
+      "class": "Wizard",
+      "race": "Human",
+      "archetype": "Evoker",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "wizard_human_evoker",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 5,
+      "error": "None is not of type 'string'; 7 is not of type 'array'; 6 is not of type 'array'; 5 is not of type 'array'; 3 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Perla di potere I, items:Spellbook, items:Veste da mago rinforzata",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Perla di potere I, items:Spellbook, items:Veste da mago rinforzata"
+      ],
+      "missing_catalog_entries": [
+        "feats:Incantesimi focalizzati (Invocazione)",
+        "feats:Incantesimi massimizzati (metamagia)",
+        "feats:Magia focalizzata superiore (Invocazione)",
+        "feats:Metamagia (Incantesimi Estesi)",
+        "items:Abito da viaggiatore",
+        "items:Bacchetta di dardo incantato (CL3)",
+        "items:Bastone ferrato",
+        "items:Mantello resistente +1",
+        "items:Pagina di pergamena",
+        "items:Perla di potere I",
+        "items:Spellbook",
+        "items:Veste da mago rinforzata"
+      ],
+      "catalog_version": [
+        "2026.04.03"
+      ]
+    },
+    {
+      "file": "src\\data\\builds\\archive\\wizard_human_evoker_lvl10.json",
+      "status": "invalid",
+      "output_prefix": "wizard_human_evoker",
+      "class": "Wizard",
+      "race": "Human",
+      "archetype": "Evoker",
+      "mode": "extended",
+      "mode_normalized": "extended",
+      "spec_id": "wizard_human_evoker",
+      "background": null,
+      "model": null,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "level": 10,
+      "error": "None is not of type 'string'; 8 is not of type 'array'; 7 is not of type 'array'; 7 is not of type 'array'; 7 is not of type 'array'; 6 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi focalizzati superiori (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Incantesimi potenziati (metamagia), feats:Incantesimi rapidi migliorati, feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), feats:Penetrare resistenza magica, feats:Penetrare resistenza magica migliorato, feats:Talento bonus (Difensivo), feats:Talento bonus (Mago) — Incantesimi rapidi, items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bacchetta di fulmine (CL9), items:Bacchetta di palla di fuoco (CL6), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Pergamena di muro di forza, items:Perla di potere I, items:Perla di potere IV, items:Spellbook, items:Testa di bacco runica, items:Veste da mago rinforzata",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi focalizzati superiori (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Incantesimi potenziati (metamagia), feats:Incantesimi rapidi migliorati, feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), feats:Penetrare resistenza magica, feats:Penetrare resistenza magica migliorato, feats:Talento bonus (Difensivo), feats:Talento bonus (Mago) — Incantesimi rapidi, items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bacchetta di fulmine (CL9), items:Bacchetta di palla di fuoco (CL6), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Pergamena di muro di forza, items:Perla di potere I, items:Perla di potere IV, items:Spellbook, items:Testa di bacco runica, items:Veste da mago rinforzata"
+      ],
+      "missing_catalog_entries": [
+        "feats:Incantesimi focalizzati (Invocazione)",
+        "feats:Incantesimi focalizzati superiori (Invocazione)",
+        "feats:Incantesimi massimizzati (metamagia)",
+        "feats:Incantesimi potenziati (metamagia)",
+        "feats:Incantesimi rapidi migliorati",
+        "feats:Magia focalizzata superiore (Invocazione)",
+        "feats:Metamagia (Incantesimi Estesi)",
+        "feats:Penetrare resistenza magica",
+        "feats:Penetrare resistenza magica migliorato",
+        "feats:Talento bonus (Difensivo)",
+        "feats:Talento bonus (Mago) — Incantesimi rapidi",
+        "items:Abito da viaggiatore",
+        "items:Bacchetta di dardo incantato (CL3)",
+        "items:Bacchetta di fulmine (CL9)",
+        "items:Bacchetta di palla di fuoco (CL6)",
+        "items:Bastone ferrato",
+        "items:Mantello resistente +1",
+        "items:Pagina di pergamena",
+        "items:Pergamena di muro di forza",
+        "items:Perla di potere I",
+        "items:Perla di potere IV",
+        "items:Spellbook",
+        "items:Testa di bacco runica",
+        "items:Veste da mago rinforzata"
+      ],
       "catalog_version": [
         "2026.04.03"
       ]
@@ -261,7 +2184,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -288,7 +2211,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -337,14 +2260,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\bard_kitsune_sound_striker_sandman_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "bard_kitsune_sound_striker_sandman",
       "class": "Bard",
       "race": "Kitsune",
@@ -359,14 +2282,7 @@
         5,
         10
       ],
-      "level": 10,
-      "error": "Prerequisiti catalogo non soddisfatti: Greater Spell Penetration: Spell Penetration",
-      "completeness_errors": [
-        "Prerequisiti catalogo non soddisfatti: Greater Spell Penetration: Spell Penetration"
-      ],
-      "prerequisite_violations": [
-        "Greater Spell Penetration: Spell Penetration"
-      ],
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
@@ -415,7 +2331,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -424,6 +2340,18 @@
       "catalog_version": [
         "2026.04.03"
       ]
+    },
+    {
+      "file": "src\\data\\builds\\bloodrager-shabti-steelblood-metamagic-rager_lvl05.json",
+      "output_prefix": "bloodrager-shabti-steelblood-metamagic-rager",
+      "level": 5,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 5 dichiarato ma file assente"
     },
     {
       "file": "src\\data\\builds\\bloodrager-shabti-steelblood-metamagic-rager_lvl10.json",
@@ -442,7 +2370,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -453,8 +2381,20 @@
       ]
     },
     {
+      "file": "src\\data\\builds\\bloodrager-shabti-steelblood-metamagic-rager_lvl10.json",
+      "output_prefix": "bloodrager-shabti-steelblood-metamagic-rager",
+      "level": 10,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 10 dichiarato ma file assente"
+    },
+    {
       "file": "src\\data\\builds\\brawler_grippli_mutagenic_mauler_strangler.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "brawler_grippli_mutagenic_mauler_strangler",
       "class": "Brawler",
       "race": "Grippli",
@@ -476,7 +2416,7 @@
     },
     {
       "file": "src\\data\\builds\\brawler_grippli_mutagenic_mauler_strangler_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "brawler_grippli_mutagenic_mauler_strangler",
       "class": "Brawler",
       "race": "Grippli",
@@ -491,14 +2431,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\brawler_grippli_mutagenic_mauler_strangler_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "brawler_grippli_mutagenic_mauler_strangler",
       "class": "Brawler",
       "race": "Grippli",
@@ -513,14 +2453,14 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\cavalier_strix_strategist_honor_guard.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "cavalier_strix_strategist_honor_guard",
       "class": "Cavalier",
       "race": "Strix",
@@ -542,7 +2482,7 @@
     },
     {
       "file": "src\\data\\builds\\cavalier_strix_strategist_honor_guard_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "cavalier_strix_strategist_honor_guard",
       "class": "Cavalier",
       "race": "Strix",
@@ -557,14 +2497,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\cavalier_strix_strategist_honor_guard_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "cavalier_strix_strategist_honor_guard",
       "class": "Cavalier",
       "race": "Strix",
@@ -579,7 +2519,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
@@ -628,7 +2568,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -655,7 +2595,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -709,7 +2649,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -736,7 +2676,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -790,7 +2730,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -817,7 +2757,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -871,7 +2811,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -880,6 +2820,18 @@
       "catalog_version": [
         "2026.04.03"
       ]
+    },
+    {
+      "file": "src\\data\\builds\\fighter_dwarf_shielded_lvl05.json",
+      "output_prefix": "fighter_dwarf_shielded",
+      "level": 5,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 5 dichiarato ma file assente"
     },
     {
       "file": "src\\data\\builds\\fighter_dwarf_shielded_lvl10.json",
@@ -898,7 +2850,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -907,6 +2859,18 @@
       "catalog_version": [
         "2026.04.03"
       ]
+    },
+    {
+      "file": "src\\data\\builds\\fighter_dwarf_shielded_lvl10.json",
+      "output_prefix": "fighter_dwarf_shielded",
+      "level": 10,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 10 dichiarato ma file assente"
     },
     {
       "file": "src\\data\\builds\\fighter_weapon_master_human.json",
@@ -952,7 +2916,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -961,6 +2925,18 @@
       "catalog_version": [
         "2026.04.03"
       ]
+    },
+    {
+      "file": "src\\data\\builds\\fighter_weapon_master_human_lvl05.json",
+      "output_prefix": "fighter_weapon_master_human",
+      "level": 5,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 5 dichiarato ma file assente"
     },
     {
       "file": "src\\data\\builds\\fighter_weapon_master_human_lvl10.json",
@@ -979,7 +2955,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -990,8 +2966,20 @@
       ]
     },
     {
+      "file": "src\\data\\builds\\fighter_weapon_master_human_lvl10.json",
+      "output_prefix": "fighter_weapon_master_human",
+      "level": 10,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 10 dichiarato ma file assente"
+    },
+    {
       "file": "src\\data\\builds\\gunslinger_strix_gun_tank.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "gunslinger_strix_gun_tank",
       "class": "Gunslinger",
       "race": "Strix",
@@ -1013,7 +3001,7 @@
     },
     {
       "file": "src\\data\\builds\\gunslinger_strix_gun_tank_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "gunslinger_strix_gun_tank",
       "class": "Gunslinger",
       "race": "Strix",
@@ -1028,14 +3016,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\gunslinger_strix_gun_tank_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "gunslinger_strix_gun_tank",
       "class": "Gunslinger",
       "race": "Strix",
@@ -1050,14 +3038,14 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\gunslinger_tengu_pistolero_bolt_ace.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "gunslinger_tengu_pistolero_bolt_ace",
       "class": "Gunslinger",
       "race": "Tengu",
@@ -1079,7 +3067,7 @@
     },
     {
       "file": "src\\data\\builds\\gunslinger_tengu_pistolero_bolt_ace_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "gunslinger_tengu_pistolero_bolt_ace",
       "class": "Gunslinger",
       "race": "Tengu",
@@ -1094,14 +3082,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\gunslinger_tengu_pistolero_bolt_ace_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "gunslinger_tengu_pistolero_bolt_ace",
       "class": "Gunslinger",
       "race": "Tengu",
@@ -1116,14 +3104,14 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\hunter_kasatha_packmaster.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "hunter_kasatha_packmaster",
       "class": "Hunter",
       "race": "Kasatha",
@@ -1144,7 +3132,7 @@
     },
     {
       "file": "src\\data\\builds\\hunter_kasatha_packmaster_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "hunter_kasatha_packmaster",
       "class": "Hunter",
       "race": "Kasatha",
@@ -1165,7 +3153,7 @@
     },
     {
       "file": "src\\data\\builds\\hunter_kasatha_packmaster_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "hunter_kasatha_packmaster",
       "class": "Hunter",
       "race": "Kasatha",
@@ -1186,7 +3174,7 @@
     },
     {
       "file": "src\\data\\builds\\inquisitor_vishkanya_tactical_leader_preacher.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "inquisitor_vishkanya_tactical_leader_preacher",
       "class": "Inquisitor",
       "race": "Vishkanya",
@@ -1207,7 +3195,7 @@
     },
     {
       "file": "src\\data\\builds\\inquisitor_vishkanya_tactical_leader_preacher_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "inquisitor_vishkanya_tactical_leader_preacher",
       "class": "Inquisitor",
       "race": "Vishkanya",
@@ -1228,7 +3216,7 @@
     },
     {
       "file": "src\\data\\builds\\inquisitor_vishkanya_tactical_leader_preacher_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "inquisitor_vishkanya_tactical_leader_preacher",
       "class": "Inquisitor",
       "race": "Vishkanya",
@@ -1249,7 +3237,7 @@
     },
     {
       "file": "src\\data\\builds\\investigator_catfolk_empiricist_psychic_detective.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
       "class": "Investigator",
       "race": "Catfolk",
@@ -1271,7 +3259,7 @@
     },
     {
       "file": "src\\data\\builds\\investigator_catfolk_empiricist_psychic_detective_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
       "class": "Investigator",
       "race": "Catfolk",
@@ -1286,14 +3274,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\investigator_catfolk_empiricist_psychic_detective_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "investigator_catfolk_empiricist_psychic_detective_detective_psichico_delle_steppe_felide",
       "class": "Investigator",
       "race": "Catfolk",
@@ -1308,14 +3296,14 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\kineticist_strix_kinetic_knight_overwhelming_soul.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
       "class": "Kineticist",
       "race": "Strix",
@@ -1337,7 +3325,7 @@
     },
     {
       "file": "src\\data\\builds\\kineticist_strix_kinetic_knight_overwhelming_soul_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
       "class": "Kineticist",
       "race": "Strix",
@@ -1352,14 +3340,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\kineticist_strix_kinetic_knight_overwhelming_soul_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "kineticist_strix_kinetic_knight_overwhelming_soul_guardia_alata_delle_cittadelle_strix",
       "class": "Kineticist",
       "race": "Strix",
@@ -1374,14 +3362,14 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\kineticist_suli_kinetic_knight_overwhelming_soul.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
       "class": "Kineticist",
       "race": "Suli",
@@ -1403,7 +3391,7 @@
     },
     {
       "file": "src\\data\\builds\\kineticist_suli_kinetic_knight_overwhelming_soul_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
       "class": "Kineticist",
       "race": "Suli",
@@ -1418,14 +3406,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\kineticist_suli_kinetic_knight_overwhelming_soul_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "kineticist_suli_kinetic_knight_overwhelming_soul_guardia_delle_carovane_dell_oasi_suli",
       "class": "Kineticist",
       "race": "Suli",
@@ -1440,14 +3428,14 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\magus_kitsune_bladebound_hexcrafter.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "magus_kitsune_bladebound_hexcrafter",
       "class": "Magus",
       "race": "Kitsune",
@@ -1463,20 +3451,13 @@
         10
       ],
       "level": 1,
-      "error": "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
-      "completeness_errors": [
-        "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
-      ],
-      "prerequisite_violations": [
-        "Armatura di cuoio borchiato: Light armor proficiency"
-      ],
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\magus_kitsune_bladebound_hexcrafter_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "magus_kitsune_bladebound_hexcrafter",
       "class": "Magus",
       "race": "Kitsune",
@@ -1491,14 +3472,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\magus_kitsune_bladebound_hexcrafter_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "magus_kitsune_bladebound_hexcrafter",
       "class": "Magus",
       "race": "Kitsune",
@@ -1513,7 +3494,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
@@ -1562,7 +3543,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -1589,7 +3570,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -1621,17 +3602,15 @@
       "expected_step_total": 16,
       "extended_steps_available": true,
       "step_total_ok": true,
-      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
+      "error": "'sheet_payload' is a required property; Prerequisiti catalogo non soddisfatti: Scorpion Style: Improved Unarmed Strike",
       "completeness_errors": [
-        "Elementi non presenti nel catalogo: feats:Tiger Style + Crane Style",
-        "Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
+        "Prerequisiti catalogo non soddisfatti: Scorpion Style: Improved Unarmed Strike"
       ],
       "missing_catalog_entries": [
         "feats:Tiger Style + Crane Style"
       ],
       "prerequisite_violations": [
-        "Crane Style: Improved Unarmed Strike",
-        "Tiger Style: Improved Unarmed Strike"
+        "Scorpion Style: Improved Unarmed Strike"
       ],
       "catalog_version": [
         "2026.04.03"
@@ -1654,15 +3633,15 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
       "step_total_ok": true,
-      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Amuleto dell'armatura naturale +1: Craft Wondrous Item, Amuleto dell'armatura naturale +1: barkskin, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
       "completeness_errors": [
         "Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style",
-        "Prerequisiti catalogo non soddisfatti: Amuleto dell'armatura naturale +1: Craft Wondrous Item, Amuleto dell'armatura naturale +1: barkskin, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
+        "Prerequisiti catalogo non soddisfatti: Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
       ],
       "missing_catalog_entries": [
         "feats:Dodge + Mobility",
@@ -1670,11 +3649,10 @@
         "feats:Tiger Style + Crane Style"
       ],
       "prerequisite_violations": [
-        "Amuleto dell'armatura naturale +1: Craft Wondrous Item",
-        "Amuleto dell'armatura naturale +1: barkskin",
         "Crane Style: Improved Unarmed Strike",
         "Crane Wing: Improved Unarmed Strike",
         "Dragon Style: Improved Unarmed Strike",
+        "Scorpion Style: Improved Unarmed Strike",
         "Tiger Claws: Improved Unarmed Strike",
         "Tiger Style: Improved Unarmed Strike"
       ],
@@ -1699,15 +3677,15 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
       "step_total_ok": true,
-      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Riposte: Improved Unarmed Strike, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Ferocity: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Headband of Inspired Wisdom +2: Craft Wondrous Item, Headband of Inspired Wisdom +2: owl's wisdom, Medusa's Wrath: Improved Unarmed Strike, Medusa's Wrath: Stunning Fist, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style; Prerequisiti catalogo non soddisfatti: Crane Riposte: Improved Unarmed Strike, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Ferocity: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Medusa's Wrath: Improved Unarmed Strike, Medusa's Wrath: Stunning Fist, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike",
       "completeness_errors": [
         "Elementi non presenti nel catalogo: feats:Dodge + Mobility, feats:Power Attack + Tiger Claws, feats:Tiger Style + Crane Style",
-        "Prerequisiti catalogo non soddisfatti: Crane Riposte: Improved Unarmed Strike, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Ferocity: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Headband of Inspired Wisdom +2: Craft Wondrous Item, Headband of Inspired Wisdom +2: owl's wisdom, Medusa's Wrath: Improved Unarmed Strike, Medusa's Wrath: Stunning Fist, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
+        "Prerequisiti catalogo non soddisfatti: Crane Riposte: Improved Unarmed Strike, Crane Style: Improved Unarmed Strike, Crane Wing: Improved Unarmed Strike, Dragon Ferocity: Improved Unarmed Strike, Dragon Style: Improved Unarmed Strike, Medusa's Wrath: Improved Unarmed Strike, Medusa's Wrath: Stunning Fist, Scorpion Style: Improved Unarmed Strike, Tiger Claws: Improved Unarmed Strike, Tiger Style: Improved Unarmed Strike"
       ],
       "missing_catalog_entries": [
         "feats:Dodge + Mobility",
@@ -1720,10 +3698,9 @@
         "Crane Wing: Improved Unarmed Strike",
         "Dragon Ferocity: Improved Unarmed Strike",
         "Dragon Style: Improved Unarmed Strike",
-        "Headband of Inspired Wisdom +2: Craft Wondrous Item",
-        "Headband of Inspired Wisdom +2: owl's wisdom",
         "Medusa's Wrath: Improved Unarmed Strike",
         "Medusa's Wrath: Stunning Fist",
+        "Scorpion Style: Improved Unarmed Strike",
         "Tiger Claws: Improved Unarmed Strike",
         "Tiger Style: Improved Unarmed Strike"
       ],
@@ -1862,7 +3839,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -1871,6 +3848,18 @@
       "catalog_version": [
         "2026.04.03"
       ]
+    },
+    {
+      "file": "src\\data\\builds\\ranger_halfelf_skirmisher_lvl05.json",
+      "output_prefix": "ranger_halfelf_skirmisher",
+      "level": 5,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 5 dichiarato ma file assente"
     },
     {
       "file": "src\\data\\builds\\ranger_halfelf_skirmisher_lvl10.json",
@@ -1889,7 +3878,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -1898,6 +3887,18 @@
       "catalog_version": [
         "2026.04.03"
       ]
+    },
+    {
+      "file": "src\\data\\builds\\ranger_halfelf_skirmisher_lvl10.json",
+      "output_prefix": "ranger_halfelf_skirmisher",
+      "level": 10,
+      "level_checkpoints": [
+        1,
+        5,
+        10
+      ],
+      "status": "missing",
+      "error": "Checkpoint livello 10 dichiarato ma file assente"
     },
     {
       "file": "src\\data\\builds\\rogue_halfling_cutpurse.json",
@@ -1921,12 +3922,12 @@
       "expected_step_total": 16,
       "extended_steps_available": true,
       "step_total_ok": true,
-      "error": "'sheet_payload' is a required property; Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Skill Focus (Sleight of Hand)",
       "completeness_errors": [
-        "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        "Elementi non presenti nel catalogo: feats:Skill Focus (Sleight of Hand)"
       ],
-      "prerequisite_violations": [
-        "Armatura di cuoio borchiato: Light armor proficiency"
+      "missing_catalog_entries": [
+        "feats:Skill Focus (Sleight of Hand)"
       ],
       "catalog_version": [
         "2026.04.03"
@@ -1949,21 +3950,18 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
       "step_total_ok": true,
-      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Schivare prodigioso; Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand)",
       "completeness_errors": [
-        "Elementi non presenti nel catalogo: feats:Schivare prodigioso",
-        "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        "Elementi non presenti nel catalogo: feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand)"
       ],
       "missing_catalog_entries": [
-        "feats:Schivare prodigioso"
-      ],
-      "prerequisite_violations": [
-        "Armatura di cuoio borchiato: Light armor proficiency"
+        "feats:Schivare prodigioso",
+        "feats:Skill Focus (Sleight of Hand)"
       ],
       "catalog_version": [
         "2026.04.03"
@@ -1986,23 +3984,20 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
       "step_total_ok": true,
-      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Arma accurata superiore, feats:Schivare prodigioso, feats:Talento ladresco: Opportunista; Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency",
+      "error": "'sheet_payload' is a required property; Elementi non presenti nel catalogo: feats:Arma accurata superiore, feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand), feats:Talento ladresco: Opportunista",
       "completeness_errors": [
-        "Elementi non presenti nel catalogo: feats:Arma accurata superiore, feats:Schivare prodigioso, feats:Talento ladresco: Opportunista",
-        "Prerequisiti catalogo non soddisfatti: Armatura di cuoio borchiato: Light armor proficiency"
+        "Elementi non presenti nel catalogo: feats:Arma accurata superiore, feats:Schivare prodigioso, feats:Skill Focus (Sleight of Hand), feats:Talento ladresco: Opportunista"
       ],
       "missing_catalog_entries": [
         "feats:Arma accurata superiore",
         "feats:Schivare prodigioso",
+        "feats:Skill Focus (Sleight of Hand)",
         "feats:Talento ladresco: Opportunista"
-      ],
-      "prerequisite_violations": [
-        "Armatura di cuoio borchiato: Light armor proficiency"
       ],
       "catalog_version": [
         "2026.04.03"
@@ -2010,7 +4005,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\cleric\\cleric_wayang_shadowcaster_separatist.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "cleric_wayang_umbral_shadowcaster_separatist_cleric_wayang_ombra_che_separa_dottrina_e_fede_per_massimizzare_controllo_t1",
       "class": "Cleric",
       "race": "Wayang (Umbral)",
@@ -2032,7 +4027,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\cleric\\cleric_wayang_shadowcaster_separatist_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "cleric_wayang_umbral_shadowcaster_separatist_cleric_wayang_ombra_che_separa_dottrina_e_fede_per_massimizzare_controllo_t1",
       "class": "Cleric",
       "race": "Wayang (Umbral)",
@@ -2054,7 +4049,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\cleric\\cleric_wayang_shadowcaster_separatist_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "cleric_wayang_umbral_shadowcaster_separatist_cleric_wayang_ombra_che_separa_dottrina_e_fede_per_massimizzare_controllo_t1",
       "class": "Cleric",
       "race": "Wayang (Umbral)",
@@ -2076,7 +4071,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\mesmerist_catfolk_vexing_daredevil_enigma.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "mesmerist_catfolk_vexing_daredevil_enigma_acrobata_da_arena_che_ipnotizza_e_strappa_vantaggi_sporchi_per_il_clan",
       "class": "Mesmerist",
       "race": "Catfolk",
@@ -2098,7 +4093,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\mesmerist_catfolk_vexing_daredevil_enigma_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "mesmerist_catfolk_vexing_daredevil_enigma_acrobata_da_arena_che_ipnotizza_e_strappa_vantaggi_sporchi_per_il_clan",
       "class": "Mesmerist",
       "race": "Catfolk",
@@ -2120,7 +4115,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\mesmerist_catfolk_vexing_daredevil_enigma_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "mesmerist_catfolk_vexing_daredevil_enigma_acrobata_da_arena_che_ipnotizza_e_strappa_vantaggi_sporchi_per_il_clan",
       "class": "Mesmerist",
       "race": "Catfolk",
@@ -2158,6 +4153,13 @@
         10
       ],
       "level": 1,
+      "error": "Elementi non presenti nel catalogo: items:Implemento panoply (aegis + weapon) lucidato",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: items:Implemento panoply (aegis + weapon) lucidato"
+      ],
+      "missing_catalog_entries": [
+        "items:Implemento panoply (aegis + weapon) lucidato"
+      ],
       "catalog_version": [
         "2026.04.03"
       ]
@@ -2180,6 +4182,13 @@
         10
       ],
       "level": 5,
+      "error": "Elementi non presenti nel catalogo: items:Implemento panoply (aegis + weapon) masterwork",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: items:Implemento panoply (aegis + weapon) masterwork"
+      ],
+      "missing_catalog_entries": [
+        "items:Implemento panoply (aegis + weapon) masterwork"
+      ],
       "catalog_version": [
         "2026.04.03"
       ]
@@ -2202,13 +4211,20 @@
         10
       ],
       "level": 10,
+      "error": "Elementi non presenti nel catalogo: items:Implemento panoply (aegis + weapon) potenziato",
+      "completeness_errors": [
+        "Elementi non presenti nel catalogo: items:Implemento panoply (aegis + weapon) potenziato"
+      ],
+      "missing_catalog_entries": [
+        "items:Implemento panoply (aegis + weapon) potenziato"
+      ],
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\strict\\oracle\\oracle_ghoran_spirit_guide_seer.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "oracle_ghoran_spirit_guide_seer_oracolo_ghoran_che_intreccia_presagi_vegetali_e_patroni_shamanici",
       "class": "Oracle",
       "race": "Ghoran",
@@ -2230,7 +4246,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\oracle\\oracle_ghoran_spirit_guide_seer_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "oracle_ghoran_spirit_guide_seer_oracolo_ghoran_che_intreccia_presagi_vegetali_e_patroni_shamanici",
       "class": "Oracle",
       "race": "Ghoran",
@@ -2252,7 +4268,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\oracle\\oracle_ghoran_spirit_guide_seer_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "oracle_ghoran_spirit_guide_seer_oracolo_ghoran_che_intreccia_presagi_vegetali_e_patroni_shamanici",
       "class": "Oracle",
       "race": "Ghoran",
@@ -2361,7 +4377,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\witch_sylph_gravewalker_hedge_witch.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
       "class": "Witch",
       "race": "Sylph",
@@ -2383,7 +4399,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\witch_sylph_gravewalker_hedge_witch_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
       "class": "Witch",
       "race": "Sylph",
@@ -2405,7 +4421,7 @@
     },
     {
       "file": "src\\data\\builds\\strict\\witch_sylph_gravewalker_hedge_witch_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
       "class": "Witch",
       "race": "Sylph",
@@ -2427,7 +4443,7 @@
     },
     {
       "file": "src\\data\\builds\\witch_sylph_gravewalker_hedge_witch.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
       "class": "Witch",
       "race": "Sylph",
@@ -2449,7 +4465,7 @@
     },
     {
       "file": "src\\data\\builds\\witch_sylph_gravewalker_hedge_witch_lvl05.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
       "class": "Witch",
       "race": "Sylph",
@@ -2464,14 +4480,14 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
     },
     {
       "file": "src\\data\\builds\\witch_sylph_gravewalker_hedge_witch_lvl10.json",
-      "status": "invalid",
+      "status": "ok",
       "output_prefix": "witch_sylph_gravewalker_hedge_witch_veggente_del_vento_che_guida_anime_e_cura_con_erbe_sospese",
       "class": "Witch",
       "race": "Sylph",
@@ -2486,7 +4502,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "catalog_version": [
         "2026.04.03"
       ]
@@ -2535,7 +4551,7 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -2562,7 +4578,7 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
@@ -2624,12 +4640,12 @@
         5,
         10
       ],
-      "level": 5,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
       "step_total_ok": true,
-      "error": "None is not of type 'string'; 7 is not of type 'array'; 6 is not of type 'array'; 5 is not of type 'array'; 3 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Perla di potere I, items:Spellbook, items:Veste da mago rinforzata",
+      "error": "None is not of type 'string'; 4 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Perla di potere I, items:Spellbook, items:Veste da mago rinforzata",
       "completeness_errors": [
         "Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Perla di potere I, items:Spellbook, items:Veste da mago rinforzata"
       ],
@@ -2668,12 +4684,12 @@
         5,
         10
       ],
-      "level": 10,
+      "level": 1,
       "step_total": 16,
       "expected_step_total": 16,
       "extended_steps_available": true,
       "step_total_ok": true,
-      "error": "None is not of type 'string'; 8 is not of type 'array'; 7 is not of type 'array'; 7 is not of type 'array'; 7 is not of type 'array'; 6 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi focalizzati superiori (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Incantesimi potenziati (metamagia), feats:Incantesimi rapidi migliorati, feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), feats:Penetrare resistenza magica, feats:Penetrare resistenza magica migliorato, feats:Talento bonus (Difensivo), feats:Talento bonus (Mago) — Incantesimi rapidi, items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bacchetta di fulmine (CL9), items:Bacchetta di palla di fuoco (CL6), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Pergamena di muro di forza, items:Perla di potere I, items:Perla di potere IV, items:Spellbook, items:Testa di bacco runica, items:Veste da mago rinforzata",
+      "error": "None is not of type 'string'; 4 is not of type 'array'; Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi focalizzati superiori (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Incantesimi potenziati (metamagia), feats:Incantesimi rapidi migliorati, feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), feats:Penetrare resistenza magica, feats:Penetrare resistenza magica migliorato, feats:Talento bonus (Difensivo), feats:Talento bonus (Mago) — Incantesimi rapidi, items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bacchetta di fulmine (CL9), items:Bacchetta di palla di fuoco (CL6), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Pergamena di muro di forza, items:Perla di potere I, items:Perla di potere IV, items:Spellbook, items:Testa di bacco runica, items:Veste da mago rinforzata",
       "completeness_errors": [
         "Elementi non presenti nel catalogo: feats:Incantesimi focalizzati (Invocazione), feats:Incantesimi focalizzati superiori (Invocazione), feats:Incantesimi massimizzati (metamagia), feats:Incantesimi potenziati (metamagia), feats:Incantesimi rapidi migliorati, feats:Magia focalizzata superiore (Invocazione), feats:Metamagia (Incantesimi Estesi), feats:Penetrare resistenza magica, feats:Penetrare resistenza magica migliorato, feats:Talento bonus (Difensivo), feats:Talento bonus (Mago) — Incantesimi rapidi, items:Abito da viaggiatore, items:Bacchetta di dardo incantato (CL3), items:Bacchetta di fulmine (CL9), items:Bacchetta di palla di fuoco (CL6), items:Bastone ferrato, items:Mantello resistente +1, items:Pagina di pergamena, items:Pergamena di muro di forza, items:Perla di potere I, items:Perla di potere IV, items:Spellbook, items:Testa di bacco runica, items:Veste da mago rinforzata"
       ],
@@ -2710,22 +4726,22 @@
   ],
   "checkpoints": {
     "1": {
-      "total": 33,
-      "invalid": 32,
-      "schema_errors": 11,
-      "completeness_errors": 6
+      "total": 111,
+      "invalid": 59,
+      "schema_errors": 45,
+      "completeness_errors": 14
     },
     "5": {
-      "total": 33,
-      "invalid": 32,
-      "schema_errors": 11,
-      "completeness_errors": 5
+      "total": 38,
+      "invalid": 22,
+      "schema_errors": 16,
+      "completeness_errors": 6
     },
     "10": {
-      "total": 33,
-      "invalid": 33,
-      "schema_errors": 11,
-      "completeness_errors": 6
+      "total": 38,
+      "invalid": 23,
+      "schema_errors": 16,
+      "completeness_errors": 7
     }
   }
 }

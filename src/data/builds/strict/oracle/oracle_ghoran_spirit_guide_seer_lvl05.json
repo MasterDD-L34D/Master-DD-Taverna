@@ -72,7 +72,7 @@
       "classi": [
         {
           "nome": "Oracle",
-          "livelli": 1,
+          "livelli": 5,
           "archetipi": [
             "Spirit Guide",
             "Seer"
@@ -352,7 +352,7 @@
           "classi": [
             {
               "nome": "Oracle",
-              "livelli": 1,
+              "livelli": 5,
               "archetipi": [
                 "Spirit Guide",
                 "Seer"
@@ -448,7 +448,7 @@
         "classi": [
           {
             "nome": "Oracle",
-            "livelli": 1,
+            "livelli": 5,
             "archetipi": [
               "Spirit Guide",
               "Seer"
@@ -537,7 +537,7 @@
     "classi": [
       {
         "nome": "Oracle",
-        "livelli": 1,
+        "livelli": 5,
         "archetipi": [
           "Spirit Guide",
           "Seer"
