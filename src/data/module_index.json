@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:28:55.652643+00:00",
+  "generated_at": "2026-12-31T13:35:34.034134+00:00",
   "api_url": "http://localhost:8000",
   "entries": [
     {
@@ -52,7 +52,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "f8b7c753cc954bcf06fc78f13d9c89ccbb62a3df8b4d65411498766cb975e457",
+        "hash_sha256": "f00cef2b8113f6e2790c476811adad8e93ef93de6be1f64172849c0d3ef01363",
         "tags": [
           "Designer",
           "Encounter",
@@ -111,7 +111,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "6a7489fe39ffb72b2a195d6d4f9ced6d3ae82f97cd3560ba50a0bddb21495bde",
+        "hash_sha256": "bf54bc4ed132ff434ced401f06f16e4a7c6e09350f3fe6dbf71b0fd817dcca21",
         "tags": [
           "NPC",
           "Taverna",
@@ -163,7 +163,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "71bc8edc22cb94b1eb006b656129e428a7ed1ba965c2808d827c296c36c8daf6",
+        "hash_sha256": "3a96583ee643a0bf00e2b2fdd8b02d19b7429f811c85e9fe3d97f0eb580dd96e",
         "tags": [
           "Avventuriero",
           "Libro",
@@ -174,13 +174,13 @@
           "loot"
         ],
         "reference_urls": [
-          "https://aonprd.com/corerulebook/equipment.html",
+          "https://aonprd.com/Equipment.aspx",
           "https://example.com",
           "https://www.aonprd.com/Rules.aspx?ID=401",
           "https://www.d20pfsrd.com/magic-items/",
           "https://www.d20pfsrd.com/magic-items/rings/ring-of-protection/",
           "https://www.d20pfsrd.com/magic-items/wondrous-items/a-b/amulet-of-natural-armor/",
-          "https://www.d20pfsrd.com/magic-items/wondrous-items/b-c/belt-of-incredible-dexterity/",
+          "https://www.d20pfsrd.com/magic-items/wondrous-items/a-b/belt-of-incredible-dexterity/",
           "https://www.d20pfsrd.com/magic-items/wondrous-items/c-d/cloak-of-resistance/",
           "https://www.d20pfsrd.com/magic-items/wondrous-items/h-l/headband-of-inspired-wisdom/",
           "https://www.reddit.com/r/Pathfinder_RPG/comments/2cv8z8/master_list_of_essentialuseful_magic_items/",
@@ -238,7 +238,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "8d1e2d26905ce675cae4178c0e2f68379a47e979f3ae78dabf59c36435be6ad8",
+        "hash_sha256": "b250453e259a341ed4ee35bb4721fd2ff67bae1831715da6059eb86b16c1a3af",
         "tags": [
           "lore+qa+vtt"
         ],
@@ -295,14 +295,14 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "327bff8e1a6304d229ed3be48fecec3df3769d416bebdaee4e49342c6fbf3cba",
+        "hash_sha256": "47f88be9773f9fb1f1261295bec6da17eb181fa74845826b78903ea4612d4790",
         "tags": [
           "\"core_internal\"",
           "Base",
           "DD",
           "Master",
-          "Pathfinder",
-          "Profile"
+          "Profile",
+          "Taverna"
         ],
         "reference_urls": []
       }
@@ -357,7 +357,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "6118757427cba245a0f1bfd08f245dffe7c1abf68c07026a83e79650480eea86",
+        "hash_sha256": "fce341bd84d16a477e2fe79c82d5fd63c7ed1e002626b5e9210f113bf304aff0",
         "tags": [
           "explain"
         ],
@@ -414,7 +414,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "76d6c976939f80aaf4aa5385c14c97cdd70e629f9d4ce845b0f224ba3f5e141b",
+        "hash_sha256": "2088941a1de569a39b24e8cbd92db5fb965aa45b61a772d15ed9df30cab80ffb",
         "tags": [],
         "reference_urls": [
           "https://aonprd.com",
@@ -474,7 +474,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "e7b20422da44ab1ea5ce31987120f38e9c7cbdd9dffd77c17b0f3a9d0ce06d42",
+        "hash_sha256": "36c6be38b3f478cc00d58c62b7bf2987e97493e67cd865eb21feb675b33097c8",
         "tags": [
           "Documenti",
           "module"
@@ -508,7 +508,7 @@
             "note": "Riparata entry corrotta (file:null, status:error) e allineata a src/data/modules/minmax_builder.txt"
           }
         ],
-        "hash_sha256": "134cdba009165c22102e52dea06df5f81aa1acbf24c9650a157ca2652469ce7a",
+        "hash_sha256": "9a8022d4f31b8b090e1845786f34989a0d321e943bf8a0a88fff826180c33198",
         "tags": [
           "Builder",
           "MinMax",
@@ -568,7 +568,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "769182b7808bdd82b7b75f56e60f63bd9221cda024e3105b93a7e44463985eff",
+        "hash_sha256": "b36e396834401e4f46724491f1397e39b9cc905f72fce795ac63b002e9fed7b1",
         "tags": [
           "Narrativa",
           "module"
@@ -626,7 +626,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "42fe5ff89ed270094f0b90eb580159fed518152f9eb8cf7568b9e6f08605d49d",
+        "hash_sha256": "126ac9d2a941e74f9901c5a2fb47d7647ff0777507381de546e213d1c5f5f263",
         "tags": [],
         "reference_urls": []
       }
@@ -681,7 +681,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "06f4b7240910d119926fb99faa991474c0729f94bb2f9ea53ff98441f1c37beb",
+        "hash_sha256": "f8a1fa833634e995c159b747535a21dd95a789d8c55e359e40104df9a6468e3f",
         "tags": [
           "Expert",
           "Ruling",
@@ -727,7 +727,7 @@
             "note": "Riparato front matter compatibility per conformità a module_metadata.schema.json (compatibility_target)"
           }
         ],
-        "hash_sha256": "a4343f625f62ae941a7f55fd0be42ab9e923802b119483dafa2c3506b0be44b5",
+        "hash_sha256": "28a6d617dec8fd5d695cdb258e4ac4f5d6886ba01ff05e97eb0d2b267ec52104",
         "tags": [
           "Markdown",
           "PG",
@@ -787,7 +787,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "e3b4235b828047d63dc0441254f9ba27b87c19458abc2d0eca83cf7e360db398",
+        "hash_sha256": "c50c5695448ceb2eb3f06403a06ad29a59ad4e9b6c4c6703286a1c42b4c636cb",
         "tags": [
           "\"decorator_logic\"",
           "Runner",
@@ -848,7 +848,7 @@
             "status": "validated"
           }
         ],
-        "hash_sha256": "f50d81f18050ccfbf8b76d2c4ecfa71dbac45b2eaad9ca2265eca15f5c31a848",
+        "hash_sha256": "03bffea396a448a02b0a26cd3dc975d449588bb8850da202d908b4afed568f53",
         "tags": [],
         "reference_urls": []
       }

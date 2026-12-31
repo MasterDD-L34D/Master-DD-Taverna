@@ -1,7 +1,8 @@
 import json
 from pathlib import Path
 
-STRICT_DIR = Path("src/data/builds/strict")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+STRICT_DIR = REPO_ROOT / "src/data/builds/strict"
 ORACLE_VARIANTS = (
     STRICT_DIR / "oracle/oracle_ghoran_spirit_guide_seer_lvl05.json",
     STRICT_DIR / "oracle/oracle_ghoran_spirit_guide_seer_lvl10.json",
