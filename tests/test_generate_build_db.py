@@ -147,10 +147,25 @@ def test_reference_ogl_catalog_reads_entries_and_parent_manifest(tmp_path):
     (reference_dir / "feats.json").write_text(
         json.dumps({"entries": [entry]}), encoding="utf-8"
     )
+    class_entry = {
+        **entry,
+        "name": "Fighter",
+        "source_id": "fixture:fighter",
+        "mechanics": {
+            "proficiencies": "A fighter is proficient with all simple and martial weapons"
+        },
+    }
+    (reference_dir / "classes.json").write_text(
+        json.dumps({"entries": [class_entry]}), encoding="utf-8"
+    )
 
     catalog = load_reference_catalog(reference_dir, strict=True)
 
     assert catalog["feats"]["acrobatic"] == {**entry, "tags": ["class:oracle"]}
+    assert (
+        "all simple and martial weapons"
+        in catalog["classes"]["fighter"]["mechanics"]["proficiencies"]
+    )
     assert _reference_url_coverage(catalog)["total"] == 1
     assert load_reference_manifest(reference_dir)["version"] == "fixture"
 
@@ -453,6 +468,75 @@ def test_review_local_database_catalog_mismatch(monkeypatch, tmp_path):
         "Elementi non presenti nel catalogo" in error
         for error in entry.get("completeness_errors", [])
     )
+
+
+def test_item_usage_proficiency_comes_from_class_or_feat():
+    catalog = {
+        "classes": {
+            "fighter": {
+                "name": "Fighter",
+                "mechanics": {
+                    "proficiencies": (
+                        "A fighter is proficient with all simple and martial weapons "
+                        "and with all armor (heavy, light, and medium) and shields"
+                    )
+                },
+            },
+            "wizard": {
+                "name": "Wizard",
+                "mechanics": {
+                    "proficiencies": (
+                        "Wizards are proficient with the club, dagger, heavy crossbow, "
+                        "light crossbow, and quarterstaff, but not with any type of armor"
+                    )
+                },
+            },
+        },
+        "feats": {
+            "light_armor_proficiency": {"name": "Light Armor Proficiency"},
+        },
+        "items": {
+            "longsword": {
+                "name": "Longsword",
+                "prerequisites": ["Martial weapon proficiency"],
+            },
+            "chain_shirt": {
+                "name": "Chain Shirt",
+                "prerequisites": [
+                    "Craft Magic Arms and Armor",
+                    "Light armor proficiency",
+                ],
+            },
+        },
+    }
+    fighter_sheet = {
+        "classi": [{"nome": "Fighter"}],
+        "equipaggiamento": ["Longsword", "Chain Shirt"],
+    }
+    wizard_sheet = {
+        "classi": [{"nome": "Wizard"}],
+        "equipaggiamento": ["Longsword", "Chain Shirt"],
+    }
+
+    assert validate_sheet_with_catalog(fighter_sheet, catalog) == ([], {})
+    errors, metadata = validate_sheet_with_catalog(wizard_sheet, catalog)
+
+    assert errors == [
+        "Prerequisiti catalogo non soddisfatti: "
+        "Chain Shirt: Light armor proficiency, Longsword: Martial weapon proficiency"
+    ]
+    assert metadata == {
+        "prerequisite_violations": [
+            "Chain Shirt: Light armor proficiency",
+            "Longsword: Martial weapon proficiency",
+        ]
+    }
+    wizard_with_feat = {
+        "classi": [{"nome": "Wizard"}],
+        "equipaggiamento": ["Chain Shirt"],
+        "talenti": ["Light Armor Proficiency"],
+    }
+    assert validate_sheet_with_catalog(wizard_with_feat, catalog) == ([], {})
 
 
 def test_item_creation_prerequisites_are_not_usage_requirements():
